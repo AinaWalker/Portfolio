@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Trait from './Trait.astro';
 import { home } from '../content/home';
-import { EMAIL, LINKEDIN, type Lang } from '../i18n/ui';
+import { EMAIL, LINKEDIN, cvHref, ui, type Lang } from '../i18n/ui';
 
 interface Props {
   lang: Lang;
@@ -36,7 +36,7 @@ const jsonLd = {
       <h1 id="h1" class="title">{t.h1}</h1>
       <p class="lead">{t.lead}</p>
       <p class="note practical">{t.practical}</p>
-      <p class="links"><a href={`mailto:${EMAIL}`}>{EMAIL}</a><a href={LINKEDIN}>LinkedIn</a></p>
+      <p class="links"><a href={`mailto:${EMAIL}`}>{EMAIL}</a><a href={LINKEDIN}>LinkedIn</a><a href={cvHref[lang]}>{ui[lang].cv}</a></p>
     </div>
     <Trait />
   </section>

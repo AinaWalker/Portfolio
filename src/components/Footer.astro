@@ -1,5 +1,5 @@
 ---
-import { EMAIL, LINKEDIN, ui, type Lang } from '../i18n/ui';
+import { EMAIL, LINKEDIN, cvHref, ui, type Lang } from '../i18n/ui';
 
 interface Props {
   lang: Lang;
@@ -11,6 +11,7 @@ const t = ui[lang];
 <footer class="footer">
   <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
   <a href={LINKEDIN}>LinkedIn</a>
+  <a href={cvHref[lang]}>{t.cv}</a>
   <a href={t.legal.href}>{t.legal.label}</a>
   <p class="note">{t.noTracker}</p>
 </footer>
