@@ -37,7 +37,7 @@ All automated levels run in GitHub Actions and block the PR.
 | [`content.md`](content.md) | Site map, pages and texts (FR / EN) with their requirements |
 | [`contact.md`](contact.md) | Contact form and its Pages Function |
 | [`decisions.md`](decisions.md) | Decisions taken, with their reasons; open questions |
-| `design.md` | *Phase 2*: design tokens, palette with checked contrasts, type, motion |
+| [`design.md`](design.md) | Art direction D′: tokens, contrast pairs, type, layout, the signature line, motion |
 
 ## Status
 
