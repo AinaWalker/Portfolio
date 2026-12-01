@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import { contact } from '../content/pages';
+import { EMAIL, LINKEDIN, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = contact[lang];
+---
+<Base lang={lang} route="contact" title={t.title} description={t.description}>
+  <header class="page-head">
+    <h1 class="title">{t.h1}</h1>
+    <p>{t.lead}</p>
+    <p class="direct"><a href={`mailto:${EMAIL}`}>{EMAIL}</a><a href={LINKEDIN}>LinkedIn</a></p>
+  </header>
+  <section class="contact" aria-labelledby="form-title">
+    <h2 id="form-title" class="title">{t.formTitle}</h2>
+    <div id="form-errors" hidden></div>
+    <form class="form" method="post" action="/api/contact">
+      <input type="hidden" name="lang" value={lang} />
+      <input type="hidden" name="ts" value="" />
+      <div>
+        <label for="name">{t.fields.name}</label>
+        <input id="name" name="name" value="" type="text" autocomplete="name" required maxlength="100" />
+      </div>
+      <div>
+        <label for="email">{t.fields.email}</label>
+        <p class="hint note" id="email-hint">{t.hints.email}</p>
+        <input id="email" name="email" value="" type="email" autocomplete="email" required maxlength="254" aria-describedby="email-hint" />
+      </div>
+      <div>
+        <label for="message">{t.fields.message}</label>
+        <p class="hint note" id="message-hint">{t.hints.message}</p>
+        <textarea id="message" name="message" required minlength="10" maxlength="5000" aria-describedby="message-hint"></textarea>
+      </div>
+      <div class="hp" aria-hidden="true">
+        <label for="website">{t.fields.website}</label>
+        <input id="website" name="website" value="" type="text" tabindex="-1" autocomplete="off" />
+      </div>
+      <button type="submit">{t.send}</button>
+      <p class="note">{t.privacy} <a href={t.privacyLink.href}>{t.privacyLink.label}</a>.</p>
+    </form>
+  </section>
+</Base>
+
+<style>
+  .direct { display: flex; flex-wrap: wrap; gap: var(--space-2) 28px; margin-top: var(--space-5); }
+  .direct a { padding-block: 4px; }
+  .contact { padding-bottom: 80px; }
+  h2 { font-size: var(--text-h2); line-height: 1.1; margin-bottom: var(--space-5); }
+</style>

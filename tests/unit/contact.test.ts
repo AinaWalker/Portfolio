@@ -6,7 +6,7 @@ const NOW = 1_800_000_000_000;
 const formPage = (lang: 'fr' | 'en') =>
   `<html lang="${lang}"><main><div id="form-errors" hidden></div><form method="post" action="/api/contact">` +
   `<input type="hidden" name="lang" value="${lang}"><input type="hidden" name="ts" value="">` +
-  `<input id="name" name="name" value=""><input id="email" name="email" value="">` +
+  `<input id="name" name="name" value=""><input id="email" name="email" value="" aria-describedby="email-hint">` +
   `<textarea id="message" name="message"></textarea><input name="website" value=""></form></main></html>`;
 
 async function post(fields: Record<string, string>, options: { fetchImpl?: typeof fetch; ageMs?: number; badSignature?: boolean } = {}) {
@@ -39,6 +39,8 @@ describe('R-CONTACT-02 / EX-CONTACT-02a: validation errors come back with the va
     expect(html).toContain('href="#email"');
     expect(html).toContain('Mon message gardé</textarea>');
     expect(html).toMatch(/id="email"[^>]*aria-invalid="true"/);
+    expect(html).toMatch(/id="email"[^>]*aria-describedby="email-hint email-error"/);
+    expect(html.match(/aria-describedby=/g)?.length).toBe(1);
     expect(fetchImpl).not.toHaveBeenCalled();
   });
   it('rejects an invalid email, a too short message and a too long name', async () => {

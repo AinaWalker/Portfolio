@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import { thanks } from '../content/pages';
+import type { Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = thanks[lang];
+---
+<Base lang={lang} title={t.title} description={t.description} noindex>
+  <header class="page-head">
+    <h1 class="title">{t.h1}</h1>
+    <p>{t.text}</p>
+    <ul class="links">{t.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+  </header>
+</Base>
+
+<style>
+  .links { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-6); margin-top: var(--space-5); }
+  .links a { display: inline-block; padding-block: 4px; }
+</style>

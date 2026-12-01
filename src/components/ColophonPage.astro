@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import { colophon } from '../content/pages';
+import type { Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = colophon[lang];
+---
+<Base lang={lang} route="colophon" title={t.title} description={t.description}>
+  <header class="page-head">
+    <h1 class="title">{t.h1}</h1>
+    <p>{t.lead}</p>
+  </header>
+  <div class="blocks">
+    <section class="block" aria-labelledby="scores"><h2 id="scores" class="title">{t.scoresTitle}</h2><p>{t.scores}</p></section>
+    <section class="block" aria-labelledby="choices"><h2 id="choices" class="title">{t.choicesTitle}</h2><dl>{t.choices.map(([what, why]) => <><dt class="choice">{what}</dt><dd>{why}</dd></>)}</dl></section>
+    <section class="block" aria-labelledby="a11y"><h2 id="a11y" class="title">{t.a11yTitle}</h2><ul>{t.a11y.map((item) => <li>{item}</li>)}</ul></section>
+    <section class="block" aria-labelledby="method"><h2 id="method" class="title">{t.methodTitle}</h2><p>{t.method}</p></section>
+    <section class="block" aria-labelledby="security"><h2 id="security" class="title">{t.securityTitle}</h2><p>{t.security}</p></section>
+    <section class="block" aria-labelledby="source"><h2 id="source" class="title">{t.sourceTitle}</h2><p><a class="standalone" href={t.source.href}>{t.source.label}</a></p></section>
+  </div>
+</Base>
+
+<style>
+  .choice { font-weight: 600; }
+  .standalone { display: inline-block; padding-block: 4px; }
+</style>

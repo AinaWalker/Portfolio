@@ -39,7 +39,10 @@ for (const path of pages) {
 
     test('R-A11Y-03 / EX-A11Y-03a: every focusable element shows a 2 px focus indicator', async ({ page }) => {
       await page.goto(path);
-      const count = await page.locator('a[href], button, input, select, textarea, [tabindex="0"]').count();
+      // Tabbable elements only: hidden inputs and tabindex="-1" (the honeypot) are not in the tab order.
+      const count = await page
+        .locator('a[href], button, input:not([type="hidden"]):not([tabindex="-1"]), select, textarea, [tabindex="0"]')
+        .count();
       for (let i = 0; i < count; i++) {
         await page.keyboard.press('Tab');
         const outline = await page.evaluate(() => {
@@ -123,6 +126,16 @@ for (const [path, home] of [['/page-qui-n-existe-pas/', '/'], ['/en/missing-page
     expect(response?.status()).toBe(404);
     await expect(page.locator('h1')).toBeVisible();
     await expect(page.locator(`main a[href="${home}"]`)).toBeVisible();
+    const results = await new AxeBuilder({ page }).withTags(axeTags).analyze();
+    expect(results.violations.map((v) => v.id)).toEqual([]);
+  });
+}
+
+for (const path of ['/contact/merci/', '/en/contact/thanks/']) {
+  test(`P-THANKS: ${path} is reachable, not indexed and has no axe violation`, async ({ page }) => {
+    const response = await page.goto(path);
+    expect(response?.status()).toBe(200);
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
     const results = await new AxeBuilder({ page }).withTags(axeTags).analyze();
     expect(results.violations.map((v) => v.id)).toEqual([]);
   });
