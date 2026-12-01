@@ -10,8 +10,26 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = home[lang];
+
+// R-SEO-02: ProfilePage + Person, no phone number.
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  inLanguage: lang,
+  mainEntity: {
+    '@type': 'Person',
+    name: 'Aina Fanambinana Raharison',
+    jobTitle: lang === 'fr' ? 'Développeur Odoo full-stack' : 'Full-stack Odoo developer',
+    email: `mailto:${EMAIL}`,
+    address: { '@type': 'PostalAddress', addressLocality: 'Antananarivo', addressCountry: 'MG' },
+    sameAs: [LINKEDIN],
+    knowsLanguage: ['mg', 'fr', 'en'],
+    knowsAbout: ['Odoo', 'Python', 'QWeb', 'JavaScript', 'React', 'React Native', 'WordPress', 'WCAG', 'RGAA', 'SEO'],
+  },
+};
 ---
 <Base lang={lang} route="home" title={t.title} description={t.description}>
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   <section class="hero" aria-labelledby="h1">
     <div>
       <p class="note">{t.eyebrow}</p>
