@@ -225,6 +225,65 @@ check('R-PAGE-02', 'footer links to the CV in the page language', () =>
   }),
 );
 
+const headersFile = join(dist, '_headers');
+const globalHeaders = () => {
+  if (!existsSync(headersFile)) return null;
+  const block = read(headersFile).split(/\n(?=\S)/).find((b) => b.startsWith('/*\n'));
+  return Object.fromEntries((block ?? '').split('\n').slice(1).filter((l) => l.includes(':')).map((l) => {
+    const i = l.indexOf(':');
+    return [l.slice(0, i).trim().toLowerCase(), l.slice(i + 1).trim()];
+  }));
+};
+
+check('R-SEC-01', '_headers sets HSTS for two years with preload', () => {
+  const h = globalHeaders();
+  if (!h) return ['no _headers file'];
+  return h['strict-transport-security'] === 'max-age=63072000; includeSubDomains; preload' ? [] : [`HSTS is "${h['strict-transport-security']}"`];
+});
+
+check('R-SEC-02 / EX-SEC-02a', '_headers sets a strict CSP', () => {
+  const csp = globalHeaders()?.['content-security-policy'];
+  if (!csp) return ['no Content-Security-Policy'];
+  const directives = Object.fromEntries(csp.split(';').map((d) => d.trim().split(/\s+/)).filter((d) => d[0]).map(([k, ...v]) => [k, v]));
+  const problems = [];
+  if (directives['default-src']?.join(' ') !== "'self'") problems.push("default-src is not 'self'");
+  for (const [k, v] of Object.entries(directives)) if (v.some((x) => /unsafe-(inline|eval)/.test(x))) problems.push(`${k} allows ${v.join(' ')}`);
+  for (const [k, v] of [['object-src', "'none'"], ['base-uri', "'none'"], ['frame-ancestors', "'none'"], ['form-action', "'self'"]]) {
+    if (directives[k]?.join(' ') !== v) problems.push(`${k} is not ${v}`);
+  }
+  return problems;
+});
+
+check('R-SEC-03', '_headers sets nosniff, referrer, permissions and COOP', () => {
+  const h = globalHeaders() ?? {};
+  const problems = [];
+  if (h['x-content-type-options'] !== 'nosniff') problems.push('no X-Content-Type-Options: nosniff');
+  if (h['referrer-policy'] !== 'strict-origin-when-cross-origin') problems.push('Referrer-Policy');
+  for (const feature of ['camera', 'microphone', 'geolocation', 'payment']) {
+    if (!new RegExp(`${feature}=\\(\\)`).test(h['permissions-policy'] ?? '')) problems.push(`Permissions-Policy does not turn off ${feature}`);
+  }
+  if (h['cross-origin-opener-policy'] !== 'same-origin') problems.push('Cross-Origin-Opener-Policy');
+  return problems;
+});
+
+check('R-SEO-01', 'every page has an absolute og:image in its language, 1200 × 630 PNG', () =>
+  html.flatMap((f) => {
+    const page = read(f);
+    const image = page.match(/<meta property="og:image" content="([^"]+)"/)?.[1];
+    if (!image) return [`${rel(f)}: no og:image`];
+    const lang = page.match(/<html[^>]+lang="(fr|en)"/)?.[1];
+    const path = new URL(image).pathname;
+    const file = join(dist, path);
+    const problems = [];
+    if (!path.endsWith(`-${lang}.png`)) problems.push(`${rel(f)}: og:image not in ${lang}`);
+    if (!existsSync(file)) return [...problems, `${rel(f)}: ${path} missing`];
+    const png = readFileSync(file);
+    if (png.readUInt32BE(16) !== 1200 || png.readUInt32BE(20) !== 630) problems.push(`${path}: not 1200 × 630`);
+    if (!/<meta name="twitter:card" content="summary_large_image"/.test(page)) problems.push(`${rel(f)}: no twitter:card`);
+    return problems;
+  }),
+);
+
 if (!html.length) failures.unshift('✗ dist/ has no HTML page: run `npm run build` first');
 console.log(`build checks: ${passed} passed, ${failures.length} failed`);
 if (failures.length) {
