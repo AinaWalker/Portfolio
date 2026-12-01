@@ -101,7 +101,8 @@ Test: `build`
 - **Chapô** : Depuis 7 ans, j'intègre des sites vitrines, des boutiques e-commerce et des portails clients sur Odoo
   (v12 à v20), WordPress et React. Je reproduis fidèlement les maquettes Figma, je rends les interfaces conformes
   aux WCAG et au RGAA, et je soigne le référencement.
-- **Ligne pratique** : Basé à Antananarivo, en remote avec des équipes européennes : 1 à 2 h d'avance sur Paris.
+- **Ligne pratique** : Basé à Antananarivo (heure de Madagascar, UTC+3), en remote avec des équipes européennes :
+  1 à 2 h d'avance sur Paris.
   Ouvert aux échanges sur des postes en full remote et des missions.
 - **Liens de contact** (des liens texte, pas des boutons) : af.raharison@gmail.com · LinkedIn · CV (PDF)
 
@@ -226,7 +227,7 @@ af.raharison@gmail.com · LinkedIn · Formulaire de contact →
 - **Méthode** : chaque exigence est écrite avant le code, avec des exemples, puis testée en intégration continue.
 - **Sécurité** : les en-têtes envoyés, avec les liens vers securityheaders.com et Mozilla Observatory. Aucun
   traceur, aucun cookie.
-- **Code source** : [LIEN SI LE DÉPÔT EST PUBLIC — Q-09]
+- **Code source** : lien vers le dépôt GitHub (rendu public à la mise en ligne).
 
 ### Contact (P-CONTACT)
 
@@ -248,7 +249,8 @@ af.raharison@gmail.com · LinkedIn · Formulaire de contact →
 - **Données personnelles** : seul le formulaire de contact en collecte (nom, email, message), pour répondre à votre
   demande. Le message est transmis par email via Resend et n'est pas stocké sur le site. Vous pouvez demander la
   suppression de nos échanges à la même adresse.
-- **Cookies et statistiques** : aucun cookie, aucun traceur. [Q-10]
+- **Cookies et statistiques** : aucun cookie, aucun traceur, aucun script de mesure. Le nombre de visites est
+  compté par l'hébergeur (Cloudflare), côté serveur, sans donnée personnelle conservée par l'éditeur.
 
 ### 404 (P-404)
 
@@ -266,7 +268,8 @@ af.raharison@gmail.com · LinkedIn · Formulaire de contact →
 - **Lead**: For 7 years I have built showcase websites, online shops and customer portals on Odoo (v12 to v20),
   WordPress and React. I turn Figma mock-ups into faithful interfaces, make them WCAG and RGAA compliant, and take
   care of search engine optimisation.
-- **Practical line**: Based in Antananarivo, working remotely with European teams: 1 to 2 hours ahead of Paris.
+- **Practical line**: Based in Antananarivo (Madagascar time, UTC+3), working remotely with European teams: 1 to 2
+  hours ahead of Paris.
   Open to conversations about full-remote roles and freelance missions.
 - **Contact links**: af.raharison@gmail.com · LinkedIn · CV (PDF)
 
@@ -389,7 +392,6 @@ af.raharison@gmail.com · LinkedIn · Contact form →
 
 | Id | Visual | By | Note |
 |---|---|---|---|
-| V1 | Portrait | Owner, or from the CV photo | Photo or drawn self-portrait (Q-07) |
 | V2 | Odoo e-commerce reconstruction (catalogue, product page, portal) | Built on the Design canvas | Fictional brand, no client data |
 | V3 | Store map reconstruction | Built | A drawn map, not a Google Maps screenshot |
 | V4 | RGAA WordPress page with accessibility annotations (tab order, contrast) | Built | Shows the method, not the client |

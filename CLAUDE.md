@@ -30,7 +30,9 @@ approval**. Current state: phase 1 (strategy and content) done, under review. Se
 - Contact shown: email `af.raharison@gmail.com` and LinkedIn only. **Never the phone number** (`R-SEC-04`).
 - No invented figure: placeholders `[À CONFIRMER]` until the owner answers (`R-CONTENT-01`, `R-CONTENT-02`).
 - Stack (to be confirmed in ADR 0001, phase 3): Astro static, native CSS tokens, self-hosted WOFF2, AVIF/WebP,
-  Cloudflare Pages + Pages Function for the form (honeypot + time check + rate limit, Resend), no analytics.
+  Cloudflare Pages + Pages Function for the form (honeypot + time check + rate limit, Resend). Analytics: Cloudflare
+  server-side only (no script, no cookie).
+- No portrait of the owner. Freelance: "get in touch", no rate. Repo made public at launch.
 - Design must not look like a template or AI-generated: no purple/blue gradients, glassmorphism, default Inter or
   Poppins, centred hero with two buttons, bento grid, identical project cards, emoji icons, gadget cursor; not the
   CV's navy + Inter style. Art direction: phase 2, on a Design canvas.
