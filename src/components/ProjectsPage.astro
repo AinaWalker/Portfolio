@@ -1,0 +1,58 @@
+---
+import Base from '../layouts/Base.astro';
+import { projects, projectsUi } from '../content/projects';
+import { url, type Lang, type RouteKey } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = projectsUi[lang];
+const long = projects[lang].filter((p) => p.format === 'long');
+const short = projects[lang].filter((p) => p.format === 'short');
+const href = (slug: string) => url(`project-${slug}` as RouteKey, lang);
+---
+<Base lang={lang} route="projects" title={t.title} description={t.description}>
+  <header class="intro">
+    <h1 class="title">{t.h1}</h1>
+    <p class="lead">{t.lead}</p>
+  </header>
+
+  <section aria-labelledby="long">
+    <h2 id="long" class="note">{t.longTitle}</h2>
+    <ul class="rows long">
+      {long.map((p) => (
+        <li><a href={href(p.slug)}><span class="label">{p.name}</span><span class="desc">{p.title}</span><span class="note">{p.note}</span><span class="arrow" aria-hidden="true">→</span></a></li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="short-sec" aria-labelledby="short">
+    <h2 id="short" class="note">{t.shortTitle}</h2>
+    <ul class="rows short">
+      {short.map((p) => (
+        <li><a href={href(p.slug)}><span class="label">{p.name}</span><span class="note">{p.note}</span><span class="arrow" aria-hidden="true">→</span></a></li>
+      ))}
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .intro { padding-block: var(--space-8) var(--space-7); max-width: 62ch; }
+  h1 { font-size: var(--text-h1); line-height: 1.04; margin-bottom: var(--space-4); }
+  h2 { margin-bottom: var(--space-3); }
+  .rows { list-style: none; padding: 0; border-top: 1.5px solid var(--content); }
+  .rows li { border-bottom: 1px solid var(--rule); }
+  .rows a { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 3fr) auto; align-items: baseline; gap: 6px var(--space-6); padding: var(--space-5) var(--space-3); text-decoration: none; }
+  .short a { grid-template-columns: minmax(0, 9fr) minmax(0, 3fr) auto; padding-block: var(--space-4); }
+  .rows a:hover, .rows a:focus-visible { background: var(--tint); color: var(--content); }
+  .arrow { color: var(--accent); }
+  .short-sec { padding-block: var(--space-8) 80px; }
+  @media (max-width: 900px) {
+    .rows a, .short a { grid-template-columns: 1fr auto; }
+    .rows .label { grid-column: 1; }
+    .rows .desc, .rows .note { grid-column: 1; }
+    .arrow { grid-column: 2; grid-row: 1; }
+  }
+</style>

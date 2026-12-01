@@ -1,0 +1,11 @@
+---
+import CasePage from '../../../components/CasePage.astro';
+import { projects } from '../../../content/projects';
+
+export function getStaticPaths() {
+  return projects.en.map((item) => ({ params: { slug: item.slug }, props: { item } }));
+}
+
+const { item } = Astro.props;
+---
+<CasePage lang="en" item={item} />
