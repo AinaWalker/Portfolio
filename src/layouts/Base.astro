@@ -27,6 +27,9 @@ const abs = (path: string) => new URL(path, site).href;
     <link rel="alternate" hreflang="fr" href={abs(url(route, 'fr'))} />
     <link rel="alternate" hreflang="en" href={abs(url(route, 'en'))} />
     <link rel="alternate" hreflang="x-default" href={abs(url(route, 'fr'))} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#F2F1EC" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#15171C" media="(prefers-color-scheme: dark)" />
     <meta property="og:type" content="website" />
