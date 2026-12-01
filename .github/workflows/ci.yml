@@ -36,3 +36,6 @@ jobs:
         run: npm run test:browser
       - name: Lighthouse CI (mobile, 100 in every category)
         run: npm run test:lighthouse
+      - name: Lighthouse summary (scores and metrics per page)
+        if: always()
+        run: node tests/lighthouse/summary.mjs
