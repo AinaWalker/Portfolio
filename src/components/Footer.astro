@@ -1,0 +1,22 @@
+---
+import { EMAIL, LINKEDIN, ui, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+---
+<footer class="footer">
+  <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+  <a href={LINKEDIN}>LinkedIn</a>
+  <a href={t.legal.href}>{t.legal.label}</a>
+  <p class="note">{t.noTracker}</p>
+</footer>
+
+<style>
+  .footer { border-top: 1.5px solid var(--content); padding-block: var(--space-6) var(--space-7); display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-6); align-items: baseline; }
+  .note { margin-left: auto; }
+  @media (max-width: 900px) { .note { margin-left: 0; width: 100%; } }
+</style>

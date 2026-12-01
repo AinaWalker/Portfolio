@@ -1,7 +1,8 @@
 # Plan — Roadmap
 
 > Status: **phase 1 done** (PR #1), **phase 2 done** (direction D′, `specs/design.md`, prototypes validated).
-> **Phase 3 in progress** (2026-12-01).
+> **Phase 3 done locally** (2026-12-01): ADR 0001 accepted, tooling, tests first, tokens, base components, FR/EN home,
+> CI workflow. Waiting for the owner's review, then a push to check CI on `staging`.
 > Method: **SDD + TDD** at every phase. Each phase ends with the owner's approval.
 
 | Phase | Content | Done when |

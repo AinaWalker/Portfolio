@@ -13,8 +13,14 @@ Every page scores 100 in the four Lighthouse categories (Performance, Accessibil
 mobile preset.
 Test: `lighthouse`
 
-- **EX-PERF-01a** — Given the production build served locally, when Lighthouse CI runs the mobile preset on every
-  URL, then each category of each URL is 100 (assertion `minScore: 1`).
+- **EX-PERF-01a** — Given the production build served locally, when Lighthouse CI runs the mobile preset 5 times on
+  every URL, then each category of the median run of each URL is 100 (assertion `minScore: 1`,
+  `aggregationMethod: "median"`).
+
+Measurement (decided by the owner on 2026-12-01): the median of 5 runs, the aggregation Lighthouse CI documents for
+runner variance. On PR #3 a cold first run measured `benchmarkIndex` 959 (about half the usual) and a TBT of 2,480 ms
+on a page with no JavaScript, while the other runs of the same job scored 100. Every run's metrics are printed in the
+CI log, so a real regression stays visible.
 
 ### R-PERF-02 — Zero JavaScript by default
 

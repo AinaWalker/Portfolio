@@ -52,4 +52,25 @@ approval**. Current state: phases 1 and 2 done (PR #1, PR #2); phase 3 (setup) i
 
 ## Commands
 
-None yet (no code before phase 3).
+| Command | What it does |
+|---|---|
+| `npm run dev` | Local dev server |
+| `npm run test:unit` | Vitest (`tests/unit/`) |
+| `npm run build` | `astro check` + `astro build` to `dist/` |
+| `npm run test:build` | Build checks over `dist/` (`tests/build/check-dist.mjs`) |
+| `npm run test:browser` | Playwright + axe (`tests/browser/`), serves `dist/` with `tests/browser/serve.mjs` |
+| `npm run test:lighthouse` | Lighthouse CI, mobile, 100 required in the 4 categories |
+| `npm test` | Unit, build, build checks and browser tests |
+
+In this cloud container, run browser tests with
+`PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome` and Lighthouse with
+`CHROME_PATH` set to the same path. CI (`.github/workflows/ci.yml`) runs every level on each PR.
+
+## Code conventions
+
+- Texts live in `src/content/*.ts` (FR and EN side by side), routes in `src/i18n/routes.json`, UI strings in
+  `src/i18n/ui.ts`. Every new route gets both languages (`R-I18N-01`).
+- Colours only through the custom properties of `src/styles/tokens.css` (`R-DESIGN-03`); no inline `style=""`
+  (`R-SEC-02`); no client-side JavaScript (`R-PERF-02`).
+- Fonts are subset WOFF2 files in `public/fonts/` (see its `LICENSE.md`); re-subset with `pyftsubset` if a page needs
+  new characters.
