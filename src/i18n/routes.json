@@ -30,5 +30,21 @@
   "project-plateforme-bim": {
     "fr": "/projets/plateforme-bim/",
     "en": "/en/projects/plateforme-bim/"
+  },
+  "about": {
+    "fr": "/a-propos/",
+    "en": "/en/about/"
+  },
+  "colophon": {
+    "fr": "/coulisses/",
+    "en": "/en/colophon/"
+  },
+  "contact": {
+    "fr": "/contact/",
+    "en": "/en/contact/"
+  },
+  "legal": {
+    "fr": "/mentions-legales/",
+    "en": "/en/legal/"
   }
 }
