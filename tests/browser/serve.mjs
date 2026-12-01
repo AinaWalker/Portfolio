@@ -6,6 +6,23 @@ import { extname, join, normalize } from 'node:path';
 
 const root = new URL('../../dist/', import.meta.url).pathname;
 const port = Number(process.env.PORT ?? 4321);
+// Applies the `/*` block of dist/_headers, as Cloudflare Pages does, so browser tests run under the real CSP.
+const headersFile = join(root, '_headers');
+const globalHeaders = existsSync(headersFile)
+  ? Object.fromEntries(
+      (readFileSync(headersFile, 'utf8').split(/\n(?=\S)/).find((b) => b.startsWith('/*\n')) ?? '')
+        .split('\n')
+        .slice(1)
+        .filter((l) => l.includes(':'))
+        .map((l) => [l.slice(0, l.indexOf(':')).trim(), l.slice(l.indexOf(':') + 1).trim()]),
+    )
+  : {};
+// Local http server: HSTS and upgrade-insecure-requests would break plain-http tests.
+delete globalHeaders['Strict-Transport-Security'];
+if (globalHeaders['Content-Security-Policy']) {
+  globalHeaders['Content-Security-Policy'] = globalHeaders['Content-Security-Policy'].replace(/;\s*upgrade-insecure-requests/, '');
+}
+
 const types = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json',
   '.svg': 'image/svg+xml', '.png': 'image/png', '.avif': 'image/avif', '.webp': 'image/webp', '.woff2': 'font/woff2',
@@ -25,5 +42,5 @@ createServer((req, res) => {
     res.writeHead(404, { 'content-type': 'text/plain' }).end('Not found');
     return;
   }
-  res.writeHead(status, { 'content-type': types[extname(file)] ?? 'application/octet-stream' }).end(readFileSync(file));
+  res.writeHead(status, { ...globalHeaders, 'content-type': types[extname(file)] ?? 'application/octet-stream' }).end(readFileSync(file));
 }).listen(port, () => console.log(`dist/ served on http://localhost:${port}`));
