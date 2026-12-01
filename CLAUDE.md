@@ -1,7 +1,7 @@
 # CLAUDE.md
 
 Portfolio of Aina Raharison, full-stack Odoo developer. Built phase by phase; **each phase ends with the owner's
-approval**. Current state: phase 1 done (PR #1); phase 2 in progress, direction D′ chosen. See `docs/plans/roadmap.md`.
+approval**. Current state: phases 1 and 2 done (PR #1, PR #2); phase 3 (setup) in progress. See `docs/plans/roadmap.md`.
 
 ## Method: SDD + TDD (as in the owner's `belote-gasy` repository)
 

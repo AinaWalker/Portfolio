@@ -1,7 +1,7 @@
 # Plan — Roadmap
 
-> Status: **phase 1 done** (PR #1). **Phase 2 in progress**: direction D′ chosen, `specs/design.md` v0.1 written,
-> prototypes next (2026-12-01).
+> Status: **phase 1 done** (PR #1), **phase 2 done** (direction D′, `specs/design.md`, prototypes validated).
+> **Phase 3 in progress** (2026-12-01).
 > Method: **SDD + TDD** at every phase. Each phase ends with the owner's approval.
 
 | Phase | Content | Done when |

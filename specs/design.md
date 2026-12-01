@@ -133,4 +133,4 @@ Test: `browser`
 
 | Version | Status |
 |---|---|
-| **v0.1** | D′ with indigo accent, from the phase 2 canvas. Prototypes (home, one case study) to be validated |
+| **v0.1** | D′ with indigo accent, from the phase 2 canvas. Prototypes (home, case study, desktop and mobile) validated by the owner |
