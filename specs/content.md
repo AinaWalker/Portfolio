@@ -102,9 +102,8 @@ Test: `build`
 - **Chapô** : Depuis 7 ans, j'intègre des sites vitrines, des boutiques e-commerce et des portails clients sur Odoo
   (v12 à v20), WordPress et React. Je reproduis fidèlement les maquettes Figma, je rends les interfaces conformes
   aux WCAG et au RGAA, et je soigne le référencement.
-- **Ligne pratique** : Basé à Antananarivo (heure de Madagascar, UTC+3), en remote avec des équipes européennes :
-  1 à 2 h d'avance sur Paris.
-  Ouvert aux échanges sur des postes en full remote et des missions.
+- **Ligne pratique** (note mono, 14 px) : Remote depuis Antananarivo (UTC+3), 1 à 2 h d'avance sur Paris. Ouvert
+  aux postes et aux missions.
 - **Liens de contact** (des liens texte, pas des boutons) : af.raharison@gmail.com · LinkedIn · CV (PDF)
 
 **Preuve**
@@ -264,9 +263,8 @@ af.raharison@gmail.com · LinkedIn · Formulaire de contact →
 - **Lead**: For 7 years I have built showcase websites, online shops and customer portals on Odoo (v12 to v20),
   WordPress and React. I turn Figma mock-ups into faithful interfaces, make them WCAG and RGAA compliant, and take
   care of search engine optimisation.
-- **Practical line**: Based in Antananarivo (Madagascar time, UTC+3), working remotely with European teams: 1 to 2
-  hours ahead of Paris.
-  Open to conversations about full-remote roles and freelance missions.
+- **Practical line** (mono note, 14 px): Remote from Antananarivo (UTC+3), 1 to 2 hours ahead of Paris. Open to
+  roles and missions.
 - **Contact links**: af.raharison@gmail.com · LinkedIn · CV (PDF)
 
 **Proof**

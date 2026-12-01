@@ -1,7 +1,7 @@
 # CLAUDE.md
 
 Portfolio of Aina Raharison, full-stack Odoo developer. Built phase by phase; **each phase ends with the owner's
-approval**. Current state: phase 1 (strategy and content) done, under review. See `docs/plans/roadmap.md`.
+approval**. Current state: phases 1 and 2 done (PR #1, PR #2); phase 3 (setup) in progress. See `docs/plans/roadmap.md`.
 
 ## Method: SDD + TDD (as in the owner's `belote-gasy` repository)
 
@@ -35,7 +35,13 @@ approval**. Current state: phase 1 (strategy and content) done, under review. Se
 - No portrait of the owner. Freelance: "get in touch", no rate. Repo made public at launch.
 - Design must not look like a template or AI-generated: no purple/blue gradients, glassmorphism, default Inter or
   Poppins, centred hero with two buttons, bento grid, identical project cards, emoji icons, gadget cursor; not the
-  CV's navy + Inter style. Art direction: phase 2, on a Design canvas.
+  CV's navy + Inter style.
+- Art direction **D′ — Trait exact** (`specs/design.md`): one signature, a sketched line that snaps to the grid and
+  becomes the delivered screen, once per page. Tracing paper `#F2F1EC` / ink `#15171C`, accent indigo `#2F3A8F`
+  (dark: `#9AA5F2`), flat tints indigo `#DADDF2` and vanilla `#F1CF8E`. Archivo (titles), Atkinson Hyperlegible Next
+  (body, 18 px min), JetBrains Mono (notes, 14 px min), Big Shoulders Display (project names only). Dark mode by
+  `prefers-color-scheme`, no theme switch. No gradient, glass, decorative numerals or `01/02` markers.
+- Design canvas (private): https://claude.ai/artifact/6W6JSkEHzyw8qJyZvBnA5x
 
 ## Done means
 
