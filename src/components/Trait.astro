@@ -1,0 +1,49 @@
+---
+// The signature line (R-DESIGN-06): sketch strokes that straighten, snap and become the delivered screen.
+// Decorative, drawn once per page. Animation is CSS only and off under reduced motion (R-DESIGN-07).
+---
+<svg class="trait" aria-hidden="true" focusable="false" viewBox="0 0 500 470">
+  <path class="grid" d="M180 220 V 470 M232 220 V 470 M284 220 V 470 M336 220 V 470 M388 220 V 470 M440 220 V 470 M492 220 V 470" />
+  <g class="ink">
+    <path class="sketch faint" pathLength="1" d="M8 52 C 54 22, 96 80, 140 62 S 210 18, 236 84 S 250 168, 282 196" />
+    <path class="sketch soft" pathLength="1" d="M4 60 C 52 34, 100 72, 142 70 S 214 30, 240 92 S 254 170, 286 200" />
+    <path class="sketch main" pathLength="1" d="M6 56 C 54 28, 98 76, 141 66 S 212 24, 238 88 S 252 169, 284 198" />
+    <g class="screen">
+      <path class="drop" d="M284 198 V 240" />
+      <rect class="frame" x="180" y="240" width="312" height="212" />
+      <rect class="bar" x="181" y="241" width="310" height="32" />
+      <path class="heading" d="M206 312 H 388" />
+      <path class="lines" d="M206 346 H 336 M206 372 H 362 M206 398 H 310" />
+      <rect class="aside" x="402" y="306" width="72" height="110" />
+    </g>
+  </g>
+  <g class="snap">
+    <circle cx="284" cy="198" r="8" />
+    <path d="M284 174 V 186 M284 210 V 222 M260 198 H 272" />
+  </g>
+</svg>
+
+<style>
+  .trait { width: 100%; height: auto; }
+  .grid { stroke: var(--rule); stroke-width: 1; fill: none; }
+  .ink { fill: none; stroke: var(--content); stroke-linecap: round; stroke-linejoin: round; }
+  .sketch { stroke-dasharray: 1; stroke-dashoffset: 0; }
+  .faint { stroke-width: 1; opacity: 0.3; }
+  .soft { stroke-width: 1; opacity: 0.45; }
+  .main, .drop, .frame { stroke-width: 2.4; }
+  .frame { fill: var(--tint); }
+  .bar { fill: var(--accent); stroke: none; }
+  .heading { stroke-width: 6; }
+  .lines { stroke-width: 1.2; opacity: 0.6; }
+  .aside { stroke-width: 1.2; fill: var(--warm); }
+  .snap { fill: none; stroke: var(--accent); stroke-width: 2; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .sketch { animation: draw 900ms ease-out both; }
+    .soft { animation-delay: 80ms; }
+    .main { animation-delay: 160ms; }
+    .screen, .snap { animation: appear 300ms ease-out 1000ms both; }
+  }
+  @keyframes draw { from { stroke-dashoffset: 1; } }
+  @keyframes appear { from { opacity: 0; } }
+</style>

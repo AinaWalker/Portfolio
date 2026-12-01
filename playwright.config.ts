@@ -18,7 +18,7 @@ export default defineConfig({
     { name: 'desktop', use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 800 }, ...(executablePath ? { launchOptions: { executablePath } } : {}) } },
   ],
   webServer: {
-    command: 'npm run preview',
+    command: 'node tests/browser/serve.mjs',
     url: 'http://localhost:4321',
     reuseExistingServer: !process.env.CI,
   },
