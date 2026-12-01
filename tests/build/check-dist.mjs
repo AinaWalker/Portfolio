@@ -178,6 +178,31 @@ check('R-A11Y-09', 'every image has an alt attribute', () =>
   html.flatMap((f) => [...read(f).matchAll(/<img\b[^>]*>/g)].filter(([tag]) => !/\salt="/.test(tag)).map(() => `${rel(f)}: img without alt`)),
 );
 
+const longCases = ['odoo-ecommerce', 'odoo-points-de-vente-veterinaires', 'wordpress-rgaa'];
+check('R-PAGE-04', 'long case studies: sections in order, facts box, reconstructed visual, previous / next links', () =>
+  longCases.flatMap((slug) =>
+    ['fr', 'en'].flatMap((lang) => {
+      const path = routes[`project-${slug}`]?.[lang];
+      const file = path && pageFile(path);
+      if (!file || !existsSync(file)) return [`${slug} (${lang}): page missing`];
+      const page = read(file);
+      const sections = lang === 'fr' ? ['Contexte', 'Mon rôle', 'Ce que le projet demandait'] : ['Context', 'My role', 'What it took'];
+      const h2 = [...page.matchAll(/<h2[^>]*>([^<]*)<\/h2>/g)].map(([, t]) => t.trim());
+      const order = sections.map((s) => h2.indexOf(s));
+      const problems = [];
+      if (order.some((i) => i < 0) || order.some((i, n) => n > 0 && i < order[n - 1])) problems.push(`${path}: sections ${JSON.stringify(h2)}`);
+      if (!/<dl\b/.test(page)) problems.push(`${path}: no facts box`);
+      if (!/<figure[\s\S]*?<figcaption[^>]*>[^<]*(Reconstitution|Reconstruction)/.test(page)) problems.push(`${path}: no reconstructed visual with its caption`);
+      if (!/<nav[^>]+aria-label="(Autres projets|Other projects)"/.test(page)) problems.push(`${path}: no previous / next navigation`);
+      return problems;
+    }),
+  ),
+);
+
+check('R-PAGE-05', 'no client screenshot: case study images are reconstructions only', () =>
+  html.filter((f) => /\/(projets|projects)\//.test(f)).flatMap((f) => [...read(f).matchAll(/<img\b[^>]*>/g)].map(() => `${rel(f)}: <img> on a case study (visuals must be drawn reconstructions)`)),
+);
+
 if (!html.length) failures.unshift('✗ dist/ has no HTML page: run `npm run build` first');
 console.log(`build checks: ${passed} passed, ${failures.length} failed`);
 if (failures.length) {
