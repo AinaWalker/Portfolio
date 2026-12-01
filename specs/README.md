@@ -43,4 +43,5 @@ All automated levels run in GitHub Actions and block the PR.
 
 | Version | Status |
 |---|---|
-| **v0.1** | First draft from the owner's brief and CV (phase 1). Open questions Q-01 to Q-11 in `decisions.md` |
+| v0.1 | First draft from the owner's brief and CV (phase 1) |
+| **v0.2** | Owner's answers included (Q-02 to Q-11). Case studies limited to CV facts. Only Q-01 (domain) still open |

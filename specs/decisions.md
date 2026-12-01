@@ -40,11 +40,11 @@ Answers replace the `[À CONFIRMER]` placeholders in [content.md](content.md).
 | Q-01 | Domain name: which one to buy before phase 5? | open (none bought yet) |
 | Q-02 | Time difference to state | answered: Madagascar time |
 | Q-03 | Freelance: day rate or "get in touch"? | answered: get in touch |
-| Q-04 | Per project: employer, year, sector that can be named, real figures, key technical choices | open |
+| Q-04 | Per project: employer, year, sector, figures, technical choices | answered: not known. Case studies use CV facts only (`R-PAGE-04`) |
 | Q-05 | Is the split "3 long + 3 short" right? | answered: yes |
-| Q-06 | Personal sentence for "Away from the keyboard" | open |
+| Q-06 | Personal sentence | answered: "where art and technique meet" |
 | Q-07 | Portrait? | answered: none |
-| Q-08 | Sketches or notebooks to scan? | open |
+| Q-08 | Sketches to scan? | answered: none (drew as a child, no longer draws). Hand-drawn style is built |
 | Q-09 | Repository public? | answered: public at launch |
 | Q-10 | Analytics? | answered: Cloudflare server-side, no script |
-| Q-11 | Usual reply time, shown on the contact page | open |
+| Q-11 | Reply time | answered: within 48 hours |

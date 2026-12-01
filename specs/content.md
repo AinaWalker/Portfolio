@@ -72,10 +72,11 @@ Test: `browser`
 
 ### R-PAGE-04 — Case study structure
 
-Every long case study has, in this order, the sections Contexte / Context, Problème / Problem, Mon rôle / My role,
-Choix techniques / Technical choices, Résultat / Outcome, then a facts box (stack, team, year, employer), a
-reconstructed visual, and links to the previous and next case studies. Short case studies have a summary, the
-stack and the facts box.
+Every long case study has, in this order, the sections Contexte / Context, Mon rôle / My role, Ce que le projet
+demandait / What it took, then a facts box (stack, platform, "client project, anonymised"), a reconstructed and
+annotated visual, and links to the previous and next case studies. Short case studies have a summary and the stack.
+Only facts from the CV are used: no client name, year, team size or figure (Q-04: not known). Sections can be
+enriched later if the owner recovers facts.
 Test: `build`
 
 ### R-PAGE-05 — Client confidentiality
@@ -141,44 +142,38 @@ af.raharison@gmail.com · LinkedIn · Formulaire de contact →
 ### Études de cas (P-CASE)
 
 **1. E-commerce Odoo couvrant tout le processus de vente** — `odoo-ecommerce`
-- **Contexte** : [SECTEUR ET TAILLE DU CLIENT À CONFIRMER] voulait un site vitrine et une boutique en ligne sur
-  Odoo, du catalogue jusqu'au suivi de commande dans le portail client.
-- **Problème** : relier les maquettes du designer au fonctionnement natif d'Odoo (produits, panier, paiement,
-  portail) sans perdre la fidélité visuelle. [À CONFIRMER]
-- **Mon rôle** : intégration des maquettes, configuration du back-office et du portail client.
-- **Choix techniques** : [À CONFIRMER : héritage de templates QWeb, assets SCSS, version d'Odoo]
-- **Résultat** : [CHIFFRE À CONFIRMER : mise en ligne, délai, conversion, nombre de produits]
-- **Fiche** : Odoo, Figma, JIRA, Jenkins, SVN · Employeur : [Etech Consulting ? À CONFIRMER] · Année :
-  [À CONFIRMER] · Équipe : [À CONFIRMER]
+- **Contexte** : un client voulait un site vitrine et une boutique en ligne sur Odoo, couvrant tout le processus de
+  vente, du catalogue jusqu'au portail client.
+- **Mon rôle** : j'ai intégré les maquettes du designer, configuré le back-office et le portail client.
+- **Ce que le projet demandait** : rester fidèle aux maquettes Figma tout en s'appuyant sur les fonctions natives
+  d'Odoo (site web, e-commerce, portail), et livrer en suivant les tickets JIRA et l'intégration continue (Jenkins).
+- **Fiche** : Odoo, Figma, JIRA, Jenkins, SVN · Site web · Projet client, anonymisé
 
 **2. Gestion de points de vente vétérinaires** — `odoo-points-de-vente-veterinaires`
-- **Contexte** : un réseau de points de vente de produits animaliers et vétérinaires [TAILLE DU RÉSEAU À CONFIRMER].
-- **Problème** : permettre aux clients de trouver un point de vente sur une carte et de gérer leurs commandes dans
-  le portail. [À CONFIRMER]
-- **Mon rôle** : intégration des maquettes, back-office et portail client, avec les designers et l'équipe backend.
-- **Choix techniques** : intégration de l'API Google Maps dans Odoo, déploiement sur Odoo.sh. [DÉTAILS À CONFIRMER :
-  chargement de la carte, géolocalisation, accessibilité de la carte]
-- **Résultat** : [CHIFFRE À CONFIRMER : nombre de points de vente, usage]
-- **Fiche** : Odoo, Odoo.sh, API Google Maps, Git, GitHub, SVN, Figma, JIRA · Employeur, année, équipe :
-  [À CONFIRMER]
+- **Contexte** : une application de gestion de points de vente de produits animaliers et vétérinaires, construite
+  sur Odoo et reliée à l'API Google Maps.
+- **Mon rôle** : j'ai intégré les maquettes, travaillé sur le back-office et le portail client, en collaboration
+  avec les designers et l'équipe backend.
+- **Ce que le projet demandait** : intégrer une carte Google Maps dans des écrans Odoo, travailler à plusieurs
+  équipes sur le même code (Git, GitHub, SVN) et déployer sur Odoo.sh.
+- **Fiche** : Odoo, Odoo.sh, API Google Maps, Git, GitHub, SVN, Figma, JIRA · Application web · Projet client,
+  anonymisé
 
 **3. Site WordPress conforme au RGAA** — `wordpress-rgaa`
-- **Contexte** : un site vitrine soumis à une obligation d'accessibilité [TYPE D'ORGANISME À CONFIRMER].
-- **Problème** : intégrer les maquettes tout en respectant le RGAA et les WCAG : contrastes, navigation au clavier,
-  structure, formulaires.
-- **Mon rôle** : intégration accessible des maquettes et configuration du back-office.
-- **Choix techniques** : [À CONFIRMER : outils d'audit, critères les plus difficiles, tests avec lecteur d'écran]
-- **Résultat** : [TAUX DE CONFORMITÉ RGAA À CONFIRMER]
-- **Fiche** : WordPress, Figma, JIRA, Jenkins, SVN · Employeur, année, équipe : [À CONFIRMER]
+- **Contexte** : un site vitrine WordPress qui devait être conforme au RGAA et aux WCAG.
+- **Mon rôle** : j'ai intégré les maquettes de façon accessible et configuré le back-office.
+- **Ce que le projet demandait** : appliquer les exigences du RGAA dès l'intégration : contrastes suffisants,
+  navigation complète au clavier, titres et zones bien structurés, formulaires correctement étiquetés.
+- **Fiche** : WordPress, Figma, JIRA, Jenkins, SVN · Site web · Projet client, anonymisé
 
 **4. Application immobilière web et mobile** (court) — `immobilier-web-mobile`
 - Une application de vente et de location immobilière, sur le web et sur mobile. J'ai intégré les maquettes sur les
   deux plateformes et configuré le back-office Strapi.
-- **Fiche** : React, React Native, Strapi, Git, GitLab, Figma, JIRA · Résultat : [À CONFIRMER]
+- **Fiche** : React, React Native, Strapi, Git, GitLab, Figma, JIRA
 
 **5. Application de membres avec gamification** (court) — `membres-gamification`
-- Une application de gestion de membres, avec des mécaniques de jeu [LESQUELLES ? À CONFIRMER]. J'ai intégré les
-  maquettes web et mobile et configuré le back-office.
+- Une application de gestion de membres avec de la gamification. J'ai intégré les maquettes web et mobile et
+  configuré le back-office.
 - **Fiche** : React, React Native, Git, GitLab, Figma, JIRA
 
 **6. Plateforme BIM** (court) — `plateforme-bim`
@@ -190,8 +185,8 @@ af.raharison@gmail.com · LinkedIn · Formulaire de contact →
 
 - **H1** : Intégrateur dans l'âme, développeur Odoo de métier.
 - J'ai commencé par l'intégration web chez Etech Consulting en 2019 : six ans à transformer des maquettes Figma et
-  Zeplin en interfaces responsive, au sein d'équipes de design, de backend et de SEO. J'y ai découvert Odoo, que je
-  n'ai plus quitté : site web, e-commerce, portail client, puis modules Python.
+  Zeplin en interfaces responsive, au sein d'équipes de design, de backend et de SEO. J'y ai aussi intégré des sites
+  WordPress et Odoo : site vitrine, e-commerce, portail client et back-office.
 - Après une année en freelance (intégration Odoo, un site WordPress pour un consultant en hôtellerie et
   restauration), j'ai rejoint Captivea en février 2026 comme développeur Odoo full-stack.
 - Je suis autonome, curieux et adaptable, à l'aise avec les clients comme en équipe, et fiable sur les délais
@@ -211,8 +206,9 @@ af.raharison@gmail.com · LinkedIn · Formulaire de contact →
 - **Formation** : Master II en informatique, Institut Supérieur Polytechnique de Madagascar (2019) · Licence en
   informatique, ISPM (2016).
 - **Langues** : malgache (langue maternelle), français (courant), anglais (intermédiaire).
-- **En dehors du code** : Je dessine, je fais de la musique, je joue aux jeux vidéo et au basket, et je cuisine.
-  [UNE PHRASE PERSONNELLE À CONFIRMER]
+- **En dehors du code** : J'aime les endroits où l'art et la technique se croisent. Enfant, je dessinais sans
+  arrêt ; aujourd'hui, j'aime toujours le dessin, et c'est un peu de ce regard que je mets dans chaque intégration.
+  À côté : musique, jeux vidéo, basket et cuisine.
 
 ### Coulisses (P-COLOPHON)
 
@@ -232,7 +228,7 @@ af.raharison@gmail.com · LinkedIn · Formulaire de contact →
 ### Contact (P-CONTACT)
 
 - **H1** : Écrivez-moi.
-- Un poste en remote, une mission Odoo ou une question sur l'accessibilité : je réponds sous [DÉLAI À CONFIRMER].
+- Un poste en remote, une mission Odoo ou une question sur l'accessibilité : je réponds sous 48 h.
 - af.raharison@gmail.com · LinkedIn
 - Formulaire : voir [contact.md](contact.md).
 - Votre message m'est transmis par email et n'est stocké nulle part ailleurs. Détails dans les mentions légales.
@@ -240,7 +236,7 @@ af.raharison@gmail.com · LinkedIn · Formulaire de contact →
 ### Message envoyé (P-THANKS)
 
 - **H1** : Merci, votre message est parti.
-- Je vous réponds sous [DÉLAI À CONFIRMER]. Retour à l'accueil · Voir les projets
+- Je vous réponds sous 48 h. Retour à l'accueil · Voir les projets
 
 ### Mentions légales et confidentialité (P-LEGAL)
 
@@ -303,30 +299,29 @@ af.raharison@gmail.com · LinkedIn · Contact form →
 ### Case studies (P-CASE)
 
 **1. Odoo e-commerce covering the whole sales process** — `odoo-ecommerce`
-- **Context**: [CLIENT SECTOR AND SIZE TO CONFIRM] wanted a showcase website and an online shop on Odoo, from the
-  catalogue to order tracking in the customer portal.
-- **Problem**: connect the designer's mock-ups to Odoo's native behaviour (products, cart, payment, portal) without
-  losing visual fidelity. [TO CONFIRM]
-- **My role**: mock-up integration, back-office and customer portal configuration.
-- **Technical choices**: [TO CONFIRM]
-- **Outcome**: [FIGURE TO CONFIRM]
-- **Facts**: Odoo, Figma, JIRA, Jenkins, SVN · Employer, year, team: [TO CONFIRM]
+- **Context**: a client wanted a showcase website and an online shop on Odoo, covering the whole sales process, from
+  the catalogue to the customer portal.
+- **My role**: I integrated the designer's mock-ups and configured the back office and the customer portal.
+- **What it took**: staying true to the Figma mock-ups while building on Odoo's native features (website,
+  e-commerce, portal), and delivering through JIRA tickets and continuous integration (Jenkins).
+- **Facts**: Odoo, Figma, JIRA, Jenkins, SVN · Website · Client project, anonymised
 
 **2. Veterinary points of sale** — `odoo-points-de-vente-veterinaires`
-- **Context**: a network of pet and veterinary product stores [NETWORK SIZE TO CONFIRM].
-- **Problem**: let customers find a store on a map and manage their orders in the portal. [TO CONFIRM]
-- **My role**: mock-up integration, back office and customer portal, with the designers and the back-end team.
-- **Technical choices**: Google Maps API integrated in Odoo, deployed on Odoo.sh. [DETAILS TO CONFIRM]
-- **Outcome**: [FIGURE TO CONFIRM]
-- **Facts**: Odoo, Odoo.sh, Google Maps API, Git, GitHub, SVN, Figma, JIRA
+- **Context**: an application to manage pet and veterinary product stores, built on Odoo and connected to the
+  Google Maps API.
+- **My role**: I integrated the mock-ups and worked on the back office and the customer portal, with the designers
+  and the back-end team.
+- **What it took**: embedding a Google Maps map in Odoo screens, several teams working on the same code (Git,
+  GitHub, SVN), and deploying on Odoo.sh.
+- **Facts**: Odoo, Odoo.sh, Google Maps API, Git, GitHub, SVN, Figma, JIRA · Web application · Client project,
+  anonymised
 
 **3. RGAA-compliant WordPress site** — `wordpress-rgaa`
-- **Context**: a showcase website with a legal accessibility obligation [TYPE OF ORGANISATION TO CONFIRM].
-- **Problem**: integrate the mock-ups while meeting RGAA and WCAG: contrast, keyboard navigation, structure, forms.
-- **My role**: accessible mock-up integration and back-office configuration.
-- **Technical choices**: [TO CONFIRM]
-- **Outcome**: [RGAA COMPLIANCE RATE TO CONFIRM]
-- **Facts**: WordPress, Figma, JIRA, Jenkins, SVN
+- **Context**: a WordPress showcase website that had to comply with RGAA and WCAG.
+- **My role**: I integrated the mock-ups accessibly and configured the back office.
+- **What it took**: applying RGAA requirements from the start of the integration: sufficient contrast, full
+  keyboard navigation, well-structured headings and regions, properly labelled forms.
+- **Facts**: WordPress, Figma, JIRA, Jenkins, SVN · Website · Client project, anonymised
 
 **4. Real-estate app, web and mobile** (short) — `immobilier-web-mobile`
 - An app to buy, sell and rent property, on the web and on mobile. I integrated the mock-ups on both platforms and
@@ -334,8 +329,8 @@ af.raharison@gmail.com · LinkedIn · Contact form →
 - **Facts**: React, React Native, Strapi, Git, GitLab, Figma, JIRA
 
 **5. Members app with gamification** (short) — `membres-gamification`
-- A members management app with game mechanics [WHICH ONES? TO CONFIRM]. I integrated the web and mobile mock-ups
-  and configured the back office.
+- A members management app with gamification. I integrated the web and mobile mock-ups and configured the back
+  office.
 - **Facts**: React, React Native, Git, GitLab, Figma, JIRA
 
 **6. BIM platform** (short) — `plateforme-bim`
@@ -347,8 +342,8 @@ af.raharison@gmail.com · LinkedIn · Contact form →
 
 - **H1**: An integrator at heart, an Odoo developer by trade.
 - I started as a web integrator at Etech Consulting in 2019: six years turning Figma and Zeplin mock-ups into
-  responsive interfaces, in teams of designers, back-end developers and SEO specialists. That is where I met Odoo,
-  and I never left it: website, e-commerce, customer portal, then Python modules.
+  responsive interfaces, in teams of designers, back-end developers and SEO specialists. I also built WordPress and
+  Odoo sites there: showcase sites, e-commerce, customer portals and back offices.
 - After a year as a freelancer (Odoo integration, a WordPress site for a hospitality consultant), I joined Captivea
   in February 2026 as a full-stack Odoo developer.
 - I am autonomous, curious and adaptable, at ease with clients and in a team, and reliable on tight deadlines.
@@ -357,8 +352,9 @@ af.raharison@gmail.com · LinkedIn · Contact form →
 - **Education**: Master's degree in computer science, Institut Supérieur Polytechnique de Madagascar (2019) ·
   Bachelor's degree in computer science, ISPM (2016).
 - **Languages**: Malagasy (native), French (fluent), English (intermediate).
-- **Away from the keyboard**: I draw, play music, play video games and basketball, and cook. [PERSONAL SENTENCE TO
-  CONFIRM]
+- **Away from the keyboard**: I like the places where art and technique meet. As a child I drew all the time; I
+  still love drawing, and I bring a bit of that eye to every integration. Besides that: music, video games,
+  basketball and cooking.
 
 ### Colophon (P-COLOPHON)
 
@@ -369,13 +365,13 @@ af.raharison@gmail.com · LinkedIn · Contact form →
 ### Contact (P-CONTACT)
 
 - **H1**: Write to me.
-- A remote role, an Odoo mission or a question about accessibility: I reply within [DELAY TO CONFIRM].
+- A remote role, an Odoo mission or a question about accessibility: I reply within 48 hours.
 - Your message is sent to me by email and stored nowhere else. Details in the legal notice.
 
 ### Message sent (P-THANKS)
 
 - **H1**: Thank you, your message is on its way.
-- I will reply within [DELAY TO CONFIRM]. Back to home · See the projects
+- I will reply within 48 hours. Back to home · See the projects
 
 ### Legal notice and privacy (P-LEGAL)
 
@@ -396,7 +392,7 @@ af.raharison@gmail.com · LinkedIn · Contact form →
 | V3 | Store map reconstruction | Built | A drawn map, not a Google Maps screenshot |
 | V4 | RGAA WordPress page with accessibility annotations (tab order, contrast) | Built | Shows the method, not the client |
 | V5 | Simple screen outlines for the 3 short projects | Built | One annotated outline each |
-| V6 | Hand-drawn sketches and annotations | Owner (scans) | Vectorised to light SVG (Q-08) |
+| V6 | Hand-drawn style lines and annotations | Built (the owner no longer draws, Q-08) | Light inline SVG |
 | V7 | Open Graph images 1200 × 630, per page, FR and EN | Built | Static |
 | V8 | Favicon and icon | Built in phase 2 | From the chosen art direction |
 | V9 | CV as PDF, FR and EN, **without the phone number** | From the CV canvas | `R-SEC-04` |
