@@ -111,6 +111,73 @@ check('R-SEC-02', 'no inline <style> or style="" (CSP without unsafe-inline)', (
   html.filter((f) => /<style\b|\sstyle="/.test(read(f))).map((f) => `${rel(f)}: inline style`),
 );
 
+check('R-SEO-03', 'sitemap.xml lists every route with FR / EN alternates; robots.txt points to it', () => {
+  const problems = [];
+  const sitemap = existsSync(join(dist, 'sitemap.xml')) ? read(join(dist, 'sitemap.xml')) : '';
+  if (!sitemap) problems.push('no sitemap.xml');
+  for (const urls of Object.values(routes)) {
+    for (const lang of ['fr', 'en']) {
+      if (!new RegExp(`<loc>[^<]*${urls[lang].replace(/\//g, '\\/')}</loc>`).test(sitemap)) problems.push(`sitemap: no <loc> for ${urls[lang]}`);
+    }
+  }
+  if (sitemap && !/xhtml:link[^>]+hreflang="en"/.test(sitemap)) problems.push('sitemap: no hreflang alternates');
+  if (/404/.test(sitemap)) problems.push('sitemap lists a 404 page');
+  const robots = existsSync(join(dist, 'robots.txt')) ? read(join(dist, 'robots.txt')) : '';
+  if (!/^Sitemap: https?:\/\/\S+\/sitemap\.xml$/m.test(robots)) problems.push('robots.txt has no Sitemap line');
+  if (/^Disallow: \/$/m.test(robots)) problems.push('robots.txt blocks the site');
+  return problems;
+});
+
+check('R-SEO-03', '404 pages exist in both languages and are not indexed', () =>
+  ['404.html', 'en/404.html'].flatMap((f) => {
+    const file = join(dist, f);
+    if (!existsSync(file)) return [`missing ${f}`];
+    return /<meta name="robots" content="noindex/.test(read(file)) ? [] : [`${f}: no noindex`];
+  }),
+);
+
+check('R-SEO-02', 'home pages carry JSON-LD ProfilePage with a Person and no phone', () =>
+  ['fr', 'en'].flatMap((lang) => {
+    const file = pageFile(routes.home[lang]);
+    const match = existsSync(file) && read(file).match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+    if (!match) return [`${routes.home[lang]}: no JSON-LD`];
+    const data = JSON.parse(match[1]);
+    const problems = [];
+    if (data['@type'] !== 'ProfilePage') problems.push(`${routes.home[lang]}: @type is ${data['@type']}`);
+    const person = data.mainEntity ?? {};
+    if (person['@type'] !== 'Person') problems.push(`${routes.home[lang]}: mainEntity is not a Person`);
+    for (const key of ['name', 'jobTitle', 'address', 'sameAs', 'knowsLanguage', 'knowsAbout']) {
+      if (!person[key]) problems.push(`${routes.home[lang]}: Person has no ${key}`);
+    }
+    if (/telephone|\+261/.test(match[1])) problems.push(`${routes.home[lang]}: phone in JSON-LD`);
+    return problems;
+  }),
+);
+
+check('R-DESIGN-06 / EX-DESIGN-06a', 'at most one signature line per page, hidden from assistive technology', () =>
+  html.flatMap((f) => {
+    const lines = [...read(f).matchAll(/<svg[^>]*class="[^"]*\btrait\b[^"]*"[^>]*>/g)].map(([tag]) => tag);
+    const problems = lines.length > 1 ? [`${rel(f)}: ${lines.length} lines`] : [];
+    return problems.concat(lines.filter((tag) => !/aria-hidden="true"/.test(tag)).map(() => `${rel(f)}: line not aria-hidden`));
+  }),
+);
+
+check('R-PAGE-02', 'footer has email, LinkedIn, legal page and the no-tracker line', () =>
+  html.flatMap((f) => {
+    const footer = read(f).match(/<footer[\s\S]*?<\/footer>/)?.[0] ?? '';
+    const problems = [];
+    if (!/href="mailto:af\.raharison@gmail\.com"/.test(footer)) problems.push(`${rel(f)}: no email`);
+    if (!/linkedin\.com\/in\/aina-fanambinana-raharison/.test(footer)) problems.push(`${rel(f)}: no LinkedIn`);
+    if (!/href="\/(en\/legal|mentions-legales)\/"/.test(footer)) problems.push(`${rel(f)}: no legal link`);
+    if (!/(Site sans traceur ni cookie|No trackers, no cookies)/.test(footer)) problems.push(`${rel(f)}: no no-tracker line`);
+    return problems;
+  }),
+);
+
+check('R-A11Y-09', 'every image has an alt attribute', () =>
+  html.flatMap((f) => [...read(f).matchAll(/<img\b[^>]*>/g)].filter(([tag]) => !/\salt="/.test(tag)).map(() => `${rel(f)}: img without alt`)),
+);
+
 if (!html.length) failures.unshift('✗ dist/ has no HTML page: run `npm run build` first');
 console.log(`build checks: ${passed} passed, ${failures.length} failed`);
 if (failures.length) {
