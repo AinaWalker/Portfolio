@@ -203,6 +203,28 @@ check('R-PAGE-05', 'no client screenshot: case study images are reconstructions 
   html.filter((f) => /\/(projets|projects)\//.test(f)).flatMap((f) => [...read(f).matchAll(/<img\b[^>]*>/g)].map(() => `${rel(f)}: <img> on a case study (visuals must be drawn reconstructions)`)),
 );
 
+check('R-SEC-04 / EX-SEC-04a', 'CV PDFs exist and their HTML sources (cv/) have no phone number', () => {
+  const problems = ['cv-aina-raharison.pdf', 'en/cv-aina-raharison.pdf']
+    .filter((f) => !existsSync(join(dist, f)) || !read(join(dist, f)).startsWith('%PDF'))
+    .map((f) => `missing or invalid ${f}`);
+  for (const source of ['cv/cv-fr.html', 'cv/cv-en.html']) {
+    const file = join(root, source);
+    if (!existsSync(file)) problems.push(`missing ${source}`);
+    else if (/\+261|tel:|\b03[2348][\s.]?\d{2}[\s.]?\d{3}[\s.]?\d{2}\b/.test(read(file))) problems.push(`${source}: phone pattern`);
+    else if (/\[À CONFIRMER|\[Ajoute/.test(read(file))) problems.push(`${source}: placeholder`);
+  }
+  return problems;
+});
+
+check('R-PAGE-02', 'footer links to the CV in the page language', () =>
+  html.flatMap((f) => {
+    const footer = read(f).match(/<footer[\s\S]*?<\/footer>/)?.[0] ?? '';
+    const lang = read(f).match(/<html[^>]+lang="(fr|en)"/)?.[1];
+    const href = lang === 'en' ? '/en/cv-aina-raharison.pdf' : '/cv-aina-raharison.pdf';
+    return footer.includes(`href="${href}"`) ? [] : [`${rel(f)}: no CV link to ${href}`];
+  }),
+);
+
 if (!html.length) failures.unshift('✗ dist/ has no HTML page: run `npm run build` first');
 console.log(`build checks: ${passed} passed, ${failures.length} failed`);
 if (failures.length) {
