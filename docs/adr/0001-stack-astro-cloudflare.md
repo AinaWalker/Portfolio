@@ -1,6 +1,6 @@
 # ADR 0001 — Stack: Astro (static) + Cloudflare Pages
 
-- **Status**: proposed (waiting for the owner's approval of the dependencies)
+- **Status**: accepted (dependencies approved by the owner on 2026-12-01)
 - **Date**: 2026-12-01
 
 ## Context
@@ -47,7 +47,7 @@ with one **Pages Function** for the contact form.
 |---|---|---|---|---|
 | `astro` | 7.4.x | 3.0 MB (+ Vite, sharp for images) | Static site generator, i18n routing, image pipeline | Eleventy: no type checking, images and i18n by hand |
 | `@astrojs/check` | 0.9.x | 16 kB | `astro check` in CI: types in `.astro` files | — |
-| `typescript` | 7.0.x | 2.5 MB | Required by `astro check`; code written in TypeScript | — |
+| `typescript` | 6.0.x | 2.5 MB | Required by `astro check`; code written in TypeScript | — |
 | `vitest` | 5.1.x | 2.9 MB | `unit` tests: contrast pairs, contact function, i18n helpers, report reader | Node's test runner: no TypeScript without a loader |
 | `@playwright/test` | 1.65.x | 29 kB (browser installed separately) | `browser` tests: keyboard, focus, reduced motion, no-JS, sizes | — |
 | `@axe-core/playwright` | 4.14.x | 49 kB | axe inside Playwright (`R-A11Y-01`) | pa11y: a second browser stack |
