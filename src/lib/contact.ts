@@ -159,18 +159,21 @@ export async function handleContact(request: Request, env: ContactEnv, options: 
     return html(renderForm(await page(), { lang, ts, values, errors }), 400);
   }
 
-  const response = await options.fetchImpl('https://api.resend.com/emails', {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      from: env.CONTACT_FROM || 'Portfolio <onboarding@resend.dev>',
-      to: [env.CONTACT_TO],
-      reply_to: values.email,
-      subject: text[lang].subject(values.name),
-      text: `${values.name} <${values.email}>\n\n${values.message}\n`,
-    }),
-  });
-  if (!response.ok) {
+  // A network error is handled like an API error: the visitor gets the form back and the fallback address.
+  const response = await options
+    .fetchImpl('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        from: env.CONTACT_FROM || 'Portfolio <onboarding@resend.dev>',
+        to: [env.CONTACT_TO],
+        reply_to: values.email,
+        subject: text[lang].subject(values.name),
+        text: `${values.name} <${values.email}>\n\n${values.message}\n`,
+      }),
+    })
+    .catch(() => null);
+  if (!response?.ok) {
     const ts = await signTimestamp(options.now - MIN_AGE_MS, env.FORM_SECRET);
     return html(renderForm(await page(), { lang, ts, values, notice: text[lang].failed }), 502);
   }
