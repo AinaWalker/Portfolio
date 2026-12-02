@@ -228,7 +228,8 @@ Test: `build` (the `_headers` file), `deploy`
 ### R-SEC-03 — Other headers
 
 Every response carries `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, a
-`Permissions-Policy` that turns off camera, microphone, geolocation, payment and interest-cohort, and
+`Permissions-Policy` that turns off camera, microphone, geolocation and payment (`interest-cohort` is left out:
+FLoC was abandoned and browsers warn about the unknown feature in the console), and
 `Cross-Origin-Opener-Policy: same-origin`.
 Test: `deploy`
 

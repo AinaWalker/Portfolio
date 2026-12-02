@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Trait from './Trait.astro';
 import { home } from '../content/home';
-import { EMAIL, LINKEDIN, type Lang } from '../i18n/ui';
+import { EMAIL, LINKEDIN, cvHref, ui, type Lang } from '../i18n/ui';
 
 interface Props {
   lang: Lang;
@@ -10,15 +10,33 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = home[lang];
+
+// R-SEO-02: ProfilePage + Person, no phone number.
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  inLanguage: lang,
+  mainEntity: {
+    '@type': 'Person',
+    name: 'Aina Fanambinana Raharison',
+    jobTitle: lang === 'fr' ? 'Développeur Odoo full-stack' : 'Full-stack Odoo developer',
+    email: `mailto:${EMAIL}`,
+    address: { '@type': 'PostalAddress', addressLocality: 'Antananarivo', addressCountry: 'MG' },
+    sameAs: [LINKEDIN],
+    knowsLanguage: ['mg', 'fr', 'en'],
+    knowsAbout: ['Odoo', 'Python', 'QWeb', 'JavaScript', 'React', 'React Native', 'WordPress', 'WCAG', 'RGAA', 'SEO'],
+  },
+};
 ---
 <Base lang={lang} route="home" title={t.title} description={t.description}>
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   <section class="hero" aria-labelledby="h1">
     <div>
       <p class="note">{t.eyebrow}</p>
       <h1 id="h1" class="title">{t.h1}</h1>
       <p class="lead">{t.lead}</p>
       <p class="note practical">{t.practical}</p>
-      <p class="links"><a href={`mailto:${EMAIL}`}>{EMAIL}</a><a href={LINKEDIN}>LinkedIn</a></p>
+      <p class="links"><a href={`mailto:${EMAIL}`}>{EMAIL}</a><a href={LINKEDIN}>LinkedIn</a><a href={cvHref[lang]}>{ui[lang].cv}</a></p>
     </div>
     <Trait />
   </section>

@@ -32,3 +32,16 @@ for (const path of pages) {
     await context.close();
   });
 }
+
+for (const path of pages) {
+  test(`R-SEC-02 / EX-SEC-02b: ${path} loads with no CSP violation`, async ({ page }) => {
+    const violations: string[] = [];
+    page.on('console', (message) => {
+      if (/Content Security Policy|Refused to/.test(message.text())) violations.push(message.text());
+    });
+    const response = await page.goto(path);
+    expect(response?.headers()['content-security-policy'], 'the test server applies dist/_headers').toBeTruthy();
+    await page.waitForLoadState('networkidle');
+    expect(violations).toEqual([]);
+  });
+}

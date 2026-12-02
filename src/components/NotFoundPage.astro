@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import { notFound } from '../content/notfound';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = notFound[lang];
+---
+<Base lang={lang} title={t.title} description={t.description} noindex>
+  <section class="nf" aria-labelledby="h1">
+    <p class="note">404</p>
+    <h1 id="h1" class="title">{t.h1}</h1>
+    <ul>
+      {t.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .nf { padding-block: var(--space-9); }
+  h1 { font-size: var(--text-h1); line-height: 1.04; margin-block: var(--space-4) var(--space-6); max-width: 18ch; }
+  ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-6); }
+  a { display: inline-block; padding-block: 4px; }
+</style>

@@ -111,6 +111,179 @@ check('R-SEC-02', 'no inline <style> or style="" (CSP without unsafe-inline)', (
   html.filter((f) => /<style\b|\sstyle="/.test(read(f))).map((f) => `${rel(f)}: inline style`),
 );
 
+check('R-SEO-03', 'sitemap.xml lists every route with FR / EN alternates; robots.txt points to it', () => {
+  const problems = [];
+  const sitemap = existsSync(join(dist, 'sitemap.xml')) ? read(join(dist, 'sitemap.xml')) : '';
+  if (!sitemap) problems.push('no sitemap.xml');
+  for (const urls of Object.values(routes)) {
+    for (const lang of ['fr', 'en']) {
+      if (!new RegExp(`<loc>[^<]*${urls[lang].replace(/\//g, '\\/')}</loc>`).test(sitemap)) problems.push(`sitemap: no <loc> for ${urls[lang]}`);
+    }
+  }
+  if (sitemap && !/xhtml:link[^>]+hreflang="en"/.test(sitemap)) problems.push('sitemap: no hreflang alternates');
+  if (/404/.test(sitemap)) problems.push('sitemap lists a 404 page');
+  const robots = existsSync(join(dist, 'robots.txt')) ? read(join(dist, 'robots.txt')) : '';
+  if (!/^Sitemap: https?:\/\/\S+\/sitemap\.xml$/m.test(robots)) problems.push('robots.txt has no Sitemap line');
+  if (/^Disallow: \/$/m.test(robots)) problems.push('robots.txt blocks the site');
+  return problems;
+});
+
+check('R-SEO-03', '404 pages exist in both languages and are not indexed', () =>
+  ['404.html', 'en/404.html'].flatMap((f) => {
+    const file = join(dist, f);
+    if (!existsSync(file)) return [`missing ${f}`];
+    return /<meta name="robots" content="noindex/.test(read(file)) ? [] : [`${f}: no noindex`];
+  }),
+);
+
+check('R-SEO-02', 'home pages carry JSON-LD ProfilePage with a Person and no phone', () =>
+  ['fr', 'en'].flatMap((lang) => {
+    const file = pageFile(routes.home[lang]);
+    const match = existsSync(file) && read(file).match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+    if (!match) return [`${routes.home[lang]}: no JSON-LD`];
+    const data = JSON.parse(match[1]);
+    const problems = [];
+    if (data['@type'] !== 'ProfilePage') problems.push(`${routes.home[lang]}: @type is ${data['@type']}`);
+    const person = data.mainEntity ?? {};
+    if (person['@type'] !== 'Person') problems.push(`${routes.home[lang]}: mainEntity is not a Person`);
+    for (const key of ['name', 'jobTitle', 'address', 'sameAs', 'knowsLanguage', 'knowsAbout']) {
+      if (!person[key]) problems.push(`${routes.home[lang]}: Person has no ${key}`);
+    }
+    if (/telephone|\+261/.test(match[1])) problems.push(`${routes.home[lang]}: phone in JSON-LD`);
+    return problems;
+  }),
+);
+
+check('R-DESIGN-06 / EX-DESIGN-06a', 'at most one signature line per page, hidden from assistive technology', () =>
+  html.flatMap((f) => {
+    const lines = [...read(f).matchAll(/<svg[^>]*class="[^"]*\btrait\b[^"]*"[^>]*>/g)].map(([tag]) => tag);
+    const problems = lines.length > 1 ? [`${rel(f)}: ${lines.length} lines`] : [];
+    return problems.concat(lines.filter((tag) => !/aria-hidden="true"/.test(tag)).map(() => `${rel(f)}: line not aria-hidden`));
+  }),
+);
+
+check('R-PAGE-02', 'footer has email, LinkedIn, legal page and the no-tracker line', () =>
+  html.flatMap((f) => {
+    const footer = read(f).match(/<footer[\s\S]*?<\/footer>/)?.[0] ?? '';
+    const problems = [];
+    if (!/href="mailto:af\.raharison@gmail\.com"/.test(footer)) problems.push(`${rel(f)}: no email`);
+    if (!/linkedin\.com\/in\/aina-fanambinana-raharison/.test(footer)) problems.push(`${rel(f)}: no LinkedIn`);
+    if (!/href="\/(en\/legal|mentions-legales)\/"/.test(footer)) problems.push(`${rel(f)}: no legal link`);
+    if (!/(Site sans traceur ni cookie|No trackers, no cookies)/.test(footer)) problems.push(`${rel(f)}: no no-tracker line`);
+    return problems;
+  }),
+);
+
+check('R-A11Y-09', 'every image has an alt attribute', () =>
+  html.flatMap((f) => [...read(f).matchAll(/<img\b[^>]*>/g)].filter(([tag]) => !/\salt="/.test(tag)).map(() => `${rel(f)}: img without alt`)),
+);
+
+const longCases = ['odoo-ecommerce', 'odoo-points-de-vente-veterinaires', 'wordpress-rgaa'];
+check('R-PAGE-04', 'long case studies: sections in order, facts box, reconstructed visual, previous / next links', () =>
+  longCases.flatMap((slug) =>
+    ['fr', 'en'].flatMap((lang) => {
+      const path = routes[`project-${slug}`]?.[lang];
+      const file = path && pageFile(path);
+      if (!file || !existsSync(file)) return [`${slug} (${lang}): page missing`];
+      const page = read(file);
+      const sections = lang === 'fr' ? ['Contexte', 'Mon rôle', 'Ce que le projet demandait'] : ['Context', 'My role', 'What it took'];
+      const h2 = [...page.matchAll(/<h2[^>]*>([^<]*)<\/h2>/g)].map(([, t]) => t.trim());
+      const order = sections.map((s) => h2.indexOf(s));
+      const problems = [];
+      if (order.some((i) => i < 0) || order.some((i, n) => n > 0 && i < order[n - 1])) problems.push(`${path}: sections ${JSON.stringify(h2)}`);
+      if (!/<dl\b/.test(page)) problems.push(`${path}: no facts box`);
+      if (!/<figure[\s\S]*?<figcaption[^>]*>[^<]*(Reconstitution|Reconstruction)/.test(page)) problems.push(`${path}: no reconstructed visual with its caption`);
+      if (!/<nav[^>]+aria-label="(Autres projets|Other projects)"/.test(page)) problems.push(`${path}: no previous / next navigation`);
+      return problems;
+    }),
+  ),
+);
+
+check('R-PAGE-05', 'no client screenshot: case study images are reconstructions only', () =>
+  html.filter((f) => /\/(projets|projects)\//.test(f)).flatMap((f) => [...read(f).matchAll(/<img\b[^>]*>/g)].map(() => `${rel(f)}: <img> on a case study (visuals must be drawn reconstructions)`)),
+);
+
+check('R-SEC-04 / EX-SEC-04a', 'CV PDFs exist and their HTML sources (cv/) have no phone number', () => {
+  const problems = ['cv-aina-raharison.pdf', 'en/cv-aina-raharison.pdf']
+    .filter((f) => !existsSync(join(dist, f)) || !read(join(dist, f)).startsWith('%PDF'))
+    .map((f) => `missing or invalid ${f}`);
+  for (const source of ['cv/cv-fr.html', 'cv/cv-en.html']) {
+    const file = join(root, source);
+    if (!existsSync(file)) problems.push(`missing ${source}`);
+    else if (/\+261|tel:|\b03[2348][\s.]?\d{2}[\s.]?\d{3}[\s.]?\d{2}\b/.test(read(file))) problems.push(`${source}: phone pattern`);
+    else if (/\[À CONFIRMER|\[Ajoute/.test(read(file))) problems.push(`${source}: placeholder`);
+  }
+  return problems;
+});
+
+check('R-PAGE-02', 'footer links to the CV in the page language', () =>
+  html.flatMap((f) => {
+    const footer = read(f).match(/<footer[\s\S]*?<\/footer>/)?.[0] ?? '';
+    const lang = read(f).match(/<html[^>]+lang="(fr|en)"/)?.[1];
+    const href = lang === 'en' ? '/en/cv-aina-raharison.pdf' : '/cv-aina-raharison.pdf';
+    return footer.includes(`href="${href}"`) ? [] : [`${rel(f)}: no CV link to ${href}`];
+  }),
+);
+
+const headersFile = join(dist, '_headers');
+const globalHeaders = () => {
+  if (!existsSync(headersFile)) return null;
+  const block = read(headersFile).split(/\n(?=\S)/).find((b) => b.startsWith('/*\n'));
+  return Object.fromEntries((block ?? '').split('\n').slice(1).filter((l) => l.includes(':')).map((l) => {
+    const i = l.indexOf(':');
+    return [l.slice(0, i).trim().toLowerCase(), l.slice(i + 1).trim()];
+  }));
+};
+
+check('R-SEC-01', '_headers sets HSTS for two years with preload', () => {
+  const h = globalHeaders();
+  if (!h) return ['no _headers file'];
+  return h['strict-transport-security'] === 'max-age=63072000; includeSubDomains; preload' ? [] : [`HSTS is "${h['strict-transport-security']}"`];
+});
+
+check('R-SEC-02 / EX-SEC-02a', '_headers sets a strict CSP', () => {
+  const csp = globalHeaders()?.['content-security-policy'];
+  if (!csp) return ['no Content-Security-Policy'];
+  const directives = Object.fromEntries(csp.split(';').map((d) => d.trim().split(/\s+/)).filter((d) => d[0]).map(([k, ...v]) => [k, v]));
+  const problems = [];
+  if (directives['default-src']?.join(' ') !== "'self'") problems.push("default-src is not 'self'");
+  for (const [k, v] of Object.entries(directives)) if (v.some((x) => /unsafe-(inline|eval)/.test(x))) problems.push(`${k} allows ${v.join(' ')}`);
+  for (const [k, v] of [['object-src', "'none'"], ['base-uri', "'none'"], ['frame-ancestors', "'none'"], ['form-action', "'self'"]]) {
+    if (directives[k]?.join(' ') !== v) problems.push(`${k} is not ${v}`);
+  }
+  return problems;
+});
+
+check('R-SEC-03', '_headers sets nosniff, referrer, permissions and COOP', () => {
+  const h = globalHeaders() ?? {};
+  const problems = [];
+  if (h['x-content-type-options'] !== 'nosniff') problems.push('no X-Content-Type-Options: nosniff');
+  if (h['referrer-policy'] !== 'strict-origin-when-cross-origin') problems.push('Referrer-Policy');
+  for (const feature of ['camera', 'microphone', 'geolocation', 'payment']) {
+    if (!new RegExp(`${feature}=\\(\\)`).test(h['permissions-policy'] ?? '')) problems.push(`Permissions-Policy does not turn off ${feature}`);
+  }
+  if (h['cross-origin-opener-policy'] !== 'same-origin') problems.push('Cross-Origin-Opener-Policy');
+  return problems;
+});
+
+check('R-SEO-01', 'every page has an absolute og:image in its language, 1200 × 630 PNG', () =>
+  html.flatMap((f) => {
+    const page = read(f);
+    const image = page.match(/<meta property="og:image" content="([^"]+)"/)?.[1];
+    if (!image) return [`${rel(f)}: no og:image`];
+    const lang = page.match(/<html[^>]+lang="(fr|en)"/)?.[1];
+    const path = new URL(image).pathname;
+    const file = join(dist, path);
+    const problems = [];
+    if (!path.endsWith(`-${lang}.png`)) problems.push(`${rel(f)}: og:image not in ${lang}`);
+    if (!existsSync(file)) return [...problems, `${rel(f)}: ${path} missing`];
+    const png = readFileSync(file);
+    if (png.readUInt32BE(16) !== 1200 || png.readUInt32BE(20) !== 630) problems.push(`${path}: not 1200 × 630`);
+    if (!/<meta name="twitter:card" content="summary_large_image"/.test(page)) problems.push(`${rel(f)}: no twitter:card`);
+    return problems;
+  }),
+);
+
 if (!html.length) failures.unshift('✗ dist/ has no HTML page: run `npm run build` first');
 console.log(`build checks: ${passed} passed, ${failures.length} failed`);
 if (failures.length) {

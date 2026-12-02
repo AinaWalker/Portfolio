@@ -3,7 +3,7 @@ import { nav, ui, url, type Lang, type RouteKey } from '../i18n/ui';
 
 interface Props {
   lang: Lang;
-  route: RouteKey;
+  route?: RouteKey | undefined;
 }
 
 const { lang, route } = Astro.props;
@@ -18,7 +18,7 @@ const current = Astro.url.pathname;
       {nav[lang].map((item) => (
         <li><a href={item.href} aria-current={current.startsWith(item.href) ? 'page' : undefined}>{item.label}</a></li>
       ))}
-      <li><a href={url(route, t.otherLang.lang)} hreflang={t.otherLang.lang} lang={t.otherLang.lang}>{t.otherLang.label}</a></li>
+      <li><a href={url(route ?? 'home', t.otherLang.lang)} hreflang={t.otherLang.lang} lang={t.otherLang.lang}>{t.otherLang.label}</a></li>
     </ul>
   </nav>
 </header>

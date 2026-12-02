@@ -46,3 +46,58 @@ main:focus { outline: none; }
   @view-transition { navigation: none; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Text pages (about, colophon, legal, contact): a heading column and a reading column. */
+.page-head { padding-block: var(--space-8) var(--space-7); max-width: 62ch; }
+.page-head h1 { font-size: var(--text-h1); line-height: 1.04; margin-bottom: var(--space-4); }
+.blocks { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 7fr) minmax(0, 2fr); column-gap: var(--space-5); padding-bottom: 80px; }
+.block { display: contents; }
+.block > h2 { grid-column: 1; font-size: 1.5rem; line-height: 1.2; border-top: 1.5px solid var(--content); padding-block: var(--space-3) var(--space-7); }
+.block > :not(h2) { grid-column: 2; border-top: 1px solid var(--rule); padding-block: var(--space-3) var(--space-7); max-width: 62ch; }
+.block ul { padding-left: 1.1em; }
+.block li + li { margin-top: var(--space-2); }
+.block table { width: 100%; border-collapse: collapse; }
+.block th, .block td { text-align: left; vertical-align: top; padding: var(--space-2) var(--space-4) var(--space-2) 0; border-bottom: 1px solid var(--rule); }
+.block th { font-family: var(--font-mono); font-size: var(--text-note); font-weight: 400; color: var(--muted); }
+.block dl { display: grid; grid-template-columns: max-content 1fr; gap: var(--space-2) var(--space-5); }
+@media (max-width: 900px) {
+  .blocks { grid-template-columns: 1fr; padding-bottom: var(--space-7); }
+  .block > h2, .block > :not(h2) { grid-column: 1; }
+  .block > h2 { padding-block: var(--space-3) var(--space-2); }
+  .block > :not(h2) { border-top: none; padding-block: 0 var(--space-6); }
+  .block dl { grid-template-columns: 1fr; gap: 0; }
+  .block dd { margin-bottom: var(--space-3); }
+}
+
+/* Contact form (global: the function injects errors without component scope). */
+.form { display: grid; gap: var(--space-5); max-width: 40rem; }
+.form label { display: block; font-weight: 600; margin-bottom: var(--space-1); }
+.form .hint { margin-bottom: var(--space-2); }
+.form input, .form textarea {
+  width: 100%;
+  font: inherit;
+  color: var(--content);
+  background: var(--surface);
+  border: 1.5px solid var(--content);
+  border-radius: 0;
+  padding: var(--space-3);
+}
+.form textarea { min-height: 12rem; resize: vertical; }
+.form [aria-invalid='true'] { border-width: 3px; }
+.field-error { margin-top: var(--space-2); font-weight: 600; }
+.field-error::before { content: '! '; }
+.form-errors { border: 3px solid var(--content); padding: var(--space-4); margin-bottom: var(--space-5); }
+.form-errors ul { margin: var(--space-2) 0 0; padding-left: 1.1em; }
+.form-errors a { display: inline-block; padding-block: 2px; }
+.form button {
+  justify-self: start;
+  font: inherit;
+  font-weight: 600;
+  color: var(--surface);
+  background: var(--accent);
+  border: 0;
+  padding: var(--space-3) var(--space-5);
+  cursor: pointer;
+}
+.form button:hover { background: var(--content); }
+.hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }

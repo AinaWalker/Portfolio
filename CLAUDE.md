@@ -1,7 +1,8 @@
 # CLAUDE.md
 
 Portfolio of Aina Raharison, full-stack Odoo developer. Built phase by phase; **each phase ends with the owner's
-approval**. Current state: phases 1 and 2 done (PR #1, PR #2); phase 3 (setup) in progress. See `docs/plans/roadmap.md`.
+approval**. Current state: phases 1–3 merged into `staging`; phase 4 (pages) done locally, waiting for push approval; phase 5
+(deployment) next. See `docs/plans/roadmap.md`.
 
 ## Method: SDD + TDD (as in the owner's `belote-gasy` repository)
 
@@ -61,6 +62,8 @@ approval**. Current state: phases 1 and 2 done (PR #1, PR #2); phase 3 (setup) i
 | `npm run test:browser` | Playwright + axe (`tests/browser/`), serves `dist/` with `tests/browser/serve.mjs` |
 | `npm run test:lighthouse` | Lighthouse CI, mobile, 100 required in the 4 categories |
 | `npm test` | Unit, build, build checks and browser tests |
+| `npm run cv` | Prints `cv/cv-fr.html` and `cv/cv-en.html` (phone-free) to `public/**/cv-aina-raharison.pdf` |
+| `npm run og` | Renders the share images `public/og/og-{fr,en}.png` |
 
 In this cloud container, run browser tests with
 `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome` and Lighthouse with
@@ -72,5 +75,10 @@ In this cloud container, run browser tests with
   `src/i18n/ui.ts`. Every new route gets both languages (`R-I18N-01`).
 - Colours only through the custom properties of `src/styles/tokens.css` (`R-DESIGN-03`); no inline `style=""`
   (`R-SEC-02`); no client-side JavaScript (`R-PERF-02`).
+- The contact form posts to `functions/api/contact.ts` (Cloudflare Pages Function); its logic and tests live in
+  `src/lib/contact.ts` and `tests/unit/contact.test.ts`. Secrets: `RESEND_API_KEY`, `CONTACT_TO`, `FORM_SECRET` in
+  Cloudflare only. `functions/` holds route files only: helpers go in `src/lib/`.
+- `public/_headers` sets the CSP and security headers; `tests/browser/serve.mjs` applies it so browser tests run
+  under the real CSP.
 - Fonts are subset WOFF2 files in `public/fonts/` (see its `LICENSE.md`); re-subset with `pyftsubset` if a page needs
   new characters.

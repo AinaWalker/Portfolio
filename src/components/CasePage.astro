@@ -1,0 +1,85 @@
+---
+import Base from '../layouts/Base.astro';
+import CaseVisual from './CaseVisual.astro';
+import { projects, projectsUi, type Case } from '../content/projects';
+import { url, type Lang, type RouteKey } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  item: Case;
+}
+
+const { lang, item } = Astro.props;
+const t = projectsUi[lang];
+const list = projects[lang];
+const index = list.findIndex((p) => p.slug === item.slug);
+const previous = index > 0 ? list[index - 1] : undefined;
+const next = index < list.length - 1 ? list[index + 1] : undefined;
+const route = `project-${item.slug}` as RouteKey;
+const href = (slug: string) => url(`project-${slug}` as RouteKey, lang);
+---
+<Base lang={lang} route={route} title={`${item.title} — Aina Raharison`} description={item.description}>
+  <nav class="crumb note" aria-label={lang === 'fr' ? "Fil d'Ariane" : 'Breadcrumb'}>
+    <a href={url('projects', lang)}>{t.crumb}</a> / <span aria-current="page">{item.name}</span>
+  </nav>
+  <div class="head">
+    <h1 class="title">{item.title}</h1>
+    <dl class="facts">
+      <dt class="note">{t.facts.stack}</dt><dd>{item.stack}</dd>
+      <dt class="note">{t.facts.type}</dt><dd>{item.type}</dd>
+      <dt class="note">{t.facts.client}</dt><dd>{t.client}</dd>
+    </dl>
+  </div>
+
+  {item.format === 'long' ? (
+    <>
+      <CaseVisual visual={item.visual} label={item.visualLabel} notes={item.visualNotes} caption={t.caption} />
+      <div class="text">
+        <section aria-labelledby="ctx"><h2 id="ctx" class="title">{t.context}</h2><p>{item.context}</p></section>
+        <section aria-labelledby="role"><h2 id="role" class="title">{t.role}</h2><p>{item.role}</p></section>
+        <section aria-labelledby="took"><h2 id="took" class="title">{t.took}</h2><p>{item.took}</p></section>
+      </div>
+    </>
+  ) : (
+    <div class="text">
+      <section aria-labelledby="sum"><h2 id="sum" class="title">{t.summary}</h2><p>{item.summary}</p></section>
+    </div>
+  )}
+
+  <nav class="pn" aria-label={t.other}>
+    {previous ? (
+      <a href={href(previous.slug)}><span class="note">{t.previous}</span><span class="label">{previous.name}</span></a>
+    ) : (
+      <a href={url('projects', lang)}><span class="note">←</span><span class="label">{t.all}</span></a>
+    )}
+    {next ? (
+      <a class="end" href={href(next.slug)}><span class="note">{t.next}</span><span class="label">{next.name}</span></a>
+    ) : (
+      <a class="end" href={url('projects', lang)}><span class="note">→</span><span class="label">{t.all}</span></a>
+    )}
+  </nav>
+</Base>
+
+<style>
+  .crumb { padding-top: var(--space-7); }
+  .crumb a { display: inline-block; padding-block: 4px; }
+  .head { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: var(--space-7); align-items: end; padding-block: var(--space-4) var(--space-7); }
+  h1 { font-size: clamp(2.25rem, 1.5rem + 3.4vw, 3.75rem); line-height: 1.05; }
+  .facts { display: grid; grid-template-columns: max-content 1fr; gap: 6px 20px; border-top: 1.5px solid var(--content); padding-top: var(--space-4); }
+  .facts dt { padding-top: 3px; }
+  .text { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 7fr) minmax(0, 2fr); column-gap: var(--space-5); padding-block: 72px var(--space-5); }
+  .text section { display: contents; }
+  .text h2 { grid-column: 1; font-size: 1.5rem; line-height: 1.2; border-top: 1.5px solid var(--content); padding-block: var(--space-3) var(--space-7); }
+  .text p { grid-column: 2; max-width: 62ch; border-top: 1px solid var(--rule); padding-block: var(--space-3) var(--space-7); }
+  .pn { display: flex; justify-content: space-between; gap: var(--space-5); flex-wrap: wrap; border-top: 1.5px solid var(--content); padding-block: var(--space-5) 80px; margin-top: var(--space-7); }
+  .pn a { text-decoration: none; display: flex; flex-direction: column; gap: 4px; padding: var(--space-2) var(--space-3); }
+  .pn a:hover, .pn a:focus-visible { background: var(--tint); color: var(--content); }
+  .pn .end { text-align: right; align-items: flex-end; }
+  @media (max-width: 900px) {
+    .head { grid-template-columns: 1fr; gap: var(--space-5); }
+    .text { grid-template-columns: 1fr; padding-block: var(--space-7) var(--space-4); }
+    .text h2, .text p { grid-column: 1; }
+    .text h2 { padding-block: var(--space-3) var(--space-2); }
+    .text p { border-top: none; padding-block: 0 var(--space-6); }
+  }
+</style>

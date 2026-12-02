@@ -1,8 +1,8 @@
 # Plan — Roadmap
 
-> Status: **phase 1 done** (PR #1), **phase 2 done** (direction D′, `specs/design.md`, prototypes validated).
-> **Phase 3 done locally** (2026-12-01): ADR 0001 accepted, tooling, tests first, tokens, base components, FR/EN home,
-> CI workflow. Waiting for the owner's review, then a push to check CI on `staging`.
+> Status: phases 1–3 done and merged into `staging` (CI green). **Phase 4 done locally** on `feature/phase-4-pages`
+> (all pages FR / EN, contact function, CV PDFs, security headers, share images), waiting for the owner's approval to
+> push. Phase 5 (deployment) needs the owner's Cloudflare account. (2026-12-01)
 > Method: **SDD + TDD** at every phase. Each phase ends with the owner's approval.
 
 | Phase | Content | Done when |

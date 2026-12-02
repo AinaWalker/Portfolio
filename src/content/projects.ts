@@ -1,0 +1,249 @@
+// Projects and case studies — source: specs/content.md (P-PROJECTS, P-CASE). FR and EN are edited together.
+// Only facts from the CV (Q-04): no client name, year, team size or figure.
+import type { Lang } from '../i18n/ui';
+
+export type Visual = 'shop' | 'map' | 'a11y';
+
+interface LongCase {
+  slug: string;
+  format: 'long';
+  visual: Visual;
+  name: string;
+  title: string;
+  note: string;
+  description: string;
+  context: string;
+  role: string;
+  took: string;
+  stack: string;
+  type: string;
+  visualLabel: string;
+  visualNotes: string[];
+}
+
+interface ShortCase {
+  slug: string;
+  format: 'short';
+  name: string;
+  title: string;
+  note: string;
+  description: string;
+  summary: string;
+  stack: string;
+  type: string;
+}
+
+export type Case = LongCase | ShortCase;
+
+const fr: Case[] = [
+  {
+    slug: 'odoo-ecommerce',
+    format: 'long',
+    visual: 'shop',
+    name: 'E-commerce Odoo',
+    title: 'E-commerce Odoo couvrant tout le processus de vente',
+    note: 'Odoo · site web · portail client',
+    description: "Étude de cas : un site vitrine et une boutique Odoo, du catalogue au portail client. Intégration des maquettes et configuration du back-office.",
+    context: "Un client voulait un site vitrine et une boutique en ligne sur Odoo, couvrant tout le processus de vente, du catalogue jusqu'au portail client.",
+    role: "J'ai intégré les maquettes du designer, configuré le back-office et le portail client.",
+    took: "Rester fidèle aux maquettes Figma tout en s'appuyant sur les fonctions natives d'Odoo (site web, e-commerce, portail), et livrer en suivant les tickets JIRA et l'intégration continue (Jenkins).",
+    stack: 'Odoo, Figma, JIRA, Jenkins, SVN',
+    type: 'Site web et boutique',
+    visualLabel: "Reconstitution d'une boutique en ligne : catalogue de trois produits et panier, marque fictive",
+    visualNotes: ['catalogue', 'panier', 'portail client'],
+  },
+  {
+    slug: 'odoo-points-de-vente-veterinaires',
+    format: 'long',
+    visual: 'map',
+    name: 'Points de vente vétérinaires',
+    title: 'Gestion de points de vente vétérinaires',
+    note: 'Odoo.sh · API Google Maps',
+    description: "Étude de cas : une application Odoo de gestion de points de vente de produits animaliers et vétérinaires, reliée à l'API Google Maps.",
+    context: "Une application de gestion de points de vente de produits animaliers et vétérinaires, construite sur Odoo et reliée à l'API Google Maps.",
+    role: "J'ai intégré les maquettes, travaillé sur le back-office et le portail client, en collaboration avec les designers et l'équipe backend.",
+    took: 'Intégrer une carte Google Maps dans des écrans Odoo, travailler à plusieurs équipes sur le même code (Git, GitHub, SVN) et déployer sur Odoo.sh.',
+    stack: 'Odoo, Odoo.sh, API Google Maps, Git, GitHub, SVN, Figma, JIRA',
+    type: 'Application web',
+    visualLabel: 'Reconstitution : une carte avec des points de vente et la liste correspondante, données fictives',
+    visualNotes: ['carte', 'liste des points de vente', 'portail'],
+  },
+  {
+    slug: 'wordpress-rgaa',
+    format: 'long',
+    visual: 'a11y',
+    name: 'Site WordPress RGAA',
+    title: 'Site WordPress conforme au RGAA',
+    note: 'WordPress · accessibilité',
+    description: "Étude de cas : un site vitrine WordPress conforme au RGAA et aux WCAG, intégré de façon accessible dès les maquettes.",
+    context: 'Un site vitrine WordPress qui devait être conforme au RGAA et aux WCAG.',
+    role: "J'ai intégré les maquettes de façon accessible et configuré le back-office.",
+    took: "Appliquer les exigences du RGAA dès l'intégration : contrastes suffisants, navigation complète au clavier, titres et zones bien structurés, formulaires correctement étiquetés.",
+    stack: 'WordPress, Figma, JIRA, Jenkins, SVN',
+    type: 'Site web',
+    visualLabel: "Reconstitution d'une page annotée : ordre de tabulation, contrastes et étiquettes de formulaire",
+    visualNotes: ['ordre de tabulation', 'contrastes', 'étiquettes'],
+  },
+  {
+    slug: 'immobilier-web-mobile',
+    format: 'short',
+    name: 'Application immobilière',
+    title: 'Application immobilière web et mobile',
+    note: 'React · React Native · Strapi',
+    description: 'Projet : une application de vente et de location immobilière, sur le web et sur mobile (React, React Native, Strapi).',
+    summary: "Une application de vente et de location immobilière, sur le web et sur mobile. J'ai intégré les maquettes sur les deux plateformes et configuré le back-office Strapi.",
+    stack: 'React, React Native, Strapi, Git, GitLab, Figma, JIRA',
+    type: 'Application web et mobile',
+  },
+  {
+    slug: 'membres-gamification',
+    format: 'short',
+    name: 'Membres et gamification',
+    title: 'Application de membres avec gamification',
+    note: 'React · React Native',
+    description: 'Projet : une application de gestion de membres avec de la gamification, sur le web et sur mobile.',
+    summary: "Une application de gestion de membres avec de la gamification. J'ai intégré les maquettes web et mobile et configuré le back-office.",
+    stack: 'React, React Native, Git, GitLab, Figma, JIRA',
+    type: 'Application web et mobile',
+  },
+  {
+    slug: 'plateforme-bim',
+    format: 'short',
+    name: 'Plateforme BIM',
+    title: 'Plateforme BIM',
+    note: 'React · Java',
+    description: 'Projet : une plateforme de modélisation des données du bâtiment (BIM), intégration des maquettes et conception graphique.',
+    summary: "Une plateforme de modélisation des données du bâtiment. J'ai intégré les maquettes et participé à la conception graphique avec le designer.",
+    stack: 'React, Java, Zeplin, JIRA, Jenkins, SVN',
+    type: 'Application web',
+  },
+];
+
+const en: Case[] = [
+  {
+    slug: 'odoo-ecommerce',
+    format: 'long',
+    visual: 'shop',
+    name: 'Odoo e-commerce',
+    title: 'Odoo e-commerce covering the whole sales process',
+    note: 'Odoo · website · customer portal',
+    description: 'Case study: an Odoo showcase website and shop, from the catalogue to the customer portal. Mock-up integration and back-office configuration.',
+    context: 'A client wanted a showcase website and an online shop on Odoo, covering the whole sales process, from the catalogue to the customer portal.',
+    role: 'I integrated the designer’s mock-ups and configured the back office and the customer portal.',
+    took: 'Staying true to the Figma mock-ups while building on Odoo’s native features (website, e-commerce, portal), and delivering through JIRA tickets and continuous integration (Jenkins).',
+    stack: 'Odoo, Figma, JIRA, Jenkins, SVN',
+    type: 'Website and shop',
+    visualLabel: 'Reconstruction of an online shop: a three-product catalogue and a cart, fictional brand',
+    visualNotes: ['catalogue', 'cart', 'customer portal'],
+  },
+  {
+    slug: 'odoo-points-de-vente-veterinaires',
+    format: 'long',
+    visual: 'map',
+    name: 'Veterinary points of sale',
+    title: 'Veterinary points of sale',
+    note: 'Odoo.sh · Google Maps API',
+    description: 'Case study: an Odoo application to manage pet and veterinary product stores, connected to the Google Maps API.',
+    context: 'An application to manage pet and veterinary product stores, built on Odoo and connected to the Google Maps API.',
+    role: 'I integrated the mock-ups and worked on the back office and the customer portal, with the designers and the back-end team.',
+    took: 'Embedding a Google Maps map in Odoo screens, several teams working on the same code (Git, GitHub, SVN), and deploying on Odoo.sh.',
+    stack: 'Odoo, Odoo.sh, Google Maps API, Git, GitHub, SVN, Figma, JIRA',
+    type: 'Web application',
+    visualLabel: 'Reconstruction: a map with points of sale and the matching list, fictional data',
+    visualNotes: ['map', 'list of points of sale', 'portal'],
+  },
+  {
+    slug: 'wordpress-rgaa',
+    format: 'long',
+    visual: 'a11y',
+    name: 'RGAA WordPress site',
+    title: 'RGAA-compliant WordPress site',
+    note: 'WordPress · accessibility',
+    description: 'Case study: a WordPress showcase website compliant with RGAA and WCAG, integrated accessibly from the mock-ups.',
+    context: 'A WordPress showcase website that had to comply with RGAA and WCAG.',
+    role: 'I integrated the mock-ups accessibly and configured the back office.',
+    took: 'Applying RGAA requirements from the start of the integration: sufficient contrast, full keyboard navigation, well-structured headings and regions, properly labelled forms.',
+    stack: 'WordPress, Figma, JIRA, Jenkins, SVN',
+    type: 'Website',
+    visualLabel: 'Reconstruction of an annotated page: tab order, contrast and form labels',
+    visualNotes: ['tab order', 'contrast', 'labels'],
+  },
+  {
+    slug: 'immobilier-web-mobile',
+    format: 'short',
+    name: 'Real-estate app',
+    title: 'Real-estate app, web and mobile',
+    note: 'React · React Native · Strapi',
+    description: 'Project: an app to buy, sell and rent property, on the web and on mobile (React, React Native, Strapi).',
+    summary: 'An app to buy, sell and rent property, on the web and on mobile. I integrated the mock-ups on both platforms and configured the Strapi back office.',
+    stack: 'React, React Native, Strapi, Git, GitLab, Figma, JIRA',
+    type: 'Web and mobile app',
+  },
+  {
+    slug: 'membres-gamification',
+    format: 'short',
+    name: 'Members and gamification',
+    title: 'Members app with gamification',
+    note: 'React · React Native',
+    description: 'Project: a members management app with gamification, on the web and on mobile.',
+    summary: 'A members management app with gamification. I integrated the web and mobile mock-ups and configured the back office.',
+    stack: 'React, React Native, Git, GitLab, Figma, JIRA',
+    type: 'Web and mobile app',
+  },
+  {
+    slug: 'plateforme-bim',
+    format: 'short',
+    name: 'BIM platform',
+    title: 'BIM platform',
+    note: 'React · Java',
+    description: 'Project: a building information modelling (BIM) platform, mock-up integration and visual design.',
+    summary: 'A building information modelling platform. I integrated the mock-ups and worked on the visual design with the designer.',
+    stack: 'React, Java, Zeplin, JIRA, Jenkins, SVN',
+    type: 'Web application',
+  },
+];
+
+export const projects: Record<Lang, Case[]> = { fr, en };
+
+export const projectsUi = {
+  fr: {
+    title: 'Projets — Aina Raharison',
+    description: "Six projets d'Aina Raharison, de l'e-commerce Odoo à l'application mobile. Projets clients anonymisés, visuels reconstitués.",
+    h1: 'Projets',
+    lead: "Six projets, de l'e-commerce Odoo à l'application mobile. Les projets clients sont anonymisés : les visuels sont des reconstitutions.",
+    longTitle: 'Études de cas',
+    shortTitle: 'Autres projets',
+    crumb: 'Projets',
+    context: 'Contexte',
+    role: 'Mon rôle',
+    took: 'Ce que le projet demandait',
+    summary: 'Le projet',
+    facts: { stack: 'Stack', type: 'Type', client: 'Client' },
+    client: 'Projet client, anonymisé',
+    caption: 'Reconstitution : marque fictive, aucune donnée client.',
+    other: 'Autres projets',
+    previous: '← Projet précédent',
+    next: 'Projet suivant →',
+    all: 'Tous les projets',
+  },
+  en: {
+    title: 'Projects — Aina Raharison',
+    description: "Six projects by Aina Raharison, from Odoo e-commerce to mobile apps. Client projects anonymised, reconstructed visuals.",
+    h1: 'Projects',
+    lead: 'Six projects, from Odoo e-commerce to mobile apps. Client projects are anonymised: the visuals are reconstructions.',
+    longTitle: 'Case studies',
+    shortTitle: 'Other projects',
+    crumb: 'Projects',
+    context: 'Context',
+    role: 'My role',
+    took: 'What it took',
+    summary: 'The project',
+    facts: { stack: 'Stack', type: 'Type', client: 'Client' },
+    client: 'Client project, anonymised',
+    caption: 'Reconstruction: fictional brand, no client data.',
+    other: 'Other projects',
+    previous: '← Previous project',
+    next: 'Next project →',
+    all: 'All projects',
+  },
+} as const;
