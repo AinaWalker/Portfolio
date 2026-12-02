@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import { about } from '../content/pages';
+import type { Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = about[lang];
+---
+<Base lang={lang} route="about" title={t.title} description={t.description}>
+  <header class="page-head">
+    <h1 class="title">{t.h1}</h1>
+  </header>
+  <div class="blocks">
+    <section class="block" aria-labelledby="career"><h2 id="career" class="title">{lang === 'fr' ? 'Parcours' : 'Career'}</h2><div>{t.paragraphs.map((p) => <p class="para">{p}</p>)}</div></section>
+    <section class="block" aria-labelledby="skills"><h2 id="skills" class="title">{t.skillsTitle}</h2>
+      <div class="scroll">
+        <table>
+          <thead><tr>{t.skillsHead.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+          <tbody>{t.skills.map(([area, detail]) => <tr><th scope="row" class="area">{area}</th><td>{detail}</td></tr>)}</tbody>
+        </table>
+      </div>
+    </section>
+    <section class="block" aria-labelledby="other"><h2 id="other" class="title">{t.otherTitle}</h2><p>{t.other}</p></section>
+    <section class="block" aria-labelledby="edu"><h2 id="edu" class="title">{t.educationTitle}</h2><dl>{t.education.map(([year, what]) => <><dt class="note">{year}</dt><dd>{what}</dd></>)}</dl></section>
+    <section class="block" aria-labelledby="lang"><h2 id="lang" class="title">{t.languagesTitle}</h2><p>{t.languages}</p></section>
+    <section class="block" aria-labelledby="off"><h2 id="off" class="title">{t.offTitle}</h2><p>{t.off}</p></section>
+  </div>
+</Base>
+
+<style>
+  .para + .para { margin-top: var(--space-4); }
+  .area { font-family: var(--font-body); font-size: var(--text-body); font-weight: 600; color: var(--content); white-space: nowrap; }
+  .scroll { overflow-x: auto; }
+  @media (max-width: 900px) { .area { white-space: normal; } }
+</style>

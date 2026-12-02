@@ -1,0 +1,127 @@
+---
+import Base from '../layouts/Base.astro';
+import Trait from './Trait.astro';
+import { home } from '../content/home';
+import { EMAIL, LINKEDIN, cvHref, ui, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = home[lang];
+
+// R-SEO-02: ProfilePage + Person, no phone number.
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  inLanguage: lang,
+  mainEntity: {
+    '@type': 'Person',
+    name: 'Aina Fanambinana Raharison',
+    jobTitle: lang === 'fr' ? 'Développeur Odoo full-stack' : 'Full-stack Odoo developer',
+    email: `mailto:${EMAIL}`,
+    address: { '@type': 'PostalAddress', addressLocality: 'Antananarivo', addressCountry: 'MG' },
+    sameAs: [LINKEDIN],
+    knowsLanguage: ['mg', 'fr', 'en'],
+    knowsAbout: ['Odoo', 'Python', 'QWeb', 'JavaScript', 'React', 'React Native', 'WordPress', 'WCAG', 'RGAA', 'SEO'],
+  },
+};
+---
+<Base lang={lang} route="home" title={t.title} description={t.description}>
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <section class="hero" aria-labelledby="h1">
+    <div>
+      <p class="note">{t.eyebrow}</p>
+      <h1 id="h1" class="title">{t.h1}</h1>
+      <p class="lead">{t.lead}</p>
+      <p class="note practical">{t.practical}</p>
+      <p class="links"><a href={`mailto:${EMAIL}`}>{EMAIL}</a><a href={LINKEDIN}>LinkedIn</a><a href={cvHref[lang]}>{ui[lang].cv}</a></p>
+    </div>
+    <Trait />
+  </section>
+
+  <section class="proof" aria-label={t.proof.label}>
+    <div>
+      <p>{t.proof.text}</p>
+      <p class="note">{t.proof.checks}</p>
+    </div>
+    <p class="proof-link"><a href={t.proof.href}>{t.proof.link}</a></p>
+  </section>
+
+  <section class="section" aria-labelledby="what">
+    <h2 id="what" class="title">{t.whatTitle}</h2>
+    <ul class="what">
+      {t.what.map((item) => (
+        <li><h3 class="title">{item.title}</h3><p>{item.text}</p></li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="section" aria-labelledby="projects">
+    <h2 id="projects" class="title">{t.projectsTitle}</h2>
+    <ul class="rows">
+      {t.projects.map((p) => (
+        <li><a href={p.href}><span class="label">{p.name}</span><span class="note">{p.note}</span><span class="arrow" aria-hidden="true">→</span></a></li>
+      ))}
+    </ul>
+    <a class="more" href={t.allProjects.href}>{t.allProjects.label}</a>
+  </section>
+
+  <section class="section" aria-labelledby="career">
+    <h2 id="career" class="title">{t.careerTitle}</h2>
+    <dl class="career">
+      {t.career.map((c) => (<><dt class="note">{c.when}</dt><dd>{c.what}</dd></>))}
+    </dl>
+  </section>
+
+  <section class="end" aria-labelledby="contact">
+    <h2 id="contact" class="note">{t.contactTitle}</h2>
+    <p class="big title">{t.contactText}</p>
+    <p class="links"><a href={`mailto:${EMAIL}`}>{EMAIL}</a><a href={LINKEDIN}>LinkedIn</a><a href={t.contactForm.href}>{t.contactForm.label}</a></p>
+  </section>
+</Base>
+
+<style>
+  .hero { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-7); padding-block: var(--space-8) 72px; align-items: start; }
+  h1 { font-size: var(--text-h1); line-height: 1.04; margin-block: var(--space-4) var(--space-5); }
+  .lead { max-width: 62ch; }
+  .practical { margin-top: var(--space-5); max-width: 62ch; }
+  .links { display: flex; flex-wrap: wrap; gap: var(--space-2) 28px; margin-top: var(--space-5); }
+  .links a { padding-block: 4px; }
+
+  .proof { border-block: 1.5px solid var(--content); padding-block: 20px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-3) var(--space-7); align-items: end; }
+  .proof .note { margin-top: var(--space-1); }
+  .proof-link { justify-self: end; text-align: right; }
+
+  .section { padding-top: 80px; }
+  h2 { font-size: var(--text-h2); line-height: 1.1; margin-bottom: var(--space-6); }
+  h3 { font-size: 1.375rem; margin-bottom: var(--space-2); }
+  .what { list-style: none; padding: 0; display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 3fr) minmax(0, 3fr); gap: var(--space-5); }
+  .what li { padding: var(--space-5); border-top: 1.5px solid var(--content); }
+  .what li:first-child { background: var(--tint); }
+
+  .rows { list-style: none; padding: 0; border-top: 1.5px solid var(--content); }
+  .rows li { border-bottom: 1px solid var(--rule); }
+  .rows a { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px var(--space-6); padding: var(--space-4) var(--space-3); text-decoration: none; }
+  .rows a:hover, .rows a:focus-visible { background: var(--tint); color: var(--content); }
+  .rows .label { flex: 1 1 320px; }
+  .arrow { color: var(--accent); }
+  .more { display: inline-block; margin-top: 20px; padding-block: 4px; }
+
+  .career { display: grid; grid-template-columns: max-content 1fr; gap: 10px var(--space-6); }
+  .career dt { padding-top: 4px; }
+
+  .end { padding-block: var(--space-9) 80px; }
+  .end h2 { font-size: var(--text-note); margin-bottom: var(--space-4); }
+  .big { font-size: var(--text-h2); line-height: 1.15; max-width: 22ch; }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; gap: var(--space-6); padding-block: var(--space-6) var(--space-7); }
+    .proof { grid-template-columns: 1fr; }
+    .proof-link { justify-self: start; text-align: left; }
+    .what { grid-template-columns: 1fr; }
+    .career { grid-template-columns: 1fr; gap: 0; }
+    .career dd { margin-bottom: var(--space-3); }
+  }
+</style>

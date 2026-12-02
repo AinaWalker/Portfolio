@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import { legal } from '../content/pages';
+import type { Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = legal[lang];
+---
+<Base lang={lang} route="legal" title={t.title} description={t.description}>
+  <header class="page-head">
+    <h1 class="title">{t.h1}</h1>
+  </header>
+  <div class="blocks">
+    {t.sections.map(([title, text], i) => (
+      <section class="block" aria-labelledby={`s${i}`}><h2 id={`s${i}`} class="title">{title}</h2><p>{text}</p></section>
+    ))}
+  </div>
+</Base>

@@ -1,0 +1,123 @@
+---
+// Reconstructed, anonymised visuals (R-PAGE-05): drawn with HTML and CSS, never a client screenshot.
+import type { Visual } from '../content/projects';
+
+interface Props {
+  visual: Visual;
+  label: string;
+  notes: string[];
+  caption: string;
+}
+
+const { visual, label, notes, caption } = Astro.props;
+---
+<figure class="visual">
+  <svg class="trait" aria-hidden="true" focusable="false" viewBox="0 0 300 260">
+    <g class="ink">
+      <path class="faint" pathLength="1" d="M6 40 C 50 12, 90 70, 130 54 S 196 16, 222 74 S 240 150, 280 172" />
+      <path class="soft" pathLength="1" d="M2 48 C 48 24, 94 62, 132 62 S 200 26, 226 82 S 244 152, 284 176" />
+      <path class="main" pathLength="1" d="M4 44 C 50 18, 92 66, 131 58 S 198 20, 224 78 S 242 151, 282 174 H 300" />
+    </g>
+    <circle class="snap" cx="282" cy="174" r="7" />
+  </svg>
+  <div>
+    <div class={`screen v-${visual}`} role="img" aria-label={label}>
+      <div class="bar"><span class="w-90"></span><span class="w-40 push"></span><span class="w-40"></span></div>
+      {visual === 'shop' && (
+        <div class="body shop-body">
+          {[1, 2, 3].map(() => <div class="tile"><div class="img"></div><div class="l"></div><div class="s"></div></div>)}
+          <div class="cart"><div class="l w-70"></div><div class="l"></div><div class="l w-50"></div><div class="btn"></div></div>
+        </div>
+      )}
+      {visual === 'map' && (
+        <div class="body map-body">
+          <div class="map">
+            <span class="road r1"></span><span class="road r2"></span><span class="road r3"></span>
+            <span class="pin p1"></span><span class="pin p2"></span><span class="pin p3"></span><span class="pin p4"></span>
+          </div>
+          <ul class="stores">{[1, 2, 3, 4].map(() => <li><span class="dot"></span><span class="l"></span></li>)}</ul>
+        </div>
+      )}
+      {visual === 'a11y' && (
+        <div class="body a11y-body">
+          <div class="h"></div>
+          <div class="field"><span class="lab"></span><span class="input"></span><span class="badge">1</span></div>
+          <div class="field"><span class="lab"></span><span class="input"></span><span class="badge">2</span></div>
+          <div class="send"><span class="badge">3</span></div>
+          <p class="ratio note">4,5:1</p>
+        </div>
+      )}
+    </div>
+    <p class="notes note" aria-hidden="true">{notes.map((n) => <span>{n}</span>)}</p>
+    <figcaption class="note">{caption}</figcaption>
+  </div>
+</figure>
+
+<style>
+  .visual { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: var(--space-5); align-items: start; }
+  .trait { width: 100%; height: auto; }
+  .ink { fill: none; stroke: var(--content); stroke-linecap: round; stroke-linejoin: round; }
+  .faint { stroke-width: 1; opacity: 0.3; }
+  .soft { stroke-width: 1; opacity: 0.45; }
+  .main { stroke-width: 2.4; }
+  .snap { fill: none; stroke: var(--accent); stroke-width: 2; }
+  path { stroke-dasharray: 1; }
+  @media (prefers-reduced-motion: no-preference) {
+    path { animation: draw 900ms ease-out both; }
+    .snap { animation: appear 300ms ease-out 900ms both; }
+  }
+  @keyframes draw { from { stroke-dashoffset: 1; } }
+  @keyframes appear { from { opacity: 0; } }
+
+  .screen { border: 2.4px solid var(--content); background: var(--surface); }
+  .bar { background: var(--accent); height: 40px; display: flex; align-items: center; gap: var(--space-4); padding-inline: var(--space-4); }
+  .bar span { display: block; height: 8px; background: var(--surface); }
+  .w-90 { width: 90px; } .w-40 { width: 40px; } .w-70 { width: 70%; } .w-50 { width: 50%; }
+  .push { margin-left: auto; }
+  .body { padding: 20px; display: grid; gap: var(--space-4); }
+  .l { height: 8px; background: var(--content); opacity: 0.7; }
+  .s { height: 6px; width: 60%; background: var(--muted); }
+
+  .shop-body { grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.3fr); }
+  .tile { display: flex; flex-direction: column; gap: var(--space-2); }
+  .img { aspect-ratio: 1; background: var(--tint); }
+  .tile:nth-child(2) .img { background: var(--warm); }
+  .cart { border: 1.2px solid var(--content); padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+  .cart .l { background: var(--muted); height: 6px; opacity: 1; }
+  .btn { height: 28px; background: var(--content); margin-top: var(--space-2); }
+
+  .map-body { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+  .map { position: relative; aspect-ratio: 16 / 10; background: var(--tint); overflow: hidden; }
+  .road { position: absolute; background: var(--surface); }
+  .r1 { left: 0; right: 0; top: 38%; height: 10px; }
+  .r2 { top: 0; bottom: 0; left: 30%; width: 10px; }
+  .r3 { top: 0; bottom: 0; left: 72%; width: 8px; }
+  .pin { position: absolute; width: 16px; height: 16px; border-radius: 50%; background: var(--accent); border: 3px solid var(--surface); }
+  .p1 { left: 18%; top: 20%; } .p2 { left: 46%; top: 54%; } .p3 { left: 80%; top: 26%; } .p4 { left: 60%; top: 78%; }
+  .stores { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+  .stores li { display: flex; align-items: center; gap: 10px; }
+  .stores .l { flex: 1; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); flex: none; }
+
+  .a11y-body { max-width: 420px; }
+  .h { height: 14px; width: 70%; background: var(--content); }
+  .field { display: grid; grid-template-columns: 1fr auto; gap: 6px 10px; align-items: center; }
+  .lab { grid-column: 1; height: 6px; width: 40%; background: var(--muted); }
+  .input { grid-column: 1; height: 30px; border: 1.5px solid var(--content); }
+  .badge { grid-column: 2; grid-row: 1 / span 2; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: var(--surface); font-family: var(--font-mono); font-size: var(--text-note); display: grid; place-items: center; }
+  .send { display: flex; gap: 10px; align-items: center; }
+  .send::before { content: ''; display: block; width: 120px; height: 32px; background: var(--content); outline: 3px solid var(--accent); outline-offset: 3px; }
+  .ratio { justify-self: start; padding: 2px 8px; background: var(--warm); color: var(--content); }
+
+  .notes { display: flex; flex-wrap: wrap; gap: 6px var(--space-5); margin-top: var(--space-3); }
+  .notes span::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: var(--space-2); border: 2px solid var(--accent); border-radius: 50%; vertical-align: middle; }
+  figcaption { margin-top: var(--space-2); }
+
+  @media (max-width: 900px) {
+    .visual { grid-template-columns: 1fr; }
+    .trait { max-width: 220px; }
+    .shop-body { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cart { grid-column: 1 / -1; }
+    .map-body { grid-template-columns: 1fr; }
+  }
+</style>

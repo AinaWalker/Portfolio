@@ -1,0 +1,73 @@
+{
+  "ci": {
+    "collect": {
+      "staticDistDir": "./dist",
+      "url": [
+        "http://localhost/",
+        "http://localhost/en/",
+        "http://localhost/projets/",
+        "http://localhost/en/projects/",
+        "http://localhost/projets/odoo-ecommerce/",
+        "http://localhost/en/projects/odoo-ecommerce/",
+        "http://localhost/projets/odoo-points-de-vente-veterinaires/",
+        "http://localhost/en/projects/odoo-points-de-vente-veterinaires/",
+        "http://localhost/projets/wordpress-rgaa/",
+        "http://localhost/en/projects/wordpress-rgaa/",
+        "http://localhost/projets/immobilier-web-mobile/",
+        "http://localhost/en/projects/immobilier-web-mobile/",
+        "http://localhost/projets/membres-gamification/",
+        "http://localhost/en/projects/membres-gamification/",
+        "http://localhost/projets/plateforme-bim/",
+        "http://localhost/en/projects/plateforme-bim/",
+        "http://localhost/a-propos/",
+        "http://localhost/en/about/",
+        "http://localhost/coulisses/",
+        "http://localhost/en/colophon/",
+        "http://localhost/contact/",
+        "http://localhost/en/contact/",
+        "http://localhost/mentions-legales/",
+        "http://localhost/en/legal/"
+      ],
+      "numberOfRuns": 5,
+      "settings": {
+        "chromeFlags": "--headless=new --no-sandbox"
+      }
+    },
+    "assert": {
+      "assertions": {
+        "categories:performance": [
+          "error",
+          {
+            "minScore": 1,
+            "aggregationMethod": "median"
+          }
+        ],
+        "categories:accessibility": [
+          "error",
+          {
+            "minScore": 1,
+            "aggregationMethod": "median"
+          }
+        ],
+        "categories:best-practices": [
+          "error",
+          {
+            "minScore": 1,
+            "aggregationMethod": "median"
+          }
+        ],
+        "categories:seo": [
+          "error",
+          {
+            "minScore": 1,
+            "aggregationMethod": "median"
+          }
+        ]
+      }
+    },
+    "upload": {
+      "target": "filesystem",
+      "outputDir": ".lighthouseci/reports"
+    }
+  }
+}

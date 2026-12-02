@@ -1,0 +1,50 @@
+{
+  "home": {
+    "fr": "/",
+    "en": "/en/"
+  },
+  "projects": {
+    "fr": "/projets/",
+    "en": "/en/projects/"
+  },
+  "project-odoo-ecommerce": {
+    "fr": "/projets/odoo-ecommerce/",
+    "en": "/en/projects/odoo-ecommerce/"
+  },
+  "project-odoo-points-de-vente-veterinaires": {
+    "fr": "/projets/odoo-points-de-vente-veterinaires/",
+    "en": "/en/projects/odoo-points-de-vente-veterinaires/"
+  },
+  "project-wordpress-rgaa": {
+    "fr": "/projets/wordpress-rgaa/",
+    "en": "/en/projects/wordpress-rgaa/"
+  },
+  "project-immobilier-web-mobile": {
+    "fr": "/projets/immobilier-web-mobile/",
+    "en": "/en/projects/immobilier-web-mobile/"
+  },
+  "project-membres-gamification": {
+    "fr": "/projets/membres-gamification/",
+    "en": "/en/projects/membres-gamification/"
+  },
+  "project-plateforme-bim": {
+    "fr": "/projets/plateforme-bim/",
+    "en": "/en/projects/plateforme-bim/"
+  },
+  "about": {
+    "fr": "/a-propos/",
+    "en": "/en/about/"
+  },
+  "colophon": {
+    "fr": "/coulisses/",
+    "en": "/en/colophon/"
+  },
+  "contact": {
+    "fr": "/contact/",
+    "en": "/en/contact/"
+  },
+  "legal": {
+    "fr": "/mentions-legales/",
+    "en": "/en/legal/"
+  }
+}

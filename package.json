@@ -1,0 +1,29 @@
+{
+  "name": "portfolio-aina-raharison",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview --port 4321",
+    "test:unit": "vitest run",
+    "test:build": "node tests/build/check-dist.mjs",
+    "test:browser": "playwright test",
+    "test:lighthouse": "lhci autorun",
+    "test": "npm run test:unit && npm run build && npm run test:build && npm run test:browser",
+    "cv": "node scripts/build-cv.mjs",
+    "og": "node scripts/build-og.mjs"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@axe-core/playwright": "4.14.1",
+    "@lhci/cli": "0.16.1",
+    "@playwright/test": "1.65.2",
+    "astro": "7.4.14",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  }
+}

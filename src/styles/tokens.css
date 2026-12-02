@@ -1,0 +1,49 @@
+/* Design tokens — specs/design.md. The only file with colour values (R-DESIGN-03). */
+:root {
+  color-scheme: light dark;
+
+  --surface: #F2F1EC;
+  --content: #15171C;
+  --muted: #5A5D66;
+  --accent: #2F3A8F;
+  --tint: #DADDF2;
+  --warm: #F1CF8E;
+  --rule: #C9C7BE;
+
+  --font-title: 'Archivo SC', 'Arial Narrow', sans-serif;
+  --font-body: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-label: 'Big Shoulders Display', 'Arial Narrow', sans-serif;
+
+  --text-body: 1.125rem;
+  --text-note: 0.875rem;
+  --text-h1: clamp(2.5rem, 1.6rem + 4vw, 4.125rem);
+  --text-h2: clamp(1.75rem, 1.3rem + 2vw, 2.5rem);
+  --text-label: clamp(1.625rem, 1.3rem + 1.2vw, 2rem);
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 128px;
+
+  --margin: clamp(20px, 6.6vw, 96px);
+  --max-width: 1440px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface: #15171C;
+    --content: #ECEAE3;
+    --muted: #A3A5AD;
+    --accent: #9AA5F2;
+    --tint: #262B52;
+    --warm: #4A3B1E;
+    --rule: #2C2F38;
+  }
+}
