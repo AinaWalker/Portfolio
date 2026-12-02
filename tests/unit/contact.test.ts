@@ -128,3 +128,19 @@ describe('renderForm', () => {
     expect(html).toContain('name="ts" value="abc.def"');
   });
 });
+
+describe('R-CONTACT-06: sender address', () => {
+  it("defaults to Resend's test sender, the only one allowed without a verified domain", async () => {
+    const { fetchImpl } = await post({});
+    const payload = JSON.parse(String(((fetchImpl as ReturnType<typeof vi.fn>).mock.calls[0]![1] as RequestInit).body));
+    expect(payload.from).toBe('Portfolio <onboarding@resend.dev>');
+  });
+  it('uses CONTACT_FROM when the domain is verified', async () => {
+    const fetchImpl = vi.fn(async () => new Response('{}', { status: 200 }));
+    const ts = await signTimestamp(NOW - 10_000, env.FORM_SECRET);
+    const body = new URLSearchParams({ lang: 'fr', ts, name: 'Ada', email: 'ada@example.com', message: 'Bonjour, un projet Odoo ?', website: '' });
+    const request = new Request('https://site.test/api/contact', { method: 'POST', body });
+    await handleContact(request, { ...env, CONTACT_FROM: 'Portfolio <contact@example.com>' }, { now: NOW, fetchImpl, loadPage: async () => formPage('fr') });
+    expect(JSON.parse(String((fetchImpl.mock.calls[0] as unknown as [string, RequestInit])[1].body)).from).toBe('Portfolio <contact@example.com>');
+  });
+});

@@ -7,6 +7,8 @@ export interface ContactEnv {
   RESEND_API_KEY: string;
   CONTACT_TO: string;
   FORM_SECRET: string;
+  /** Verified sender, e.g. `Portfolio <contact@your-domain>`. Without it, Resend's test sender is used. */
+  CONTACT_FROM?: string;
 }
 
 interface Options {
@@ -161,7 +163,7 @@ export async function handleContact(request: Request, env: ContactEnv, options: 
     method: 'POST',
     headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({
-      from: 'Portfolio <portfolio@resend.dev>',
+      from: env.CONTACT_FROM || 'Portfolio <onboarding@resend.dev>',
       to: [env.CONTACT_TO],
       reply_to: values.email,
       subject: text[lang].subject(values.name),
