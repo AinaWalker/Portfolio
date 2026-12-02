@@ -144,3 +144,16 @@ describe('R-CONTACT-06: sender address', () => {
     expect(JSON.parse(String((fetchImpl.mock.calls[0] as unknown as [string, RequestInit])[1].body)).from).toBe('Portfolio <contact@example.com>');
   });
 });
+
+describe('R-CONTACT-06 / EX-CONTACT-06b: the email API cannot be reached', () => {
+  it('a network error answers with the form and the fallback address instead of crashing', async () => {
+    const throwing = vi.fn(async () => {
+      throw new TypeError('network down');
+    });
+    const { response } = await post({ message: 'Message à garder' }, { fetchImpl: throwing as unknown as typeof fetch });
+    expect(response.status).toBe(502);
+    const html = await response.text();
+    expect(html).toContain('Message à garder</textarea>');
+    expect(html).toContain('af.raharison@gmail.com');
+  });
+});
