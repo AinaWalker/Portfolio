@@ -1,8 +1,8 @@
 # Plan — Roadmap
 
-> Status: phases 1–3 done and merged into `staging` (CI green). **Phase 4 done locally** on `feature/phase-4-pages`
-> (all pages FR / EN, contact function, CV PDFs, security headers, share images), waiting for the owner's approval to
-> push. Phase 5 (deployment) needs the owner's Cloudflare account. (2026-12-01)
+> Status (2026-12-02): phases 1 to 4 merged into `main`. **Phase 5 mostly done**: the site is live on
+> https://aina-raharison.pages.dev (Cloudflare Pages, production = `main`, preview = `staging`); the contact form
+> delivers email through Resend. Remaining: see "Phase 5 — open items" below.
 > Method: **SDD + TDD** at every phase. Each phase ends with the owner's approval.
 
 | Phase | Content | Done when |
@@ -34,3 +34,26 @@ Weights and alternatives will be given in the ADR before installing.
 | 3 | Astro, Vitest, Playwright, axe, Lighthouse CI, Wrangler (local Pages Functions) |
 | 4 | axe DevTools, keyboard-only pass, NVDA / VoiceOver pass, Playwright screenshots |
 | 5 | GitHub Actions, Cloudflare Pages, securityheaders.com, Mozilla Observatory, Google Search Console |
+
+## Phase 5 — results on the live site (2026-12-02)
+
+| Check | Result |
+|---|---|
+| Security headers (CSP, HSTS, nosniff, X-Frame-Options, Referrer-Policy, Permissions-Policy, COOP) | all present |
+| Mozilla Observatory | **A+** (130 / 100), 12 / 12 tests |
+| Lighthouse mobile, 24 pages, live site | 100 / 100 / 100 / 100 on every page |
+| Contact form, real submission | 303 to the thank-you page, email received (in spam: Resend test sender) |
+
+Fixed during deployment: Resend refused the original sender (#7); the Pages Function crashed with "Illegal invocation"
+because `fetch` was called with another `this` on Workers (#9). Both have regression tests.
+
+## Phase 5 — open items
+
+| Item | Owner | Note |
+|---|---|---|
+| securityheaders.com grade | owner | The site blocks automated checks; check it in a browser. Expected: A or better |
+| Domain name (Q-01) | owner | Then: Cloudflare custom domain, `SITE_URL`, Resend domain + SPF / DKIM / DMARC, `CONTACT_FROM` |
+| Rate limit (R-CONTACT-05) | owner + Claude | Needs a Cloudflare zone, so a custom domain |
+| Secrets in the Preview environment | owner | Optional: lets the form work on `staging` |
+| Repository made public at launch | owner | The colophon links to it |
+| Dependabot PR #6 (TypeScript 7) | — | Draft until `@astrojs/check` supports TypeScript 7 |
