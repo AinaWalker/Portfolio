@@ -302,6 +302,13 @@ check('R-PAGE-07 / EX-PAGE-07a and 07b', 'the home page leads with Odoo; the pro
   }),
 );
 
+check('R-CONTENT-04 / EX-CONTENT-04a', 'no offer of outside work (missions, Odoo projects) while under contract', () =>
+  html.flatMap((f) => {
+    const text = read(f).replace(/<dl class="career"[\s\S]*?<\/dl>/g, '');
+    return [...text.matchAll(/\bmissions?\b|projet Odoo|Odoo project/gi)].map(([m]) => `${rel(f)}: "${m}"`);
+  }),
+);
+
 if (!html.length) failures.unshift('✗ dist/ has no HTML page: run `npm run build` first');
 console.log(`build checks: ${passed} passed, ${failures.length} failed`);
 if (failures.length) {
