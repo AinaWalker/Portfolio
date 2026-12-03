@@ -9,7 +9,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 120px; }
-@media (max-width: 900px) { html { scroll-padding-top: 220px; } }
+@media (max-width: 900px) { html { scroll-padding-top: 100px; } }
 body {
   margin: 0;
   background: var(--surface);

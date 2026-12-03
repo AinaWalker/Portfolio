@@ -145,6 +145,23 @@ Test: `browser`
 - **EX-PAGE-08b** — Given the home page scrolled down, when the keyboard moves focus to a link far down the page, then
   the link is not under the header.
 
+### R-PAGE-09 — Menu button on mobile
+
+Below 900 px the navigation folds into a menu button so the sticky header takes one line: the name, the theme button
+and a "Menu" button with a three-line icon. It is a native `<details>` / `<summary>` (no JavaScript, keyboard and
+screen-reader support built in); opening it shows the five links in a column under the header. The location note is
+not shown in the mobile header (the home page's practical line already gives it). From 900 px the links are always
+shown and the menu button is hidden, where the browser supports `::details-content`; elsewhere the menu button stays.
+Decided by the owner on 2026-12-03.
+Test: `browser`
+
+- **EX-PAGE-09a** — Given a page 390 px wide, when it loads, then the links are hidden, a "Menu" button is visible and
+  the header is at most 80 px high.
+- **EX-PAGE-09b** — Given that page, when the visitor focuses the menu button and presses Enter, then the five links
+  are visible and the next Tab reaches the first one.
+- **EX-PAGE-09c** — Given a page 1,280 px wide, when it loads, then the five links are visible and no menu button is
+  visible.
+
 ### R-THEME-01 — Light / dark switch
 
 A button in the header switches between the light and dark themes. On a first visit the theme follows the device
