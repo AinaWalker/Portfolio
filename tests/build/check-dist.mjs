@@ -315,6 +315,29 @@ check('R-CONTENT-04 / EX-CONTENT-04a', 'no offer of outside work (missions, Odoo
 );
 
 if (!html.length) failures.unshift('✗ dist/ has no HTML page: run `npm run build` first');
+check('R-CONTENT-05 / EX-CONTENT-05a', 'personal projects say so in their facts box', () =>
+  [
+    ['projets/belote-gasy/index.html', 'Projet personnel'],
+    ['en/projects/belote-gasy/index.html', 'Personal project'],
+  ].flatMap(([path, label]) => {
+    const file = join(dist, path);
+    if (!existsSync(file)) return [`${path} missing`];
+    const page = read(file);
+    return [...(page.includes(label) ? [] : [`${path}: no "${label}"`]), ...(/anonymis/i.test(page) ? [`${path}: says anonymised`] : [])];
+  }),
+);
+
+check('R-CONTENT-05 / EX-CONTENT-05b', 'the project count in texts matches the number of case studies', () => {
+  const routes = JSON.parse(read(join(root, 'src/i18n/routes.json')));
+  const count = Object.keys(routes).filter((key) => key.startsWith('project-')).length;
+  const names = { 6: ['6', 'six'], 7: ['7', 'sept', 'seven'] }[count] ?? [String(count)];
+  return ['index.html', 'en/index.html', 'projets/index.html', 'en/projects/index.html'].flatMap((path) =>
+    [...read(join(dist, path)).matchAll(/\b(\d+|six|sept|seven) (?:projets|projects)\b/gi)]
+      .filter(([, n]) => !names.includes(n.toLowerCase()))
+      .map(([, n]) => `${path}: says ${n} projects, there are ${count}`),
+  );
+});
+
 console.log(`build checks: ${passed} passed, ${failures.length} failed`);
 if (failures.length) {
   console.error(failures.join('\n'));

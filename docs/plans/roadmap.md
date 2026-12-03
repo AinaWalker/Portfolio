@@ -41,6 +41,7 @@ Weights and alternatives will be given in the ADR before installing.
 |---|---|
 | Security headers (CSP, HSTS, nosniff, X-Frame-Options, Referrer-Policy, Permissions-Policy, COOP) | all present |
 | Mozilla Observatory | **A+** (130 / 100), 12 / 12 tests |
+| securityheaders.com | **A+** (checked by the owner in a browser, 2026-12-03) |
 | Lighthouse mobile, 24 pages, live site | 100 / 100 / 100 / 100 on every page |
 | Contact form, real submission | 303 to the thank-you page, email received (in spam: Resend test sender) |
 
@@ -51,7 +52,6 @@ because `fetch` was called with another `this` on Workers (#9). Both have regres
 
 | Item | Owner | Note |
 |---|---|---|
-| securityheaders.com grade | owner | The site blocks automated checks; check it in a browser. Expected: A or better |
 | Domain name (Q-01) | owner | Then: Cloudflare custom domain, `SITE_URL`, Resend domain + SPF / DKIM / DMARC, `CONTACT_FROM` |
 | Rate limit (R-CONTACT-05) | owner + Claude | Needs a Cloudflare zone, so a custom domain |
 | Secrets in the Preview environment | owner | Optional: lets the form work on `staging` |

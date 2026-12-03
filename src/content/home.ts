@@ -43,7 +43,7 @@ export const home = {
       { name: 'Points de vente vétérinaires', note: 'Odoo.sh · API Google Maps', href: '/projets/odoo-points-de-vente-veterinaires/' },
       { name: 'Site WordPress RGAA', note: 'WordPress · accessibilité', href: '/projets/wordpress-rgaa/' },
     ],
-    allProjects: { label: 'Les 6 projets →', href: '/projets/' },
+    allProjects: { label: 'Les 7 projets →', href: '/projets/' },
     careerTitle: 'Parcours',
     career: [
       { when: "2026 → aujourd'hui", what: 'Développeur Odoo full-stack · Captivea' },
@@ -95,7 +95,7 @@ export const home = {
       { name: 'Veterinary points of sale', note: 'Odoo.sh · Google Maps API', href: '/en/projects/odoo-points-de-vente-veterinaires/' },
       { name: 'RGAA WordPress site', note: 'WordPress · accessibility', href: '/en/projects/wordpress-rgaa/' },
     ],
-    allProjects: { label: 'All 6 projects →', href: '/en/projects/' },
+    allProjects: { label: 'All 7 projects →', href: '/en/projects/' },
     careerTitle: 'Career',
     career: [
       { when: '2026 → today', what: 'Full-stack Odoo developer · Captivea' },
