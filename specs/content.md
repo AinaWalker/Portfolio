@@ -116,9 +116,9 @@ Test: `build`
 - **Chapô** : Depuis 7 ans, je développe sur Odoo (v12 à v20) : thèmes de site web, boutiques e-commerce, portails
   clients, modules personnalisés et rapports. Côté front, je reproduis fidèlement les maquettes Figma en interfaces
   accessibles (WCAG, RGAA) et rapides, avec Odoo, WordPress ou React.
+- **Liens de contact** (des liens texte, pas des boutons) : af.raharison@gmail.com · LinkedIn · CV (PDF)
 - **Ligne pratique** (note mono, 14 px) : Remote depuis Antananarivo (UTC+3), 1 à 2 h d'avance sur Paris. Ouvert
   aux échanges sur de futurs postes en full remote.
-- **Liens de contact** (des liens texte, pas des boutons) : af.raharison@gmail.com · LinkedIn · CV (PDF)
 
 **Sur Odoo, concrètement** (`R-PAGE-07`, six domaines confirmés par le propriétaire)
 1. **Thèmes de site web** — la mise en page, les styles et les blocs du site Odoo, fidèles à la maquette.
@@ -281,9 +281,9 @@ af.raharison@gmail.com · LinkedIn · Formulaire de contact →
 - **Lead**: For 7 years I have been developing on Odoo (v12 to v20): website themes, online shops, customer portals,
   custom modules and reports. On the front end, I turn Figma mock-ups into faithful, accessible (WCAG, RGAA) and fast
   interfaces, with Odoo, WordPress or React.
+- **Contact links**: af.raharison@gmail.com · LinkedIn · CV (PDF)
 - **Practical line** (mono note, 14 px): Remote from Antananarivo (UTC+3), 1 to 2 hours ahead of Paris. Open to
   conversations about future full-remote roles.
-- **Contact links**: af.raharison@gmail.com · LinkedIn · CV (PDF)
 
 **Odoo, in practice** (`R-PAGE-07`)
 1. **Website themes** — layout, styles and building blocks of the Odoo website, true to the mock-up.
