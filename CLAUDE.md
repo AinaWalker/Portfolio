@@ -42,7 +42,8 @@ approval**. Current state: live on https://aina-raharison.pages.dev (production 
   becomes the delivered screen, once per page. Tracing paper `#F2F1EC` / ink `#15171C`, accent indigo `#2F3A8F`
   (dark: `#9AA5F2`), flat tints indigo `#DADDF2` and vanilla `#F1CF8E`. Archivo (titles), Atkinson Hyperlegible Next
   (body, 18 px min), JetBrains Mono (notes, 14 px min), Big Shoulders Display (project names only). Dark mode by
-  `prefers-color-scheme`, no theme switch. No gradient, glass, decorative numerals or `01/02` markers.
+  `prefers-color-scheme` plus a light / dark switch (`R-THEME-01`, `/theme.js`, the only script). Header sticky after a
+  short scroll, CSS only (`R-PAGE-08`). No gradient, glass, decorative numerals or `01/02` markers.
 - Design canvas (private): https://claude.ai/artifact/6W6JSkEHzyw8qJyZvBnA5x
 
 ## Done means
@@ -75,7 +76,7 @@ In this cloud container, run browser tests with
 - Texts live in `src/content/*.ts` (FR and EN side by side), routes in `src/i18n/routes.json`, UI strings in
   `src/i18n/ui.ts`. Every new route gets both languages (`R-I18N-01`).
 - Colours only through the custom properties of `src/styles/tokens.css` (`R-DESIGN-03`); no inline `style=""`
-  (`R-SEC-02`); no client-side JavaScript (`R-PERF-02`).
+  (`R-SEC-02`); no client-side JavaScript except `public/theme.js` (`R-PERF-02`).
 - The contact form posts to `functions/api/contact.ts` (Cloudflare Pages Function); its logic and tests live in
   `src/lib/contact.ts` and `tests/unit/contact.test.ts`. Secrets: `RESEND_API_KEY`, `CONTACT_TO`, `FORM_SECRET` in
   Cloudflare only. `functions/` holds route files only: helpers go in `src/lib/`.

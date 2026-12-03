@@ -53,13 +53,18 @@ check('R-I18N-02', 'every routed page declares hreflang fr, en and x-default', (
   ),
 );
 
-check('R-PERF-02 / EX-PERF-02a', 'no <script> except application/ld+json', () =>
-  html.flatMap((f) =>
-    [...read(f).matchAll(/<script\b([^>]*)>/g)]
+check('R-PERF-02 / EX-PERF-02a', 'no <script> except application/ld+json and /theme.js (under 1 kB)', () => {
+  const problems = html.flatMap((f) =>
+    [...read(f).matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)]
       .filter(([, attrs]) => !/type="application\/ld\+json"/.test(attrs))
-      .map(() => `${rel(f)}: script found`),
-  ),
-);
+      .filter(([, attrs, body]) => !(/\ssrc="\/theme\.js"/.test(attrs) && !body.trim()))
+      .map(() => `${rel(f)}: script not allowed`),
+  );
+  const theme = join(dist, 'theme.js');
+  if (!existsSync(theme)) problems.push('theme.js missing');
+  else if (statSync(theme).size > 1024) problems.push(`theme.js is ${statSync(theme).size} bytes (max 1024)`);
+  return problems;
+});
 
 check('R-A11Y-06 / EX-A11Y-06a', 'one h1, no skipped heading level, lang set', () =>
   html.flatMap((f) => {
@@ -310,6 +315,29 @@ check('R-CONTENT-04 / EX-CONTENT-04a', 'no offer of outside work (missions, Odoo
 );
 
 if (!html.length) failures.unshift('✗ dist/ has no HTML page: run `npm run build` first');
+check('R-CONTENT-05 / EX-CONTENT-05a', 'personal projects say so in their facts box', () =>
+  [
+    ['projets/belote-gasy/index.html', 'Projet personnel'],
+    ['en/projects/belote-gasy/index.html', 'Personal project'],
+  ].flatMap(([path, label]) => {
+    const file = join(dist, path);
+    if (!existsSync(file)) return [`${path} missing`];
+    const page = read(file);
+    return [...(page.includes(label) ? [] : [`${path}: no "${label}"`]), ...(/anonymis/i.test(page) ? [`${path}: says anonymised`] : [])];
+  }),
+);
+
+check('R-CONTENT-05 / EX-CONTENT-05b', 'the project count in texts matches the number of case studies', () => {
+  const routes = JSON.parse(read(join(root, 'src/i18n/routes.json')));
+  const count = Object.keys(routes).filter((key) => key.startsWith('project-')).length;
+  const names = { 6: ['6', 'six'], 7: ['7', 'sept', 'seven'] }[count] ?? [String(count)];
+  return ['index.html', 'en/index.html', 'projets/index.html', 'en/projects/index.html'].flatMap((path) =>
+    [...read(join(dist, path)).matchAll(/\b(\d+|six|sept|seven) (?:projets|projects)\b/gi)]
+      .filter(([, n]) => !names.includes(n.toLowerCase()))
+      .map(([, n]) => `${path}: says ${n} projects, there are ${count}`),
+  );
+});
+
 console.log(`build checks: ${passed} passed, ${failures.length} failed`);
 if (failures.length) {
   console.error(failures.join('\n'));

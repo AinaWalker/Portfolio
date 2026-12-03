@@ -24,7 +24,8 @@ CI log, so a real regression stays visible.
 
 ### R-PERF-02 — Zero JavaScript by default
 
-A page ships no JavaScript unless a requirement needs it. Allowed scripts are listed here: none yet.
+A page ships no JavaScript unless a requirement needs it. Allowed scripts are listed here: `/theme.js` only
+(`R-THEME-01`, decided by the owner on 2026-12-03), under 1 kB, same origin, no inline script.
 Test: `build`
 
 - **EX-PERF-02a** — Given `dist/`, when every HTML file is scanned, then it contains no `<script>` element except
@@ -285,3 +286,14 @@ Test: `build`
 
 - **EX-CONTENT-04a** — Given `dist/`, when every HTML page is scanned, then none contains "mission", "projet Odoo" or
   "Odoo project" outside the career history.
+
+### R-CONTENT-05 — Personal projects are labelled as such
+
+A personal project is listed with the client projects but its facts box says "Projet personnel" / "Personal
+project", not "anonymised client project". Decided by the owner on 2026-12-03 (Belote Gasy).
+Test: `build`
+
+- **EX-CONTENT-05a** — Given `/projets/belote-gasy/` and `/en/projects/belote-gasy/`, when the facts box is read, then
+  the client fact is "Projet personnel" / "Personal project" and the page does not say "anonymisé" / "anonymised".
+- **EX-CONTENT-05b** — Given the home page and the projects index, when the project count is read, then it matches the
+  number of case studies (7).

@@ -76,7 +76,7 @@ export const colophon = {
     scores: "À chaque modification, l'intégration continue construit le site et vérifie chaque page, en français et en anglais : Lighthouse en mobile (100 exigé dans les 4 catégories, sur la médiane de 5 passages), axe sans aucune violation en thème clair et sombre, navigation au clavier, mouvement réduit, affichage à 320 px.",
     choicesTitle: 'Les choix techniques',
     choices: [
-      ['Astro', 'HTML statique : aucune ligne de JavaScript envoyée au navigateur.'],
+      ['Astro', 'HTML statique ; un seul petit script (moins de 1 ko) retient le thème clair ou sombre choisi.'],
       ['CSS natif', 'Des variables de couleur et d\'espacement, sans framework, avec des contrastes testés automatiquement.'],
       ['Polices auto-hébergées', 'Cinq fichiers WOFF2 réduits aux caractères latins et français : 62 ko au total.'],
       ['Animations en CSS', 'Le trait se dessine une fois ; avec « réduire les animations », il est déjà posé.'],
@@ -105,7 +105,7 @@ export const colophon = {
     scores: 'On every change, continuous integration builds the site and checks every page, in French and in English: mobile Lighthouse (100 required in the 4 categories, on the median of 5 runs), axe with no violation in light and dark themes, keyboard navigation, reduced motion, layout at 320 px.',
     choicesTitle: 'Technical choices',
     choices: [
-      ['Astro', 'Static HTML: not a single line of JavaScript sent to the browser.'],
+      ['Astro', 'Static HTML; one small script (under 1 kB) remembers the light or dark theme you chose.'],
       ['Native CSS', 'Colour and spacing variables, no framework, with contrast tested automatically.'],
       ['Self-hosted fonts', 'Five WOFF2 files reduced to Latin and French characters: 62 kB in total.'],
       ['CSS animations', 'The line draws once; with "reduce motion", it is already in place.'],

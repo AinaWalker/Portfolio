@@ -30,7 +30,7 @@ an active job search.
 |---|---|---|---|---|
 | P-HOME | Home | `/` | `/en/` | yes |
 | P-PROJECTS | Projects | `/projets/` | `/en/projects/` | yes |
-| P-CASE | Case study ×6 | `/projets/<slug>/` | `/en/projects/<slug>/` | yes |
+| P-CASE | Case study ×7 | `/projets/<slug>/` | `/en/projects/<slug>/` | yes |
 | P-ABOUT | About | `/a-propos/` | `/en/about/` | yes |
 | P-COLOPHON | How this site is built | `/coulisses/` | `/en/colophon/` | yes |
 | P-CONTACT | Contact | `/contact/` | `/en/contact/` | yes |
@@ -49,6 +49,7 @@ Case study slugs (the same in both languages):
 | 4 | `immobilier-web-mobile` | Real-estate app, web and mobile | short |
 | 5 | `membres-gamification` | Members app with gamification | short |
 | 6 | `plateforme-bim` | BIM platform | short |
+| 7 | `belote-gasy` | Belote Gasy, Malagasy belote on Android (personal project, added by the owner on 2026-12-03) | short |
 
 ### R-PAGE-01 — Navigation
 
@@ -135,7 +136,7 @@ Test: `build`
 2. **Une qualité qui se vérifie.** Accessibilité WCAG et RGAA, SEO travaillé avec les équipes référencement,
    respect des standards du W3C.
 
-**Projets choisis** : les 3 études de cas longues. Lien : « Les 6 projets → »
+**Projets choisis** : les 3 études de cas longues. Lien : « Les 7 projets → »
 
 **Preuve** (après les projets)
 - Ce site est ma première démonstration : Lighthouse, axe et navigation au clavier vérifiés à chaque modification.
@@ -197,6 +198,13 @@ af.raharison@gmail.com · LinkedIn · Formulaire de contact →
 - Une plateforme de modélisation des données du bâtiment. J'ai intégré les maquettes et participé à la conception
   graphique avec le designer.
 - **Fiche** : React, Java, Zeplin, JIRA, Jenkins, SVN
+
+**7. Belote Gasy** (court, projet personnel) — `belote-gasy`
+- Une application Android de belote malgache, en français et en malgache. On joue seul contre trois bots, ou de deux à
+  quatre sur des téléphones proches, en Wi-Fi ou en Bluetooth, sans serveur ni compte. Le téléphone hôte arbitre la
+  partie : aucun joueur ne reçoit les cartes des autres. Les règles sont écrites en spécifications avec des exemples,
+  et chaque exemple devient un test.
+- **Fiche** : Flutter, Dart, WebSocket, Google Nearby Connections, GitHub Actions · Client : Projet personnel
 
 ### À propos (P-ABOUT)
 
@@ -298,7 +306,7 @@ af.raharison@gmail.com · LinkedIn · Formulaire de contact →
    and React Native that works in every browser, alongside designers and back-end teams.
 2. **Quality you can check.** WCAG and RGAA accessibility, SEO worked out with SEO teams, W3C standards.
 
-**Selected projects**: the 3 long case studies. Link: "All 6 projects →"
+**Selected projects**: the 3 long case studies. Link: "All 7 projects →"
 
 **Proof** (after the projects)
 - This site is my first demonstration: Lighthouse, axe and keyboard navigation checked on every change. See how it is
@@ -359,6 +367,13 @@ af.raharison@gmail.com · LinkedIn · Contact form →
 - A building information modelling platform. I integrated the mock-ups and worked on the visual design with the
   designer.
 - **Facts**: React, Java, Zeplin, JIRA, Jenkins, SVN
+
+**7. Belote Gasy** (short, personal project) — `belote-gasy`
+- An Android app for Malagasy belote, in French and Malagasy. Play alone against three bots, or two to four players on
+  nearby phones over Wi-Fi or Bluetooth, with no server and no account. The host phone referees the game: no player
+  ever receives the others' cards. The rules are written as specifications with examples, and each example becomes a
+  test.
+- **Facts**: Flutter, Dart, WebSocket, Google Nearby Connections, GitHub Actions · Client: Personal project
 
 ### About (P-ABOUT)
 

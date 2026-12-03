@@ -19,6 +19,7 @@ interface LongCase {
   type: string;
   visualLabel: string;
   visualNotes: string[];
+  client?: string;
 }
 
 interface ShortCase {
@@ -31,6 +32,8 @@ interface ShortCase {
   summary: string;
   stack: string;
   type: string;
+  /** Set for a personal project (R-CONTENT-05); client projects are shown as anonymised. */
+  client?: string;
 }
 
 export type Case = LongCase | ShortCase;
@@ -117,6 +120,18 @@ const fr: Case[] = [
     stack: 'React, Java, Zeplin, JIRA, Jenkins, SVN',
     type: 'Application web',
   },
+  {
+    slug: 'belote-gasy',
+    format: 'short',
+    name: 'Belote Gasy',
+    title: 'Belote Gasy, la belote malgache sur Android',
+    note: 'Flutter · projet personnel',
+    description: 'Projet personnel : une application Android de belote malgache, en français et en malgache, à jouer seul contre des bots ou à plusieurs en Wi-Fi ou en Bluetooth.',
+    summary: "Une application Android de belote malgache, en français et en malgache. On joue seul contre trois bots, ou de deux à quatre sur des téléphones proches, en Wi-Fi ou en Bluetooth, sans serveur ni compte. Le téléphone hôte arbitre la partie : aucun joueur ne reçoit les cartes des autres. Les règles sont écrites en spécifications avec des exemples, et chaque exemple devient un test.",
+    stack: 'Flutter, Dart, WebSocket, Google Nearby Connections, GitHub Actions',
+    type: 'Application mobile',
+    client: 'Projet personnel',
+  },
 ];
 
 const en: Case[] = [
@@ -201,6 +216,18 @@ const en: Case[] = [
     stack: 'React, Java, Zeplin, JIRA, Jenkins, SVN',
     type: 'Web application',
   },
+  {
+    slug: 'belote-gasy',
+    format: 'short',
+    name: 'Belote Gasy',
+    title: 'Belote Gasy, Malagasy belote on Android',
+    note: 'Flutter · personal project',
+    description: 'Personal project: an Android app for Malagasy belote, in French and Malagasy, to play alone against bots or together over Wi-Fi or Bluetooth.',
+    summary: "An Android app for Malagasy belote, in French and Malagasy. Play alone against three bots, or two to four players on nearby phones over Wi-Fi or Bluetooth, with no server and no account. The host phone referees the game: no player ever receives the others' cards. The rules are written as specifications with examples, and each example becomes a test.",
+    stack: 'Flutter, Dart, WebSocket, Google Nearby Connections, GitHub Actions',
+    type: 'Mobile app',
+    client: 'Personal project',
+  },
 ];
 
 export const projects: Record<Lang, Case[]> = { fr, en };
@@ -208,9 +235,9 @@ export const projects: Record<Lang, Case[]> = { fr, en };
 export const projectsUi = {
   fr: {
     title: 'Projets — Aina Raharison',
-    description: "Six projets d'Aina Raharison, de l'e-commerce Odoo à l'application mobile. Projets clients anonymisés, visuels reconstitués.",
+    description: "Sept projets d'Aina Raharison, de l'e-commerce Odoo à l'application mobile. Projets clients anonymisés, visuels reconstitués.",
     h1: 'Projets',
-    lead: "Six projets, de l'e-commerce Odoo à l'application mobile. Les projets clients sont anonymisés : les visuels sont des reconstitutions.",
+    lead: "Sept projets, de l'e-commerce Odoo à l'application mobile. Les projets clients sont anonymisés : les visuels sont des reconstitutions.",
     longTitle: 'Études de cas',
     shortTitle: 'Autres projets',
     crumb: 'Projets',
@@ -228,9 +255,9 @@ export const projectsUi = {
   },
   en: {
     title: 'Projects — Aina Raharison',
-    description: "Six projects by Aina Raharison, from Odoo e-commerce to mobile apps. Client projects anonymised, reconstructed visuals.",
+    description: "Seven projects by Aina Raharison, from Odoo e-commerce to mobile apps. Client projects anonymised, reconstructed visuals.",
     h1: 'Projects',
-    lead: 'Six projects, from Odoo e-commerce to mobile apps. Client projects are anonymised: the visuals are reconstructions.',
+    lead: 'Seven projects, from Odoo e-commerce to mobile apps. Client projects are anonymised: the visuals are reconstructions.',
     longTitle: 'Case studies',
     shortTitle: 'Other projects',
     crumb: 'Projects',
