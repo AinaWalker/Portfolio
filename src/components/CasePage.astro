@@ -27,7 +27,7 @@ const href = (slug: string) => url(`project-${slug}` as RouteKey, lang);
     <dl class="facts">
       <dt class="note">{t.facts.stack}</dt><dd>{item.stack}</dd>
       <dt class="note">{t.facts.type}</dt><dd>{item.type}</dd>
-      <dt class="note">{t.facts.client}</dt><dd>{t.client}</dd>
+      <dt class="note">{t.facts.client}</dt><dd>{item.client ?? t.client}</dd>
     </dl>
   </div>
 
