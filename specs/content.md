@@ -19,7 +19,7 @@ In 30 seconds a reader knows, in this order: (1) full-stack Odoo, v12 to v20; (2
 proven by the site itself; (3) remote from Antananarivo, 1 to 2 hours ahead of France; (4) how to get in touch.
 
 Audience: Odoo partners and IT services companies in France, European start-ups, SMEs as direct clients. Goal: a
-permanent full-remote position first, freelance missions second. Tone: open to conversations, no announcement of
+permanent full-remote position. Freelance missions are paused while the owner is under contract (`R-CONTENT-04`). Tone: open to conversations, no announcement of
 an active job search.
 
 ---
@@ -117,7 +117,7 @@ Test: `build`
   clients, modules personnalisés et rapports. Côté front, je reproduis fidèlement les maquettes Figma en interfaces
   accessibles (WCAG, RGAA) et rapides, avec Odoo, WordPress ou React.
 - **Ligne pratique** (note mono, 14 px) : Remote depuis Antananarivo (UTC+3), 1 à 2 h d'avance sur Paris. Ouvert
-  aux postes et aux missions.
+  aux échanges sur de futurs postes en full remote.
 - **Liens de contact** (des liens texte, pas des boutons) : af.raharison@gmail.com · LinkedIn · CV (PDF)
 
 **Sur Odoo, concrètement** (`R-PAGE-07`, six domaines confirmés par le propriétaire)
@@ -146,7 +146,7 @@ Test: `build`
 - 2025 – 2026 · Développeur front-end et intégrateur · Freelance
 - 2019 – 2025 · Intégrateur web · Etech Consulting
 
-**Contact** : Un projet Odoo, un poste en remote, une question sur l'accessibilité ? Écrivez-moi.
+**Contact** : Un poste en remote, une question sur Odoo ou sur l'accessibilité ? Écrivez-moi.
 af.raharison@gmail.com · LinkedIn · Formulaire de contact →
 
 ### Projets (P-PROJECTS)
@@ -245,7 +245,7 @@ af.raharison@gmail.com · LinkedIn · Formulaire de contact →
 ### Contact (P-CONTACT)
 
 - **H1** : Écrivez-moi.
-- Un poste en remote, une mission Odoo ou une question sur l'accessibilité : je réponds sous 48 h.
+- Un poste en remote, une question sur Odoo ou sur l'accessibilité : je réponds sous 48 h.
 - af.raharison@gmail.com · LinkedIn
 - Formulaire : voir [contact.md](contact.md).
 - Votre message m'est transmis par email et n'est stocké nulle part ailleurs. Détails dans les mentions légales.
@@ -282,7 +282,7 @@ af.raharison@gmail.com · LinkedIn · Formulaire de contact →
   custom modules and reports. On the front end, I turn Figma mock-ups into faithful, accessible (WCAG, RGAA) and fast
   interfaces, with Odoo, WordPress or React.
 - **Practical line** (mono note, 14 px): Remote from Antananarivo (UTC+3), 1 to 2 hours ahead of Paris. Open to
-  roles and missions.
+  conversations about future full-remote roles.
 - **Contact links**: af.raharison@gmail.com · LinkedIn · CV (PDF)
 
 **Odoo, in practice** (`R-PAGE-07`)
@@ -309,7 +309,7 @@ af.raharison@gmail.com · LinkedIn · Formulaire de contact →
 - 2025 – 2026 · Front-end developer and web integrator · Freelance
 - 2019 – 2025 · Web integrator · Etech Consulting
 
-**Contact**: An Odoo project, a remote role, a question about accessibility? Write to me.
+**Contact**: A remote role, a question about Odoo or accessibility? Write to me.
 af.raharison@gmail.com · LinkedIn · Contact form →
 
 ### Projects (P-PROJECTS)
@@ -387,7 +387,7 @@ af.raharison@gmail.com · LinkedIn · Contact form →
 ### Contact (P-CONTACT)
 
 - **H1**: Write to me.
-- A remote role, an Odoo mission or a question about accessibility: I reply within 48 hours.
+- A remote role, a question about Odoo or accessibility: I reply within 48 hours.
 - Your message is sent to me by email and stored nowhere else. Details in the legal notice.
 
 ### Message sent (P-THANKS)

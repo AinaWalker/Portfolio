@@ -9,7 +9,7 @@ export const home = {
     eyebrow: 'Aina Raharison · Développeur Odoo full-stack',
     h1: 'Des sites et des modules Odoo sur mesure, du thème au code Python.',
     lead: 'Depuis 7 ans, je développe sur Odoo (v12 à v20) : thèmes de site web, boutiques e-commerce, portails clients, modules personnalisés et rapports. Côté front, je reproduis fidèlement les maquettes Figma en interfaces accessibles (WCAG, RGAA) et rapides, avec Odoo, WordPress ou React.',
-    practical: "Remote depuis Antananarivo (UTC+3), 1 à 2 h d'avance sur Paris. Ouvert aux postes et aux missions.",
+    practical: "Remote depuis Antananarivo (UTC+3), 1 à 2 h d'avance sur Paris. Ouvert aux échanges sur de futurs postes en full remote.",
     proof: {
       label: 'Preuve',
       text: 'Ce site est ma première démonstration :',
@@ -51,7 +51,7 @@ export const home = {
       { when: '2019 – 2025', what: 'Intégrateur web · Etech Consulting' },
     ],
     contactTitle: 'Contact',
-    contactText: "Un projet Odoo, un poste en remote, une question sur l'accessibilité ? Écrivez-moi.",
+    contactText: "Un poste en remote, une question sur Odoo ou sur l'accessibilité ? Écrivez-moi.",
     contactForm: { label: 'Formulaire de contact →', href: '/contact/' },
   },
   en: {
@@ -61,7 +61,7 @@ export const home = {
     eyebrow: 'Aina Raharison · Full-stack Odoo developer',
     h1: 'Custom Odoo websites and modules, from the theme to the Python code.',
     lead: 'For 7 years I have been developing on Odoo (v12 to v20): website themes, online shops, customer portals, custom modules and reports. On the front end, I turn Figma mock-ups into faithful, accessible (WCAG, RGAA) and fast interfaces, with Odoo, WordPress or React.',
-    practical: 'Remote from Antananarivo (UTC+3), 1 to 2 hours ahead of Paris. Open to roles and missions.',
+    practical: 'Remote from Antananarivo (UTC+3), 1 to 2 hours ahead of Paris. Open to conversations about future full-remote roles.',
     proof: {
       label: 'Proof',
       text: 'This site is my first demonstration:',
@@ -103,7 +103,7 @@ export const home = {
       { when: '2019 – 2025', what: 'Web integrator · Etech Consulting' },
     ],
     contactTitle: 'Contact',
-    contactText: 'An Odoo project, a remote role, a question about accessibility? Write to me.',
+    contactText: 'A remote role, a question about Odoo or accessibility? Write to me.',
     contactForm: { label: 'Contact form →', href: '/en/contact/' },
   },
 } satisfies Record<Lang, unknown>;
