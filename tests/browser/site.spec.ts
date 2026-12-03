@@ -39,9 +39,11 @@ for (const path of pages) {
 
     test('R-A11Y-03 / EX-A11Y-03a: every focusable element shows a 2 px focus indicator', async ({ page }) => {
       await page.goto(path);
-      // Tabbable elements only: hidden inputs and tabindex="-1" (the honeypot) are not in the tab order.
+      // Tabbable elements only: hidden inputs, tabindex="-1" (the honeypot) and the links of a closed mobile menu
+      // (R-PAGE-09) are not in the tab order; the menu's <summary> is.
       const count = await page
-        .locator('a[href], button, input:not([type="hidden"]):not([tabindex="-1"]), select, textarea, [tabindex="0"]')
+        .locator('a[href], button, summary, input:not([type="hidden"]):not([tabindex="-1"]), select, textarea, [tabindex="0"]')
+        .filter({ visible: true })
         .count();
       for (let i = 0; i < count; i++) {
         await page.keyboard.press('Tab');
@@ -105,6 +107,8 @@ for (const path of pages) {
 for (const [from, to] of twins) {
   test(`R-I18N-03 / EX-I18N-03a: language link on ${from} leads to ${to}`, async ({ page }) => {
     await page.goto(from);
+    const menu = page.locator('header nav summary');
+    if (await menu.isVisible()) await menu.click(); // R-PAGE-09: on a phone the link is in the menu
     const lang = to.startsWith('/en/') ? 'en' : 'fr';
     await page.locator(`header a[hreflang="${lang}"]`).click();
     await expect(page).toHaveURL(new RegExp(`${to.replace(/\//g, '\\/')}$`));
