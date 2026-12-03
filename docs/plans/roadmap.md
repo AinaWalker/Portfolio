@@ -1,6 +1,6 @@
 # Plan — Roadmap
 
-> Status (2026-12-02): phases 1 to 4 merged into `main`. **Phase 5 mostly done**: the site is live on
+> Status (2026-12-03): phases 1 to 4 merged into `main`; post-launch changes below. **Phase 5 mostly done**: the site is live on
 > https://aina-raharison.pages.dev (Cloudflare Pages, production = `main`, preview = `staging`); the contact form
 > delivers email through Resend. Remaining: see "Phase 5 — open items" below.
 > Method: **SDD + TDD** at every phase. Each phase ends with the owner's approval.
@@ -48,6 +48,19 @@ Weights and alternatives will be given in the ADR before installing.
 Fixed during deployment: Resend refused the original sender (#7); the Pages Function crashed with "Illegal invocation"
 because `fetch` was called with another `this` on Workers (#9). Both have regression tests.
 
+## After launch — changes asked by the owner (2026-12-03)
+
+All merged into `main` and live, each with its spec, failing tests first, and CI green (unit, build checks,
+Playwright + axe, Lighthouse 100 ×4 on every page).
+
+| PR | Change | Specs |
+|---|---|---|
+| #15, #16 | Home page leads with Odoo (six areas: themes, QWeb, e-commerce, portal, custom modules, reports); no offer of outside work while under contract | R-PAGE-07, R-CONTENT-04 |
+| #17 | Sticky header with a CSS scroll-driven reveal; light / dark switch as a moon / sun icon, choice kept by `/theme.js` (the only script, under 1 kB) | R-PAGE-08, R-THEME-01, R-PERF-02 |
+| #18 | Belote Gasy (Android app, Flutter) added to the projects as a personal project; seven projects | R-CONTENT-05 |
+| #20 | Mobile menu: native `<details>`, the sticky header takes one line (about 64 px instead of 190 px) | R-PAGE-09 |
+| #19, #21 | Releases `staging` → `main` | — |
+
 ## Phase 5 — open items
 
 | Item | Owner | Note |
@@ -57,3 +70,4 @@ because `fetch` was called with another `this` on Workers (#9). Both have regres
 | Secrets in the Preview environment | owner | Optional: lets the form work on `staging` |
 | Repository made public at launch | owner | The colophon links to it |
 | Dependabot PR #6 (TypeScript 7) | — | Draft until `@astrojs/check` supports TypeScript 7 |
+| Link to Belote Gasy | owner | Add once the app has a public link (Play Store or public repository) |
