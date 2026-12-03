@@ -19,7 +19,7 @@ In 30 seconds a reader knows, in this order: (1) full-stack Odoo, v12 to v20; (2
 proven by the site itself; (3) remote from Antananarivo, 1 to 2 hours ahead of France; (4) how to get in touch.
 
 Audience: Odoo partners and IT services companies in France, European start-ups, SMEs as direct clients. Goal: a
-permanent full-remote position first, freelance missions second. Tone: open to conversations, no announcement of
+permanent full-remote position. Freelance missions are paused while the owner is under contract (`R-CONTENT-04`). Tone: open to conversations, no announcement of
 an active job search.
 
 ---
@@ -91,6 +91,20 @@ The only contact details on the site are the email `af.raharison@gmail.com` and 
 `https://www.linkedin.com/in/aina-fanambinana-raharison-bb14b6313/`. See `R-SEC-04` for the phone number.
 Test: `build`
 
+### R-PAGE-07 — The home page leads with Odoo
+
+The home page shows Odoo work before quality claims: right after the opening section comes "Sur Odoo, concrètement"
+/ "Odoo, in practice", listing the six Odoo areas the owner confirmed (2026-12-03): website themes, QWeb templates,
+e-commerce, customer portal, custom modules, reports. The proof block (scores, colophon link) comes after the selected
+projects. No Odoo skill the owner did not confirm is listed in that section (migrations, Odoo.sh and API integrations
+appear only where the CV states them).
+Test: `build`
+
+- **EX-PAGE-07a** — Given the built FR and EN home pages, when their `h2` headings are listed in order, then the first
+  is "Sur Odoo, concrètement" / "Odoo, in practice", and the proof block comes after "Projets choisis" / "Selected
+  projects".
+- **EX-PAGE-07b** — Given that section, when its items are counted, then there are exactly six, one per confirmed area.
+
 ---
 
 ## Texts — French
@@ -98,37 +112,41 @@ Test: `build`
 ### Accueil (P-HOME)
 
 - **Sur-titre** : Aina Raharison · Développeur Odoo full-stack
-- **H1** : Des sites Odoo accessibles et rapides, de la maquette au module Python.
-- **Chapô** : Depuis 7 ans, j'intègre des sites vitrines, des boutiques e-commerce et des portails clients sur Odoo
-  (v12 à v20), WordPress et React. Je reproduis fidèlement les maquettes Figma, je rends les interfaces conformes
-  aux WCAG et au RGAA, et je soigne le référencement.
-- **Ligne pratique** (note mono, 14 px) : Remote depuis Antananarivo (UTC+3), 1 à 2 h d'avance sur Paris. Ouvert
-  aux postes et aux missions.
+- **H1** : Des sites et des modules Odoo sur mesure, du thème au code Python.
+- **Chapô** : Depuis 7 ans, je développe sur Odoo (v12 à v20) : thèmes de site web, boutiques e-commerce, portails
+  clients, modules personnalisés et rapports. Côté front, je reproduis fidèlement les maquettes Figma en interfaces
+  accessibles (WCAG, RGAA) et rapides, avec Odoo, WordPress ou React.
 - **Liens de contact** (des liens texte, pas des boutons) : af.raharison@gmail.com · LinkedIn · CV (PDF)
+- **Ligne pratique** (note mono, 14 px) : Remote depuis Antananarivo (UTC+3), 1 à 2 h d'avance sur Paris. Ouvert
+  aux échanges sur de futurs postes en full remote.
 
-**Preuve**
-- Ce site est ma première démonstration : Lighthouse mobile {scores} sur chaque page, {violations} violation axe,
-  navigable au clavier, {poids} par page. Voir comment il est construit →
-- `{…}` = valeurs lues dans le dernier rapport de CI (`R-CONTENT-03`).
+**Sur Odoo, concrètement** (`R-PAGE-07`, six domaines confirmés par le propriétaire)
+1. **Thèmes de site web** — la mise en page, les styles et les blocs du site Odoo, fidèles à la maquette.
+2. **Templates QWeb** — héritage et personnalisation des vues du site, de la boutique et du portail.
+3. **E-commerce** — catalogue, fiche produit, panier et tunnel de commande.
+4. **Portail client** — les pages et les parcours que les clients utilisent après la vente.
+5. **Modules personnalisés** — des modules Odoo sur mesure en Python, pour les besoins propres à chaque client.
+6. **Rapports** — des rapports QWeb personnalisés.
 
-**Ce que je fais**
-1. **Odoo de bout en bout.** Site web, e-commerce, portail client, rapports QWeb, modules Python sur mesure,
-   back-office, Odoo.sh. Versions 12 à 20.
-2. **Une intégration fidèle à la maquette.** Maquettes Figma, Zeplin ou Adobe XD transformées en HTML, CSS,
-   JavaScript et React responsive, compatibles avec tous les navigateurs, en lien avec les designers et l'équipe
+**Au-delà d'Odoo** (deux blocs)
+1. **Une intégration fidèle à la maquette.** Maquettes Figma, Zeplin ou Adobe XD transformées en HTML, CSS,
+   JavaScript, React et React Native, compatibles avec tous les navigateurs, en lien avec les designers et l'équipe
    backend.
-3. **Une qualité qui se vérifie.** Accessibilité WCAG et RGAA, SEO travaillé avec les équipes référencement,
+2. **Une qualité qui se vérifie.** Accessibilité WCAG et RGAA, SEO travaillé avec les équipes référencement,
    respect des standards du W3C.
 
-**Projets choisis** : les 3 études de cas longues, chacune avec sa phrase de résultat et son visuel. Lien :
-« Les 6 projets → »
+**Projets choisis** : les 3 études de cas longues. Lien : « Les 6 projets → »
+
+**Preuve** (après les projets)
+- Ce site est ma première démonstration : Lighthouse, axe et navigation au clavier vérifiés à chaque modification.
+  Voir comment il est construit →
 
 **Parcours**
 - 2026 → aujourd'hui · Développeur Odoo full-stack · Captivea
 - 2025 – 2026 · Développeur front-end et intégrateur · Freelance
 - 2019 – 2025 · Intégrateur web · Etech Consulting
 
-**Contact** : Un projet Odoo, un poste en remote, une question sur l'accessibilité ? Écrivez-moi.
+**Contact** : Un poste en remote, une question sur Odoo ou sur l'accessibilité ? Écrivez-moi.
 af.raharison@gmail.com · LinkedIn · Formulaire de contact →
 
 ### Projets (P-PROJECTS)
@@ -227,7 +245,7 @@ af.raharison@gmail.com · LinkedIn · Formulaire de contact →
 ### Contact (P-CONTACT)
 
 - **H1** : Écrivez-moi.
-- Un poste en remote, une mission Odoo ou une question sur l'accessibilité : je réponds sous 48 h.
+- Un poste en remote, une question sur Odoo ou sur l'accessibilité : je réponds sous 48 h.
 - af.raharison@gmail.com · LinkedIn
 - Formulaire : voir [contact.md](contact.md).
 - Votre message m'est transmis par email et n'est stocké nulle part ailleurs. Détails dans les mentions légales.
@@ -259,33 +277,39 @@ af.raharison@gmail.com · LinkedIn · Formulaire de contact →
 ### Home (P-HOME)
 
 - **Eyebrow**: Aina Raharison · Full-stack Odoo developer
-- **H1**: Accessible, fast Odoo websites, from the mock-up to the Python module.
-- **Lead**: For 7 years I have built showcase websites, online shops and customer portals on Odoo (v12 to v20),
-  WordPress and React. I turn Figma mock-ups into faithful interfaces, make them WCAG and RGAA compliant, and take
-  care of search engine optimisation.
-- **Practical line** (mono note, 14 px): Remote from Antananarivo (UTC+3), 1 to 2 hours ahead of Paris. Open to
-  roles and missions.
+- **H1**: Custom Odoo websites and modules, from the theme to the Python code.
+- **Lead**: For 7 years I have been developing on Odoo (v12 to v20): website themes, online shops, customer portals,
+  custom modules and reports. On the front end, I turn Figma mock-ups into faithful, accessible (WCAG, RGAA) and fast
+  interfaces, with Odoo, WordPress or React.
 - **Contact links**: af.raharison@gmail.com · LinkedIn · CV (PDF)
+- **Practical line** (mono note, 14 px): Remote from Antananarivo (UTC+3), 1 to 2 hours ahead of Paris. Open to
+  conversations about future full-remote roles.
 
-**Proof**
-- This site is my first demonstration: mobile Lighthouse {scores} on every page, {violations} axe violations, fully
-  keyboard-usable, {weight} per page. See how it is built →
+**Odoo, in practice** (`R-PAGE-07`)
+1. **Website themes** — layout, styles and building blocks of the Odoo website, true to the mock-up.
+2. **QWeb templates** — inheriting and customising the views of the website, the shop and the portal.
+3. **E-commerce** — catalogue, product page, cart and checkout.
+4. **Customer portal** — the pages and journeys customers use after the sale.
+5. **Custom modules** — tailor-made Odoo modules in Python, for each client's own needs.
+6. **Reports** — customised QWeb reports.
 
-**What I do**
-1. **Odoo end to end.** Website, e-commerce, customer portal, QWeb reports, custom Python modules, back office,
-   Odoo.sh. Versions 12 to 20.
-2. **Integration true to the mock-up.** Figma, Zeplin or Adobe XD mock-ups turned into responsive HTML, CSS,
-   JavaScript and React that works in every browser, alongside designers and back-end teams.
-3. **Quality you can check.** WCAG and RGAA accessibility, SEO worked out with SEO teams, W3C standards.
+**Beyond Odoo** (two blocks)
+1. **Integration true to the mock-up.** Figma, Zeplin or Adobe XD mock-ups turned into HTML, CSS, JavaScript, React
+   and React Native that works in every browser, alongside designers and back-end teams.
+2. **Quality you can check.** WCAG and RGAA accessibility, SEO worked out with SEO teams, W3C standards.
 
 **Selected projects**: the 3 long case studies. Link: "All 6 projects →"
+
+**Proof** (after the projects)
+- This site is my first demonstration: Lighthouse, axe and keyboard navigation checked on every change. See how it is
+  built →
 
 **Career**
 - 2026 → today · Full-stack Odoo developer · Captivea
 - 2025 – 2026 · Front-end developer and web integrator · Freelance
 - 2019 – 2025 · Web integrator · Etech Consulting
 
-**Contact**: An Odoo project, a remote role, a question about accessibility? Write to me.
+**Contact**: A remote role, a question about Odoo or accessibility? Write to me.
 af.raharison@gmail.com · LinkedIn · Contact form →
 
 ### Projects (P-PROJECTS)
@@ -363,7 +387,7 @@ af.raharison@gmail.com · LinkedIn · Contact form →
 ### Contact (P-CONTACT)
 
 - **H1**: Write to me.
-- A remote role, an Odoo mission or a question about accessibility: I reply within 48 hours.
+- A remote role, a question about Odoo or accessibility: I reply within 48 hours.
 - Your message is sent to me by email and stored nowhere else. Details in the legal notice.
 
 ### Message sent (P-THANKS)
