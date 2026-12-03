@@ -284,6 +284,24 @@ check('R-SEO-01', 'every page has an absolute og:image in its language, 1200 × 
   }),
 );
 
+check('R-PAGE-07 / EX-PAGE-07a and 07b', 'the home page leads with Odoo; the proof block comes after the projects', () =>
+  [['fr', 'Sur Odoo, concrètement', 'Projets choisis'], ['en', 'Odoo, in practice', 'Selected projects']].flatMap(([lang, odoo, projects]) => {
+    const file = pageFile(routes.home[lang]);
+    if (!existsSync(file)) return [`${lang}: no home page`];
+    const page = read(file);
+    const problems = [];
+    const h2 = [...page.matchAll(/<h2[^>]*>([^<]*)<\/h2>/g)].map(([, t]) => t.trim());
+    if (h2[0] !== odoo) problems.push(`${lang}: first h2 is "${h2[0]}", expected "${odoo}"`);
+    const section = page.match(/<section[^>]*aria-labelledby="odoo"[\s\S]*?<\/section>/)?.[0] ?? '';
+    const items = (section.match(/<li\b/g) ?? []).length;
+    if (items !== 6) problems.push(`${lang}: the Odoo section lists ${items} items, expected 6`);
+    const proof = page.indexOf('class="proof');
+    const projectsAt = page.indexOf(`>${projects}</h2>`);
+    if (proof < 0 || projectsAt < 0 || proof < projectsAt) problems.push(`${lang}: the proof block is not after "${projects}"`);
+    return problems;
+  }),
+);
+
 if (!html.length) failures.unshift('✗ dist/ has no HTML page: run `npm run build` first');
 console.log(`build checks: ${passed} passed, ${failures.length} failed`);
 if (failures.length) {
