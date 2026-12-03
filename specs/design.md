@@ -20,7 +20,8 @@ blur, emoji, custom cursor, bento grid, identical project cards.
 
 ## Tokens
 
-Custom properties on `:root`, overridden under `@media (prefers-color-scheme: dark)`. No theme switch on the site.
+Custom properties on `:root`. Dark values apply under `@media (prefers-color-scheme: dark)` unless the visitor chose
+light, and always when the visitor chose dark (`R-THEME-01`).
 
 ### Colour
 
@@ -128,6 +129,40 @@ Test: `browser`
   and no animation is running on it.
 
 ---
+
+## Header and theme (decided by the owner on 2026-12-03)
+
+### R-PAGE-08 — Header fixed after a short scroll
+
+The header is sticky at the top of the page with the page background behind it. Where scroll-driven animations are
+supported, it scrolls away during the first 128 px of scroll and slides back down from the top between 192 and 320 px,
+then stays fixed; elsewhere it is simply sticky. With reduced motion it is sticky with no animation (`R-MOTION-01`).
+`scroll-padding-top` keeps any focused element below it (WCAG 2.4.11). No JavaScript.
+Test: `browser`
+
+- **EX-PAGE-08a** — Given any page scrolled down by 1,200 px, when the header is measured, then its top is at 0 and it
+  is visible.
+- **EX-PAGE-08b** — Given the home page scrolled down, when the keyboard moves focus to a link far down the page, then
+  the link is not under the header.
+
+### R-THEME-01 — Light / dark switch
+
+A button in the header switches between the light and dark themes. On a first visit the theme follows the device
+(`prefers-color-scheme`); once the visitor switches, the choice is kept in `localStorage` and applied before the first
+paint on every page. The button is a real `<button>` with `aria-pressed`, at least 24 × 24 px. It shows a small line
+icon that follows the theme: a moon in the light theme, a sun in the dark theme (changed by the owner on 2026-12-03).
+Its accessible name stays "Thème sombre" / "Dark theme" (visually hidden text), so `aria-pressed` says whether the
+dark theme is on. Without JavaScript the button is not shown and the theme follows the device. All contrast pairs of
+`R-DESIGN-01` hold in both themes.
+Test: `browser`
+
+- **EX-THEME-01a** — Given a light device, when the visitor presses the button, then `<html>` gets `data-theme="dark"`,
+  the button has `aria-pressed="true"`, and axe reports no violation.
+- **EX-THEME-01b** — Given the visitor chose dark, when they open another page, then that page is dark from the first
+  paint.
+- **EX-THEME-01c** — Given JavaScript disabled, when a page loads, then no theme button is visible.
+- **EX-THEME-01d** — Given a light page, when the visitor looks at the button, then it shows a moon and no text; when
+  they press it, it shows a sun.
 
 ## Status
 

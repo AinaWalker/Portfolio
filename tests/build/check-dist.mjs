@@ -53,13 +53,18 @@ check('R-I18N-02', 'every routed page declares hreflang fr, en and x-default', (
   ),
 );
 
-check('R-PERF-02 / EX-PERF-02a', 'no <script> except application/ld+json', () =>
-  html.flatMap((f) =>
-    [...read(f).matchAll(/<script\b([^>]*)>/g)]
+check('R-PERF-02 / EX-PERF-02a', 'no <script> except application/ld+json and /theme.js (under 1 kB)', () => {
+  const problems = html.flatMap((f) =>
+    [...read(f).matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)]
       .filter(([, attrs]) => !/type="application\/ld\+json"/.test(attrs))
-      .map(() => `${rel(f)}: script found`),
-  ),
-);
+      .filter(([, attrs, body]) => !(/\ssrc="\/theme\.js"/.test(attrs) && !body.trim()))
+      .map(() => `${rel(f)}: script not allowed`),
+  );
+  const theme = join(dist, 'theme.js');
+  if (!existsSync(theme)) problems.push('theme.js missing');
+  else if (statSync(theme).size > 1024) problems.push(`theme.js is ${statSync(theme).size} bytes (max 1024)`);
+  return problems;
+});
 
 check('R-A11Y-06 / EX-A11Y-06a', 'one h1, no skipped heading level, lang set', () =>
   html.flatMap((f) => {

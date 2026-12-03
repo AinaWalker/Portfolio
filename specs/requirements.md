@@ -24,7 +24,8 @@ CI log, so a real regression stays visible.
 
 ### R-PERF-02 — Zero JavaScript by default
 
-A page ships no JavaScript unless a requirement needs it. Allowed scripts are listed here: none yet.
+A page ships no JavaScript unless a requirement needs it. Allowed scripts are listed here: `/theme.js` only
+(`R-THEME-01`, decided by the owner on 2026-12-03), under 1 kB, same origin, no inline script.
 Test: `build`
 
 - **EX-PERF-02a** — Given `dist/`, when every HTML file is scanned, then it contains no `<script>` element except
