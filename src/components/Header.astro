@@ -14,25 +14,32 @@ const current = Astro.url.pathname;
   <a class="brand title" href={url('home', lang)}>Aina Raharison</a>
   <p class="note">{t.place}</p>
   <nav aria-label={t.navLabel}>
-    <ul>
-      {nav[lang].map((item) => (
-        <li><a href={item.href} aria-current={current.startsWith(item.href) ? 'page' : undefined}>{item.label}</a></li>
-      ))}
-      <li><a href={url(route ?? 'home', t.otherLang.lang)} hreflang={t.otherLang.lang} lang={t.otherLang.lang}>{t.otherLang.label}</a></li>
-      <li><button type="button" class="theme" data-theme-toggle aria-pressed="false" hidden>
-        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4 8.2 8.2 0 1 0 20 14.6Z" /></svg>
-        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" /></svg>
-        <span class="visually-hidden">{t.theme}</span>
-      </button></li>
-    </ul>
+    <details class="menu">
+      <summary>
+        <svg class="bars" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+        <svg class="close" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        <span>Menu</span>
+      </summary>
+      <ul>
+        {nav[lang].map((item) => (
+          <li><a href={item.href} aria-current={current.startsWith(item.href) ? 'page' : undefined}>{item.label}</a></li>
+        ))}
+        <li><a href={url(route ?? 'home', t.otherLang.lang)} hreflang={t.otherLang.lang} lang={t.otherLang.lang}>{t.otherLang.label}</a></li>
+      </ul>
+    </details>
   </nav>
+  <button type="button" class="theme" data-theme-toggle aria-pressed="false" hidden>
+    <svg class="moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4 8.2 8.2 0 1 0 20 14.6Z" /></svg>
+    <svg class="sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" /></svg>
+    <span class="visually-hidden">{t.theme}</span>
+  </button>
 </header>
 
 <style>
   /* R-PAGE-08: sticky, full-bleed page background behind it. */
   .header {
     position: sticky; top: 0; z-index: 20;
-    display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2) var(--space-6); padding-block: var(--space-5);
+    display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-6); padding-block: var(--space-5);
     background: var(--surface);
     box-shadow: 0 0 0 100vmax var(--surface), 0 1px 0 100vmax transparent;
     clip-path: inset(0 -100vmax -1px);
@@ -50,13 +57,14 @@ const current = Astro.url.pathname;
   }
   .brand { font-size: 1.3rem; text-decoration: none; }
   nav { margin-left: auto; }
+  .header > .theme { margin-left: calc(var(--space-5) - var(--space-6)); }
   ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-5); }
   nav a { display: inline-block; padding-block: 10px; text-decoration: none; }
   /* R-THEME-01: icon only, moon in the light theme, sun in the dark theme; the name stays in visually hidden text. */
   .theme { display: inline-flex; align-items: center; justify-content: center; inline-size: 40px; block-size: 40px; padding: 0; color: var(--content); background: none; border: 0; cursor: pointer; }
   .theme:hover { color: var(--accent); }
   .theme[hidden] { display: none; }
-  .theme svg { inline-size: 22px; block-size: 22px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+  .theme svg, summary svg { inline-size: 22px; block-size: 22px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
   .sun { display: none; }
   @media (prefers-color-scheme: dark) {
     :global(:root:not([data-theme='light'])) .moon { display: none; }
@@ -66,5 +74,28 @@ const current = Astro.url.pathname;
   :global(:root[data-theme='dark']) .sun { display: block; }
   .visually-hidden { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   nav a[aria-current='page'] { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
-  @media (max-width: 900px) { .header { padding-block: var(--space-3); } nav { margin-left: 0; width: 100%; } }
+
+  /* R-PAGE-09: native <details> menu, no JavaScript. */
+  summary { display: inline-flex; align-items: center; gap: var(--space-2); min-block-size: 40px; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary:hover { color: var(--accent); }
+  .close { display: none; }
+  details[open] .bars { display: none; }
+  details[open] .close { display: block; }
+  @supports selector(::details-content) {
+    @media (min-width: 900px) {
+      summary { display: none; }
+      details::details-content { content-visibility: visible; }
+    }
+  }
+  @media (max-width: 899.98px) {
+    .header { padding-block: var(--space-3); }
+    .header > .note { display: none; }
+    .brand { margin-right: auto; }
+    .theme { order: 1; }
+    nav { order: 2; inline-size: 100%; margin-left: 0; }
+    /* The summary sits on the first line, just left of the theme button; the opened list takes the next line. */
+    summary { position: absolute; top: var(--space-3); right: calc(40px + var(--space-2)); }
+    ul { flex-direction: column; align-items: flex-start; gap: 0; padding-block: 0 var(--space-3); }
+  }
 </style>

@@ -43,7 +43,7 @@ approval**. Current state: live on https://aina-raharison.pages.dev (production 
   (dark: `#9AA5F2`), flat tints indigo `#DADDF2` and vanilla `#F1CF8E`. Archivo (titles), Atkinson Hyperlegible Next
   (body, 18 px min), JetBrains Mono (notes, 14 px min), Big Shoulders Display (project names only). Dark mode by
   `prefers-color-scheme` plus a light / dark switch (`R-THEME-01`, `/theme.js`, the only script). Header sticky after a
-  short scroll, CSS only (`R-PAGE-08`). No gradient, glass, decorative numerals or `01/02` markers.
+  short scroll, CSS only (`R-PAGE-08`); on mobile the links fold into a native `<details>` menu (`R-PAGE-09`). No gradient, glass, decorative numerals or `01/02` markers.
 - Design canvas (private): https://claude.ai/artifact/6W6JSkEHzyw8qJyZvBnA5x
 
 ## Done means
