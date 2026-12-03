@@ -36,8 +36,9 @@
   --max-width: 1440px;
 }
 
+/* Dark: follows the device unless the visitor chose light; always when the visitor chose dark (R-THEME-01). */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme='light']) {
     --surface: #15171C;
     --content: #ECEAE3;
     --muted: #A3A5AD;
@@ -47,3 +48,16 @@
     --rule: #2C2F38;
   }
 }
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --surface: #15171C;
+  --content: #ECEAE3;
+  --muted: #A3A5AD;
+  --accent: #9AA5F2;
+  --tint: #262B52;
+  --warm: #4A3B1E;
+  --rule: #2C2F38;
+}
+
+:root[data-theme='light'] { color-scheme: light; }
