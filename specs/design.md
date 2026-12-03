@@ -149,8 +149,10 @@ Test: `browser`
 
 A button in the header switches between the light and dark themes. On a first visit the theme follows the device
 (`prefers-color-scheme`); once the visitor switches, the choice is kept in `localStorage` and applied before the first
-paint on every page. The button is a real `<button>` with `aria-pressed` ("Thème sombre" / "Dark theme"), at least
-24 × 24 px. Without JavaScript the button is not shown and the theme follows the device. All contrast pairs of
+paint on every page. The button is a real `<button>` with `aria-pressed`, at least 24 × 24 px. It shows a small line
+icon that follows the theme: a moon in the light theme, a sun in the dark theme (changed by the owner on 2026-12-03).
+Its accessible name stays "Thème sombre" / "Dark theme" (visually hidden text), so `aria-pressed` says whether the
+dark theme is on. Without JavaScript the button is not shown and the theme follows the device. All contrast pairs of
 `R-DESIGN-01` hold in both themes.
 Test: `browser`
 
@@ -159,6 +161,8 @@ Test: `browser`
 - **EX-THEME-01b** — Given the visitor chose dark, when they open another page, then that page is dark from the first
   paint.
 - **EX-THEME-01c** — Given JavaScript disabled, when a page loads, then no theme button is visible.
+- **EX-THEME-01d** — Given a light page, when the visitor looks at the button, then it shows a moon and no text; when
+  they press it, it shows a sun.
 
 ## Status
 

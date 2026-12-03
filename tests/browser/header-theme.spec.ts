@@ -31,7 +31,7 @@ test('R-THEME-01 / EX-THEME-01a: the switch turns a light page dark, with no axe
   const button = page.locator('header button[aria-pressed]');
   await expect(button).toBeVisible();
   await expect(button).toHaveAttribute('aria-pressed', 'false');
-  await expect(button).toHaveText('Thème sombre');
+  await expect(button).toHaveAccessibleName('Thème sombre');
   const size = await button.boundingBox();
   expect(size!.height).toBeGreaterThanOrEqual(24);
   await button.click();
@@ -48,7 +48,7 @@ test('R-THEME-01: on a dark device the switch turns the page light', async ({ pa
   await page.goto('/en/');
   const button = page.locator('header button[aria-pressed]');
   await expect(button).toHaveAttribute('aria-pressed', 'true');
-  await expect(button).toHaveText('Dark theme');
+  await expect(button).toHaveAccessibleName('Dark theme');
   await button.click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe('rgb(242, 241, 236)');
@@ -70,4 +70,19 @@ test('R-THEME-01 / EX-THEME-01c: without JavaScript no theme button is shown', a
   await page.goto('/');
   await expect(page.locator('header button[aria-pressed]')).toBeHidden();
   await context.close();
+});
+
+test('R-THEME-01 / EX-THEME-01d: the button is an icon that follows the theme', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.goto('/');
+  const button = page.locator('header button[aria-pressed]');
+  const moon = button.locator('svg.moon');
+  const sun = button.locator('svg.sun');
+  await expect(moon).toBeVisible();
+  await expect(sun).toBeHidden();
+  const label = await button.evaluate((b) => [...b.querySelectorAll('*')].filter((e) => e.textContent?.trim() && e.getBoundingClientRect().width > 1).map((e) => e.tagName));
+  expect(label).toEqual([]);
+  await button.click();
+  await expect(sun).toBeVisible();
+  await expect(moon).toBeHidden();
 });
