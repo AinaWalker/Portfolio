@@ -275,3 +275,13 @@ Test: `manual` (owner review in each content PR)
 The scores shown on the home page and the colophon page are read at build time from the last Lighthouse CI and axe
 reports, with their date. They are never typed by hand.
 Test: `unit` (report reader), `build`
+
+### R-CONTENT-04 — No offer of outside work during the current contract
+
+While the owner is employed (Captivea, since February 2026), the site offers no freelance work: no "mission", "Odoo
+project" or "freelance available" wording as an offer. It invites conversations about future full-remote roles only.
+Past freelance work (2025 – 2026) stays in the career history. Decided by the owner on 2026-12-03.
+Test: `build`
+
+- **EX-CONTENT-04a** — Given `dist/`, when every HTML page is scanned, then none contains "mission", "projet Odoo" or
+  "Odoo project" outside the career history.

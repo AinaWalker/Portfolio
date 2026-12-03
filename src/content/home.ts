@@ -5,11 +5,11 @@ export const home = {
   fr: {
     title: 'Aina Raharison — Développeur Odoo full-stack',
     description:
-      'Développeur Odoo full-stack depuis 7 ans : sites, boutiques et portails clients Odoo accessibles et rapides, de la maquette Figma au module Python.',
+      'Développeur Odoo full-stack depuis 7 ans : thèmes, boutiques e-commerce, portails clients, modules personnalisés et rapports Odoo, de la maquette Figma au code Python.',
     eyebrow: 'Aina Raharison · Développeur Odoo full-stack',
-    h1: 'Des sites Odoo accessibles et rapides, de la maquette au module Python.',
-    lead: "Depuis 7 ans, j'intègre des sites vitrines, des boutiques e-commerce et des portails clients sur Odoo (v12 à v20), WordPress et React. Je reproduis fidèlement les maquettes Figma, je rends les interfaces conformes aux WCAG et au RGAA, et je soigne le référencement.",
-    practical: "Remote depuis Antananarivo (UTC+3), 1 à 2 h d'avance sur Paris. Ouvert aux postes et aux missions.",
+    h1: 'Des sites et des modules Odoo sur mesure, du thème au code Python.',
+    lead: 'Depuis 7 ans, je développe sur Odoo (v12 à v20) : thèmes de site web, boutiques e-commerce, portails clients, modules personnalisés et rapports. Côté front, je reproduis fidèlement les maquettes Figma en interfaces accessibles (WCAG, RGAA) et rapides, avec Odoo, WordPress ou React.',
+    practical: "Remote depuis Antananarivo (UTC+3), 1 à 2 h d'avance sur Paris. Ouvert aux échanges sur de futurs postes en full remote.",
     proof: {
       label: 'Preuve',
       text: 'Ce site est ma première démonstration :',
@@ -17,15 +17,20 @@ export const home = {
       link: 'Voir comment il est construit →',
       href: '/coulisses/',
     },
-    whatTitle: 'Ce que je fais',
+    odooTitle: 'Sur Odoo, concrètement',
+    odoo: [
+      { title: 'Thèmes de site web', text: 'La mise en page, les styles et les blocs du site Odoo, fidèles à la maquette.' },
+      { title: 'Templates QWeb', text: 'Héritage et personnalisation des vues du site, de la boutique et du portail.' },
+      { title: 'E-commerce', text: 'Catalogue, fiche produit, panier et tunnel de commande.' },
+      { title: 'Portail client', text: 'Les pages et les parcours que les clients utilisent après la vente.' },
+      { title: 'Modules personnalisés', text: 'Des modules Odoo sur mesure en Python, pour les besoins propres à chaque client.' },
+      { title: 'Rapports', text: 'Des rapports QWeb personnalisés.' },
+    ],
+    beyondTitle: "Au-delà d'Odoo",
     what: [
       {
-        title: 'Odoo de bout en bout',
-        text: 'Site web, e-commerce, portail client, rapports QWeb, modules Python sur mesure, back-office, Odoo.sh. Versions 12 à 20.',
-      },
-      {
         title: 'Une intégration fidèle à la maquette',
-        text: "Maquettes Figma, Zeplin ou Adobe XD transformées en HTML, CSS, JavaScript et React responsive, compatibles avec tous les navigateurs, en lien avec les designers et l'équipe backend.",
+        text: "Maquettes Figma, Zeplin ou Adobe XD transformées en HTML, CSS, JavaScript, React et React Native, compatibles avec tous les navigateurs, en lien avec les designers et l'équipe backend.",
       },
       {
         title: 'Une qualité qui se vérifie',
@@ -46,17 +51,17 @@ export const home = {
       { when: '2019 – 2025', what: 'Intégrateur web · Etech Consulting' },
     ],
     contactTitle: 'Contact',
-    contactText: "Un projet Odoo, un poste en remote, une question sur l'accessibilité ? Écrivez-moi.",
+    contactText: "Un poste en remote, une question sur Odoo ou sur l'accessibilité ? Écrivez-moi.",
     contactForm: { label: 'Formulaire de contact →', href: '/contact/' },
   },
   en: {
     title: 'Aina Raharison — Full-stack Odoo developer',
     description:
-      'Full-stack Odoo developer with 7 years of experience: accessible, fast Odoo websites, shops and customer portals, from the Figma mock-up to the Python module.',
+      'Full-stack Odoo developer with 7 years of experience: Odoo themes, online shops, customer portals, custom modules and reports, from the Figma mock-up to the Python code.',
     eyebrow: 'Aina Raharison · Full-stack Odoo developer',
-    h1: 'Accessible, fast Odoo websites, from the mock-up to the Python module.',
-    lead: 'For 7 years I have built showcase websites, online shops and customer portals on Odoo (v12 to v20), WordPress and React. I turn Figma mock-ups into faithful interfaces, make them WCAG and RGAA compliant, and take care of search engine optimisation.',
-    practical: 'Remote from Antananarivo (UTC+3), 1 to 2 hours ahead of Paris. Open to roles and missions.',
+    h1: 'Custom Odoo websites and modules, from the theme to the Python code.',
+    lead: 'For 7 years I have been developing on Odoo (v12 to v20): website themes, online shops, customer portals, custom modules and reports. On the front end, I turn Figma mock-ups into faithful, accessible (WCAG, RGAA) and fast interfaces, with Odoo, WordPress or React.',
+    practical: 'Remote from Antananarivo (UTC+3), 1 to 2 hours ahead of Paris. Open to conversations about future full-remote roles.',
     proof: {
       label: 'Proof',
       text: 'This site is my first demonstration:',
@@ -64,15 +69,20 @@ export const home = {
       link: 'See how it is built →',
       href: '/en/colophon/',
     },
-    whatTitle: 'What I do',
+    odooTitle: 'Odoo, in practice',
+    odoo: [
+      { title: 'Website themes', text: 'Layout, styles and building blocks of the Odoo website, true to the mock-up.' },
+      { title: 'QWeb templates', text: 'Inheriting and customising the views of the website, the shop and the portal.' },
+      { title: 'E-commerce', text: 'Catalogue, product page, cart and checkout.' },
+      { title: 'Customer portal', text: 'The pages and journeys customers use after the sale.' },
+      { title: 'Custom modules', text: "Tailor-made Odoo modules in Python, for each client's own needs." },
+      { title: 'Reports', text: 'Customised QWeb reports.' },
+    ],
+    beyondTitle: 'Beyond Odoo',
     what: [
       {
-        title: 'Odoo end to end',
-        text: 'Website, e-commerce, customer portal, QWeb reports, custom Python modules, back office, Odoo.sh. Versions 12 to 20.',
-      },
-      {
         title: 'Integration true to the mock-up',
-        text: 'Figma, Zeplin or Adobe XD mock-ups turned into responsive HTML, CSS, JavaScript and React that works in every browser, alongside designers and back-end teams.',
+        text: 'Figma, Zeplin or Adobe XD mock-ups turned into HTML, CSS, JavaScript, React and React Native that works in every browser, alongside designers and back-end teams.',
       },
       {
         title: 'Quality you can check',
@@ -93,7 +103,7 @@ export const home = {
       { when: '2019 – 2025', what: 'Web integrator · Etech Consulting' },
     ],
     contactTitle: 'Contact',
-    contactText: 'An Odoo project, a remote role, a question about accessibility? Write to me.',
+    contactText: 'A remote role, a question about Odoo or accessibility? Write to me.',
     contactForm: { label: 'Contact form →', href: '/en/contact/' },
   },
 } satisfies Record<Lang, unknown>;

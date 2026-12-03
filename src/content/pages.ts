@@ -130,9 +130,9 @@ export const colophon = {
 export const contact = {
   fr: {
     title: 'Contact — Aina Raharison, développeur Odoo',
-    description: "Écrire à Aina Raharison, développeur Odoo full-stack : un poste en remote, une mission Odoo ou une question sur l'accessibilité. Réponse sous 48 h.",
+    description: "Écrire à Aina Raharison, développeur Odoo full-stack : un poste en remote, une question sur Odoo ou sur l'accessibilité. Réponse sous 48 h.",
     h1: 'Écrivez-moi.',
-    lead: "Un poste en remote, une mission Odoo ou une question sur l'accessibilité : je réponds sous 48 h.",
+    lead: "Un poste en remote, une question sur Odoo ou sur l'accessibilité : je réponds sous 48 h.",
     formTitle: 'Formulaire de contact',
     fields: { name: 'Nom', email: 'Email', message: 'Message', website: 'Ne remplissez pas ce champ' },
     hints: { email: 'Pour que je puisse vous répondre.', message: 'Au moins 10 caractères.' },
@@ -142,9 +142,9 @@ export const contact = {
   },
   en: {
     title: 'Contact — Aina Raharison, Odoo developer',
-    description: 'Write to Aina Raharison, full-stack Odoo developer: a remote role, an Odoo mission or a question about accessibility. Reply within 48 hours.',
+    description: 'Write to Aina Raharison, full-stack Odoo developer: a remote role, a question about Odoo or accessibility. Reply within 48 hours.',
     h1: 'Write to me.',
-    lead: 'A remote role, an Odoo mission or a question about accessibility: I reply within 48 hours.',
+    lead: 'A remote role, a question about Odoo or accessibility: I reply within 48 hours.',
     formTitle: 'Contact form',
     fields: { name: 'Name', email: 'Email', message: 'Message', website: 'Leave this field empty' },
     hints: { email: 'So that I can reply.', message: 'At least 10 characters.' },

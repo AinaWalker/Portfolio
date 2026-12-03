@@ -25,7 +25,8 @@ approval**. Current state: live on https://aina-raharison.pages.dev (production 
 
 ## Validated decisions
 
-- Goal: permanent full-remote role first, missions second. Neutral tone ("open to conversations").
+- Goal: permanent full-remote role. **No freelance or Odoo work offered while under contract at Captivea**
+  (`R-CONTENT-04`). Neutral tone ("open to conversations").
 - Audience: Odoo partners and IT services companies in France, European start-ups, SMEs.
 - FR at `/`, EN at `/en/`, hreflang + `x-default`.
 - Contact shown: email `af.raharison@gmail.com` and LinkedIn only. **Never the phone number** (`R-SEC-04`).
@@ -33,7 +34,7 @@ approval**. Current state: live on https://aina-raharison.pages.dev (production 
 - Stack (to be confirmed in ADR 0001, phase 3): Astro static, native CSS tokens, self-hosted WOFF2, AVIF/WebP,
   Cloudflare Pages + Pages Function for the form (honeypot + time check + rate limit, Resend). Analytics: Cloudflare
   server-side only (no script, no cookie).
-- No portrait of the owner. Freelance: "get in touch", no rate. Repo made public at launch.
+- No portrait of the owner. Freelance: not offered for now. Repo made public at launch.
 - Design must not look like a template or AI-generated: no purple/blue gradients, glassmorphism, default Inter or
   Poppins, centred hero with two buttons, bento grid, identical project cards, emoji icons, gadget cursor; not the
   CV's navy + Inter style.

@@ -4,7 +4,7 @@
 
 | Question | Decision |
 |---|---|
-| Goal | A permanent full-remote position first, freelance missions second |
+| Goal | A permanent full-remote position. Freelance missions paused while under contract at Captivea (2026-12-03, `R-CONTENT-04`) |
 | Tone about the job search | Neutral: "open to conversations". The owner works at Captivea |
 | Audience | Odoo partners and IT services companies in France, European start-ups, SMEs as direct clients |
 | Languages | French (default, `/`) and English (`/en/`), with hreflang and `x-default` → French |
@@ -13,7 +13,7 @@
 | Client visuals | Reconstructions with a fictional brand, no screenshots |
 | Portrait | None: no photo or drawing of the owner on the site (Q-07) |
 | Time zone | Stated as "Madagascar time (UTC+3), 1 to 2 hours ahead of Paris" (Q-02) |
-| Freelance | No day rate, no availability: "get in touch" only (Q-03) |
+| Freelance | Not offered while under contract (`R-CONTENT-04`); past freelance work stays in the career history |
 | Source code | Repository private during development, made public at launch; the colophon links to it (Q-09) |
 | Git workflow | As in `belote-gasy`: `main`, `staging`, one branch per change, PR to `staging` |
 | Method | SDD + TDD (see [README.md](README.md)) |

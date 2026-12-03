@@ -35,22 +35,24 @@ const jsonLd = {
       <p class="note">{t.eyebrow}</p>
       <h1 id="h1" class="title">{t.h1}</h1>
       <p class="lead">{t.lead}</p>
-      <p class="note practical">{t.practical}</p>
       <p class="links"><a href={`mailto:${EMAIL}`}>{EMAIL}</a><a href={LINKEDIN}>LinkedIn</a><a href={cvHref[lang]}>{ui[lang].cv}</a></p>
+      <p class="note practical">{t.practical}</p>
     </div>
     <Trait />
   </section>
 
-  <section class="proof" aria-label={t.proof.label}>
-    <div>
-      <p>{t.proof.text}</p>
-      <p class="note">{t.proof.checks}</p>
-    </div>
-    <p class="proof-link"><a href={t.proof.href}>{t.proof.link}</a></p>
+
+  <section class="section" aria-labelledby="odoo">
+    <h2 id="odoo" class="title">{t.odooTitle}</h2>
+    <ul class="odoo">
+      {t.odoo.map((item) => (
+        <li><h3 class="title">{item.title}</h3><p>{item.text}</p></li>
+      ))}
+    </ul>
   </section>
 
-  <section class="section" aria-labelledby="what">
-    <h2 id="what" class="title">{t.whatTitle}</h2>
+  <section class="section" aria-labelledby="beyond">
+    <h2 id="beyond" class="title">{t.beyondTitle}</h2>
     <ul class="what">
       {t.what.map((item) => (
         <li><h3 class="title">{item.title}</h3><p>{item.text}</p></li>
@@ -66,6 +68,14 @@ const jsonLd = {
       ))}
     </ul>
     <a class="more" href={t.allProjects.href}>{t.allProjects.label}</a>
+  </section>
+
+  <section class="proof section-gap" aria-label={t.proof.label}>
+    <div>
+      <p>{t.proof.text}</p>
+      <p class="note">{t.proof.checks}</p>
+    </div>
+    <p class="proof-link"><a href={t.proof.href}>{t.proof.link}</a></p>
   </section>
 
   <section class="section" aria-labelledby="career">
@@ -92,14 +102,17 @@ const jsonLd = {
 
   .proof { border-block: 1.5px solid var(--content); padding-block: 20px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-3) var(--space-7); align-items: end; }
   .proof .note { margin-top: var(--space-1); }
+  .section-gap { margin-top: 80px; }
   .proof-link { justify-self: end; text-align: right; }
 
   .section { padding-top: 80px; }
   h2 { font-size: var(--text-h2); line-height: 1.1; margin-bottom: var(--space-6); }
   h3 { font-size: 1.375rem; margin-bottom: var(--space-2); }
-  .what { list-style: none; padding: 0; display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 3fr) minmax(0, 3fr); gap: var(--space-5); }
+  .odoo { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1.5px solid var(--content); }
+  .odoo li { padding: var(--space-5) var(--space-5) var(--space-6) 0; border-bottom: 1px solid var(--rule); }
+  .odoo li:nth-child(-n + 3) { background: none; }
+  .what { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); }
   .what li { padding: var(--space-5); border-top: 1.5px solid var(--content); }
-  .what li:first-child { background: var(--tint); }
 
   .rows { list-style: none; padding: 0; border-top: 1.5px solid var(--content); }
   .rows li { border-bottom: 1px solid var(--rule); }
@@ -120,7 +133,7 @@ const jsonLd = {
     .hero { grid-template-columns: 1fr; gap: var(--space-6); padding-block: var(--space-6) var(--space-7); }
     .proof { grid-template-columns: 1fr; }
     .proof-link { justify-self: start; text-align: left; }
-    .what { grid-template-columns: 1fr; }
+    .what, .odoo { grid-template-columns: 1fr; }
     .career { grid-template-columns: 1fr; gap: 0; }
     .career dd { margin-bottom: var(--space-3); }
   }
