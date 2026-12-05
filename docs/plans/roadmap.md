@@ -59,6 +59,7 @@ Playwright + axe, Lighthouse 100 ×4 on every page).
 | #17 | Sticky header with a CSS scroll-driven reveal; light / dark switch as a moon / sun icon, choice kept by `/theme.js` (the only script, under 1 kB) | R-PAGE-08, R-THEME-01, R-PERF-02 |
 | #18 | Belote Gasy (Android app, Flutter) added to the projects as a personal project; seven projects | R-CONTENT-05 |
 | #25 | Belote Gasy links to its public repository (public since 2026-12-05) | R-CONTENT-05 / EX-CONTENT-05c |
+| (pending) | Links to other sites (LinkedIn, GitHub repositories) open in a new tab, with an arrow and an announced « (nouvel onglet) » | R-PAGE-10 |
 | #20 | Mobile menu: native `<details>`, the sticky header takes one line (about 64 px instead of 190 px) | R-PAGE-09 |
 | #19, #21 | Releases `staging` → `main` | — |
 

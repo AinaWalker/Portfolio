@@ -63,6 +63,18 @@ The footer holds the email link, LinkedIn, the CV link, the legal page and the l
 / "No trackers, no cookies".
 Test: `build`
 
+### R-PAGE-10 — Links to other sites open in a new tab
+
+Links to other sites (LinkedIn, GitHub repositories) open in a new tab, as the owner asked on 2026-12-05. Each one has
+`target="_blank"` and `rel="noopener noreferrer"`, shows a small arrow icon, and tells assistive technology in the
+page language: « (nouvel onglet) » / "(opens in a new tab)" (WCAG technique G201). `mailto:` links and links inside
+the site do not change.
+Test: `build`
+
+- **EX-PAGE-10a** — Given `dist/`, when every link to another site is read, then it has `target="_blank"`,
+  `rel="noopener noreferrer"` and the new-tab text in its page's language; no link inside the site has
+  `target="_blank"`.
+
 ### R-PAGE-03 — Contact always reachable
 
 On the home page at 390 × 844, the email link and the LinkedIn link are visible without scrolling.
