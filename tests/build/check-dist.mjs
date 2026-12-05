@@ -349,6 +349,24 @@ check('R-CONTENT-05 / EX-CONTENT-05c', 'a personal project with a public reposit
   }),
 );
 
+check('R-PAGE-10 / EX-PAGE-10a', 'links to other sites open in a new tab and say so', () =>
+  walk(dist).filter((f) => f.endsWith('.html')).flatMap((f) => {
+    const page = read(f);
+    const note = /<html lang="en"/.test(page) ? '(opens in a new tab)' : '(nouvel onglet)';
+    return [...page.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)].flatMap(([, attrs, inner]) => {
+      const href = attrs.match(/href="([^"]*)"/)?.[1] ?? '';
+      const external = /^https?:\/\//.test(href);
+      const blank = /target="_blank"/.test(attrs);
+      if (!external) return blank ? [`${rel(f)}: internal link ${href} opens a new tab`] : [];
+      const problems = [];
+      if (!blank) problems.push('no target="_blank"');
+      if (!/rel="noopener noreferrer"/.test(attrs)) problems.push('no rel="noopener noreferrer"');
+      if (!inner.includes(note)) problems.push(`no "${note}"`);
+      return problems.length ? [`${rel(f)}: ${href}: ${problems.join(', ')}`] : [];
+    });
+  }),
+);
+
 console.log(`build checks: ${passed} passed, ${failures.length} failed`);
 if (failures.length) {
   console.error(failures.join('\n'));
