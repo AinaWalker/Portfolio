@@ -28,7 +28,7 @@
 | Contact spam | Honeypot + minimum time + Cloudflare rate limit; **no Turnstile at first** | Turnstile is a third-party script: harder strict CSP, risk on Lighthouse Best Practices. Kept in reserve if spam gets through |
 | Email | Resend API from the Pages Function | Free up to 3,000 emails a month; key stays server-side |
 | Analytics | Cloudflare's server-side traffic analytics only (no script, no cookie). Needs the custom domain on Cloudflare | Keeps zero JS, strict CSP and Lighthouse 100; no consent banner. Google Analytics rejected: cookies, consent banner, third-party script, lower scores (Q-10) |
-| Domain | Not bought yet. Recommended: buy it through Cloudflare Registrar (at cost) so DNS, Pages and analytics stay in one place. Until then the site runs on `*.pages.dev` | Q-01 |
+| Domain | `aina-raharison.com`, bought by the owner on 2026-12-05, DNS on Cloudflare, Pages custom domain (apex and `www.`). `*.pages.dev` stays as the preview host and redirects to the domain in production (`R-SEO-05`) | Q-01 |
 | Scores on the site | Read at build time from the last CI reports | `R-CONTENT-03`: never typed by hand |
 
 ## Open questions
@@ -37,7 +37,7 @@ Answers replace the `[À CONFIRMER]` placeholders in [content.md](content.md).
 
 | Id | Question | Status |
 |---|---|---|
-| Q-01 | Domain name: which one to buy before phase 5? | open (none bought yet) |
+| Q-01 | Domain name: which one to buy before phase 5? | answered: `aina-raharison.com` (2026-12-05) |
 | Q-02 | Time difference to state | answered: Madagascar time |
 | Q-03 | Freelance: day rate or "get in touch"? | answered: get in touch |
 | Q-04 | Per project: employer, year, sector, figures, technical choices | answered: not known. Case studies use CV facts only (`R-PAGE-04`) |
