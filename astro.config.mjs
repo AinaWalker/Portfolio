@@ -20,8 +20,8 @@ const localized404 = {
   },
 };
 
-// The production domain is not bought yet (specs/decisions.md, Q-01).
-const site = process.env.SITE_URL ?? 'https://aina-raharison.pages.dev';
+// Canonical domain (R-SEO-05, specs/decisions.md Q-01).
+const site = process.env.SITE_URL ?? 'https://aina-raharison.com';
 
 export default defineConfig({
   site,
