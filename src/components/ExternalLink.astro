@@ -1,0 +1,11 @@
+---
+// A link to another site: new tab, no opener, said aloud (R-PAGE-10, WCAG G201).
+interface Props { href: string; class?: string }
+const { href, class: className } = Astro.props;
+const note = Astro.currentLocale === 'en' ? '(opens in a new tab)' : '(nouvel onglet)';
+---
+<a href={href} class:list={['external', className]} target="_blank" rel="noopener noreferrer"><slot /><svg class="arrow" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M3.5 2.5h6v6M9.5 2.5 2.5 9.5" fill="none" stroke="currentColor" stroke-width="1.5" /></svg><span class="visually-hidden">{` ${note}`}</span></a>
+
+<style>
+  .arrow { display: inline-block; inline-size: 0.6em; block-size: 0.6em; margin-inline-start: 0.2em; vertical-align: 0.35em; }
+</style>

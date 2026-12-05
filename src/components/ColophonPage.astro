@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import ExternalLink from './ExternalLink.astro';
 import { colophon } from '../content/pages';
 import type { Lang } from '../i18n/ui';
 
@@ -18,11 +19,11 @@ const t = colophon[lang];
     <section class="block" aria-labelledby="a11y"><h2 id="a11y" class="title">{t.a11yTitle}</h2><ul>{t.a11y.map((item) => <li>{item}</li>)}</ul></section>
     <section class="block" aria-labelledby="method"><h2 id="method" class="title">{t.methodTitle}</h2><p>{t.method}</p></section>
     <section class="block" aria-labelledby="security"><h2 id="security" class="title">{t.securityTitle}</h2><p>{t.security}</p></section>
-    <section class="block" aria-labelledby="source"><h2 id="source" class="title">{t.sourceTitle}</h2><p><a class="standalone" href={t.source.href}>{t.source.label}</a></p></section>
+    <section class="block" aria-labelledby="source"><h2 id="source" class="title">{t.sourceTitle}</h2><p><ExternalLink class="standalone" href={t.source.href}>{t.source.label}</ExternalLink></p></section>
   </div>
 </Base>
 
 <style>
   .choice { font-weight: 600; }
-  .standalone { display: inline-block; padding-block: 4px; }
+  :global(.standalone) { display: inline-block; padding-block: 4px; }
 </style>
