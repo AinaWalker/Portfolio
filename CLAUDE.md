@@ -1,7 +1,7 @@
 # CLAUDE.md
 
 Portfolio of Aina Raharison, full-stack Odoo developer. Built phase by phase; **each phase ends with the owner's
-approval**. Current state: live on https://aina-raharison.pages.dev (production = `main`, preview = `staging`); phase 5 open items
+approval**. Current state: live on https://aina-raharison.dev (production = `main`; previews on `*.aina-raharison.pages.dev`); phase 5 open items
 (domain, rate limit, public repo) in `docs/plans/roadmap.md`.
 
 ## Method: SDD + TDD (as in the owner's `belote-gasy` repository)

@@ -165,6 +165,16 @@ Test: `build`
 everything and points to the sitemap. The 404 pages are not in the sitemap and have `noindex`.
 Test: `build`
 
+### R-SEO-05 — One canonical domain
+
+The site's canonical domain is `https://aina-raharison.dev` (bought by the owner on 2026-12-05, Q-01). Every absolute
+URL the site publishes (canonical, hreflang, Open Graph image, JSON-LD, sitemap, robots) uses it. `www.` and
+`aina-raharison.pages.dev` redirect to it with a 301 (set in the Cloudflare dashboard, test `deploy`).
+Test: `build`, `deploy`
+
+- **EX-SEO-05a** — Given `dist/`, when every HTML, XML and text file is scanned, then every absolute URL to the site
+  starts with `https://aina-raharison.dev/` and none contains `pages.dev`.
+
 ### R-SEO-04 — Readable without JavaScript
 
 Every text of the site is in the HTML served. With JavaScript disabled, every page shows its full content and

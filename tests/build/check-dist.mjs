@@ -338,6 +338,15 @@ check('R-CONTENT-05 / EX-CONTENT-05b', 'the project count in texts matches the n
   );
 });
 
+check('R-SEO-05 / EX-SEO-05a', 'every absolute URL to the site uses https://aina-raharison.dev', () => {
+  const files = walk(dist).filter((f) => /\.(html|xml|txt)$/.test(f));
+  return files.flatMap((f) => {
+    const text = read(f);
+    const bad = [...text.matchAll(/https?:\/\/[a-z0-9.-]*aina-raharison[a-z0-9.-]*/gi)].map(([u]) => u).filter((u) => u !== 'https://aina-raharison.dev');
+    return [...new Set(bad)].map((u) => `${rel(f)}: ${u}`);
+  });
+});
+
 console.log(`build checks: ${passed} passed, ${failures.length} failed`);
 if (failures.length) {
   console.error(failures.join('\n'));
