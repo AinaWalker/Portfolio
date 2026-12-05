@@ -21,7 +21,7 @@ const localized404 = {
 };
 
 // Canonical domain (R-SEO-05, specs/decisions.md Q-01).
-const site = process.env.SITE_URL ?? 'https://aina-raharison.com';
+const site = process.env.SITE_URL ?? 'https://aina-raharison.dev';
 
 export default defineConfig({
   site,

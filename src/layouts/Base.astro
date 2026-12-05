@@ -15,7 +15,7 @@ interface Props {
 }
 
 const { lang, route, title, description, noindex = false } = Astro.props;
-const site = Astro.site ?? new URL('https://aina-raharison.com');
+const site = Astro.site ?? new URL('https://aina-raharison.dev');
 const abs = (path: string) => new URL(path, site).href;
 ---
 <!doctype html>

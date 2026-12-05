@@ -167,13 +167,13 @@ Test: `build`
 
 ### R-SEO-05 — One canonical domain
 
-The site's canonical domain is `https://aina-raharison.com` (bought by the owner on 2026-12-05, Q-01). Every absolute
+The site's canonical domain is `https://aina-raharison.dev` (bought by the owner on 2026-12-05, Q-01). Every absolute
 URL the site publishes (canonical, hreflang, Open Graph image, JSON-LD, sitemap, robots) uses it. `www.` and
 `aina-raharison.pages.dev` redirect to it with a 301 (set in the Cloudflare dashboard, test `deploy`).
 Test: `build`, `deploy`
 
 - **EX-SEO-05a** — Given `dist/`, when every HTML, XML and text file is scanned, then every absolute URL to the site
-  starts with `https://aina-raharison.com/` and none contains `pages.dev`.
+  starts with `https://aina-raharison.dev/` and none contains `pages.dev`.
 
 ### R-SEO-04 — Readable without JavaScript
 

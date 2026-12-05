@@ -67,7 +67,7 @@ Repository made public by the owner on 2026-12-05 (the colophon links to it); hi
 
 | Item | Owner | Note |
 |---|---|---|
-| Domain name (Q-01) | owner + Claude | `aina-raharison.com` bought 2026-12-05; waiting for the `.com` delegation to propagate. Then: re-enable the `pages.dev` bulk redirect, `www` redirect, Resend domain + SPF / DKIM / DMARC, `CONTACT_FROM` |
+| Domain name (Q-01) | owner + Claude | `aina-raharison.dev` live since 2026-12-05 (Observatory A+ 135, `www` redirects to the apex). Next: re-enable the `pages.dev` bulk redirect, Resend domain + SPF / DKIM / DMARC, `CONTACT_FROM` |
 | Rate limit (R-CONTACT-05) | owner + Claude | Needs a Cloudflare zone, so a custom domain |
 | Secrets in the Preview environment | owner | Optional: lets the form work on `staging` |
 | Dependabot PR #6 (TypeScript 7) | — | Draft until `@astrojs/check` supports TypeScript 7 |
