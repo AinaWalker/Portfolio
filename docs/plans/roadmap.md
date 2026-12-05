@@ -58,6 +58,7 @@ Playwright + axe, Lighthouse 100 ×4 on every page).
 | #15, #16 | Home page leads with Odoo (six areas: themes, QWeb, e-commerce, portal, custom modules, reports); no offer of outside work while under contract | R-PAGE-07, R-CONTENT-04 |
 | #17 | Sticky header with a CSS scroll-driven reveal; light / dark switch as a moon / sun icon, choice kept by `/theme.js` (the only script, under 1 kB) | R-PAGE-08, R-THEME-01, R-PERF-02 |
 | #18 | Belote Gasy (Android app, Flutter) added to the projects as a personal project; seven projects | R-CONTENT-05 |
+| (pending) | Belote Gasy links to its public repository (public since 2026-12-05) | R-CONTENT-05 / EX-CONTENT-05c |
 | #20 | Mobile menu: native `<details>`, the sticky header takes one line (about 64 px instead of 190 px) | R-PAGE-09 |
 | #19, #21 | Releases `staging` → `main` | — |
 
@@ -70,4 +71,3 @@ Playwright + axe, Lighthouse 100 ×4 on every page).
 | Secrets in the Preview environment | owner | Optional: lets the form work on `staging` |
 | Repository made public at launch | owner | The colophon links to it |
 | Dependabot PR #6 (TypeScript 7) | — | Draft until `@astrojs/check` supports TypeScript 7 |
-| Link to Belote Gasy | owner | Add once the app has a public link (Play Store or public repository) |

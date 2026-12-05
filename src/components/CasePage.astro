@@ -28,6 +28,7 @@ const href = (slug: string) => url(`project-${slug}` as RouteKey, lang);
       <dt class="note">{t.facts.stack}</dt><dd>{item.stack}</dd>
       <dt class="note">{t.facts.type}</dt><dd>{item.type}</dd>
       <dt class="note">{t.facts.client}</dt><dd>{item.client ?? t.client}</dd>
+      {item.source && <><dt class="note">{t.facts.source}</dt><dd><a href={item.source}>{item.source.replace('https://', '')}</a></dd></>}
     </dl>
   </div>
 
@@ -67,6 +68,7 @@ const href = (slug: string) => url(`project-${slug}` as RouteKey, lang);
   h1 { font-size: clamp(2.25rem, 1.5rem + 3.4vw, 3.75rem); line-height: 1.05; }
   .facts { display: grid; grid-template-columns: max-content 1fr; gap: 6px 20px; border-top: 1.5px solid var(--content); padding-top: var(--space-4); }
   .facts dt { padding-top: 3px; }
+  .facts dd { min-width: 0; overflow-wrap: anywhere; }
   .text { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 7fr) minmax(0, 2fr); column-gap: var(--space-5); padding-block: 72px var(--space-5); }
   .text section { display: contents; }
   .text h2 { grid-column: 1; font-size: 1.5rem; line-height: 1.2; border-top: 1.5px solid var(--content); padding-block: var(--space-3) var(--space-7); }
