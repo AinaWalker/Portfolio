@@ -204,7 +204,7 @@ af.raharison@gmail.com · LinkedIn · Formulaire de contact →
   quatre sur des téléphones proches, en Wi-Fi ou en Bluetooth, sans serveur ni compte. Le téléphone hôte arbitre la
   partie : aucun joueur ne reçoit les cartes des autres. Les règles sont écrites en spécifications avec des exemples,
   et chaque exemple devient un test.
-- **Fiche** : Flutter, Dart, WebSocket, Google Nearby Connections, GitHub Actions · Client : Projet personnel
+- **Fiche** : Flutter, Dart, WebSocket, Google Nearby Connections, GitHub Actions · Client : Projet personnel · Code source : `github.com/AinaWalker/Belote-gasy`
 
 ### À propos (P-ABOUT)
 
@@ -373,7 +373,7 @@ af.raharison@gmail.com · LinkedIn · Contact form →
   nearby phones over Wi-Fi or Bluetooth, with no server and no account. The host phone referees the game: no player
   ever receives the others' cards. The rules are written as specifications with examples, and each example becomes a
   test.
-- **Facts**: Flutter, Dart, WebSocket, Google Nearby Connections, GitHub Actions · Client: Personal project
+- **Facts**: Flutter, Dart, WebSocket, Google Nearby Connections, GitHub Actions · Client: Personal project · Source code: `github.com/AinaWalker/Belote-gasy`
 
 ### About (P-ABOUT)
 

@@ -297,3 +297,6 @@ Test: `build`
   the client fact is "Projet personnel" / "Personal project" and the page does not say "anonymisé" / "anonymised".
 - **EX-CONTENT-05b** — Given the home page and the projects index, when the project count is read, then it matches the
   number of case studies (7).
+- **EX-CONTENT-05c** — Given a personal project with a public repository (Belote Gasy:
+  `https://github.com/AinaWalker/Belote-gasy`, public since 2026-12-05), when its page is read, then the facts box has
+  a "Code source" / "Source code" link to it.
