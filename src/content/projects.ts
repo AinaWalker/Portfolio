@@ -20,6 +20,7 @@ interface LongCase {
   visualLabel: string;
   visualNotes: string[];
   client?: string;
+  source?: string;
 }
 
 interface ShortCase {
@@ -34,6 +35,8 @@ interface ShortCase {
   type: string;
   /** Set for a personal project (R-CONTENT-05); client projects are shown as anonymised. */
   client?: string;
+  /** Public repository of a personal project (EX-CONTENT-05c). */
+  source?: string;
 }
 
 export type Case = LongCase | ShortCase;
@@ -131,6 +134,7 @@ const fr: Case[] = [
     stack: 'Flutter, Dart, WebSocket, Google Nearby Connections, GitHub Actions',
     type: 'Application mobile',
     client: 'Projet personnel',
+    source: 'https://github.com/AinaWalker/Belote-gasy',
   },
 ];
 
@@ -227,6 +231,7 @@ const en: Case[] = [
     stack: 'Flutter, Dart, WebSocket, Google Nearby Connections, GitHub Actions',
     type: 'Mobile app',
     client: 'Personal project',
+    source: 'https://github.com/AinaWalker/Belote-gasy',
   },
 ];
 
@@ -245,7 +250,7 @@ export const projectsUi = {
     role: 'Mon rôle',
     took: 'Ce que le projet demandait',
     summary: 'Le projet',
-    facts: { stack: 'Stack', type: 'Type', client: 'Client' },
+    facts: { stack: 'Stack', type: 'Type', client: 'Client', source: 'Code source' },
     client: 'Projet client, anonymisé',
     caption: 'Reconstitution : marque fictive, aucune donnée client.',
     other: 'Autres projets',
@@ -265,7 +270,7 @@ export const projectsUi = {
     role: 'My role',
     took: 'What it took',
     summary: 'The project',
-    facts: { stack: 'Stack', type: 'Type', client: 'Client' },
+    facts: { stack: 'Stack', type: 'Type', client: 'Client', source: 'Source code' },
     client: 'Client project, anonymised',
     caption: 'Reconstruction: fictional brand, no client data.',
     other: 'Other projects',

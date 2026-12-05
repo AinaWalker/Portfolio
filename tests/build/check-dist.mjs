@@ -338,6 +338,26 @@ check('R-CONTENT-05 / EX-CONTENT-05b', 'the project count in texts matches the n
   );
 });
 
+check('R-CONTENT-05 / EX-CONTENT-05c', 'a personal project with a public repository links to it', () =>
+  [
+    ['projets/belote-gasy/index.html', 'Code source'],
+    ['en/projects/belote-gasy/index.html', 'Source code'],
+  ].flatMap(([path, label]) => {
+    const page = read(join(dist, path));
+    const ok = page.includes(label) && /<a [^>]*href="https:\/\/github\.com\/AinaWalker\/Belote-gasy"/.test(page);
+    return ok ? [] : [`${path}: no "${label}" link to the public repository`];
+  }),
+);
+
+check('R-SEO-05 / EX-SEO-05a', 'every absolute URL to the site uses https://aina-raharison.dev', () => {
+  const files = walk(dist).filter((f) => /\.(html|xml|txt)$/.test(f));
+  return files.flatMap((f) => {
+    const text = read(f);
+    const bad = [...text.matchAll(/https?:\/\/[a-z0-9.-]*aina-raharison[a-z0-9.-]*/gi)].map(([u]) => u).filter((u) => u !== 'https://aina-raharison.dev');
+    return [...new Set(bad)].map((u) => `${rel(f)}: ${u}`);
+  });
+});
+
 console.log(`build checks: ${passed} passed, ${failures.length} failed`);
 if (failures.length) {
   console.error(failures.join('\n'));
