@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Trait from './Trait.astro';
+import ExternalLink from './ExternalLink.astro';
 import { home } from '../content/home';
 import { EMAIL, LINKEDIN, cvHref, ui, type Lang } from '../i18n/ui';
 
@@ -35,7 +36,7 @@ const jsonLd = {
       <p class="note">{t.eyebrow}</p>
       <h1 id="h1" class="title">{t.h1}</h1>
       <p class="lead">{t.lead}</p>
-      <p class="links"><a href={`mailto:${EMAIL}`}>{EMAIL}</a><a href={LINKEDIN}>LinkedIn</a><a href={cvHref[lang]}>{ui[lang].cv}</a></p>
+      <p class="links"><a href={`mailto:${EMAIL}`}>{EMAIL}</a><ExternalLink href={LINKEDIN}>LinkedIn</ExternalLink><a href={cvHref[lang]}>{ui[lang].cv}</a></p>
       <p class="note practical">{t.practical}</p>
     </div>
     <Trait />
@@ -88,7 +89,7 @@ const jsonLd = {
   <section class="end" aria-labelledby="contact">
     <h2 id="contact" class="note">{t.contactTitle}</h2>
     <p class="big title">{t.contactText}</p>
-    <p class="links"><a href={`mailto:${EMAIL}`}>{EMAIL}</a><a href={LINKEDIN}>LinkedIn</a><a href={t.contactForm.href}>{t.contactForm.label}</a></p>
+    <p class="links"><a href={`mailto:${EMAIL}`}>{EMAIL}</a><ExternalLink href={LINKEDIN}>LinkedIn</ExternalLink><a href={t.contactForm.href}>{t.contactForm.label}</a></p>
   </section>
 </Base>
 
@@ -98,7 +99,7 @@ const jsonLd = {
   .lead { max-width: 62ch; }
   .practical { margin-top: var(--space-5); max-width: 62ch; }
   .links { display: flex; flex-wrap: wrap; gap: var(--space-2) 28px; margin-top: var(--space-5); }
-  .links a { padding-block: 4px; }
+  .links :global(a) { padding-block: 4px; }
 
   .proof { border-block: 1.5px solid var(--content); padding-block: 20px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-3) var(--space-7); align-items: end; }
   .proof .note { margin-top: var(--space-1); }

@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import ExternalLink from './ExternalLink.astro';
 import { contact } from '../content/pages';
 import { EMAIL, LINKEDIN, type Lang } from '../i18n/ui';
 
@@ -11,7 +12,7 @@ const t = contact[lang];
   <header class="page-head">
     <h1 class="title">{t.h1}</h1>
     <p>{t.lead}</p>
-    <p class="direct"><a href={`mailto:${EMAIL}`}>{EMAIL}</a><a href={LINKEDIN}>LinkedIn</a></p>
+    <p class="direct"><a href={`mailto:${EMAIL}`}>{EMAIL}</a><ExternalLink href={LINKEDIN}>LinkedIn</ExternalLink></p>
   </header>
   <section class="contact" aria-labelledby="form-title">
     <h2 id="form-title" class="title">{t.formTitle}</h2>
@@ -45,7 +46,7 @@ const t = contact[lang];
 
 <style>
   .direct { display: flex; flex-wrap: wrap; gap: var(--space-2) 28px; margin-top: var(--space-5); }
-  .direct a { padding-block: 4px; }
+  .direct :global(a) { padding-block: 4px; }
   .contact { padding-bottom: 80px; }
   h2 { font-size: var(--text-h2); line-height: 1.1; margin-bottom: var(--space-5); }
 </style>
