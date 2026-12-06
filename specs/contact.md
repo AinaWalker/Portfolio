@@ -70,7 +70,7 @@ Test: `unit` (Resend API mocked)
 ### R-CONTACT-07 — Secrets and data
 
 The Resend API key, the destination address and the form secret are read from the Cloudflare environment
-(`RESEND_API_KEY`, `CONTACT_TO`, `FORM_SECRET`). The sender is `CONTACT_FROM` once a domain is verified in Resend;
-without it, Resend's test sender `onboarding@resend.dev` is used, which can only send to the Resend account's own
-address. Nothing from the form is stored or logged.
+(`RESEND_API_KEY`, `CONTACT_TO`, `FORM_SECRET`). The sender is `CONTACT_FROM`, set in production to
+`Portfolio <contact@aina-raharison.dev>` (domain verified in Resend, DKIM, SPF and DMARC); without it, Resend's test sender
+`onboarding@resend.dev` is used, which can only send to the Resend account's own address. Nothing from the form is stored or logged.
 Test: `unit`, `build` (`R-SEC-05`)
