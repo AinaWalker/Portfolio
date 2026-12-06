@@ -22,3 +22,8 @@ updates:
     groups:
       dev-tools:
         patterns: ["*"]
+    ignore:
+      # astro check refuses TypeScript 7.0; its replacement (@astrojs/ts-content-mapper) is experimental and needs 7.1.
+      # Remove once TypeScript 7.1 is stable and Astro's type checker supports it (docs/plans/roadmap.md).
+      - dependency-name: typescript
+        versions: [">=7.0.0"]
