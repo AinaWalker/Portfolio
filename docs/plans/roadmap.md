@@ -73,5 +73,6 @@ Repository made public by the owner on 2026-12-05 (the colophon links to it); hi
 | Domain name (Q-01) | done | `aina-raharison.dev` live since 2026-12-05 (Observatory A+ 135); `www` and `aina-raharison.pages.dev` redirect (301) to the apex |
 | Email from the domain | done | 2026-12-06: domain verified in Resend (DKIM, SPF on its `send` subdomain), `CONTACT_FROM` = `Portfolio <contact@aina-raharison.dev>`, DMARC `p=quarantine`; real submission landed in the inbox, signed by `aina-raharison.dev` |
 | Rate limit (R-CONTACT-05) | done | 2026-12-06: Cloudflare rule `contact-form`, 2 requests per 10 s per IP on `/api/contact`, block 10 s (Free plan limits); burst test answered `429` |
+| Google Search Console | done | 2026-12-06: domain property `aina-raharison.dev` verified; sitemap read, 26 pages discovered |
 | Secrets in the Preview environment | owner | Optional: lets the form work on `staging` |
 | Dependabot PR #6 (TypeScript 7) | — | Draft until `@astrojs/check` supports TypeScript 7 |
