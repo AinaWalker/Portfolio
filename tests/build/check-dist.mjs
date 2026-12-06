@@ -376,6 +376,23 @@ check('R-SEO-05 / EX-SEO-05a', 'every absolute URL to the site uses https://aina
   });
 });
 
+check('R-SEO-06 / EX-SEO-06a', 'llms.txt presents the site and links every page in both languages', () => {
+  const file = join(dist, 'llms.txt');
+  if (!existsSync(file)) return ['dist/llms.txt is missing'];
+  const text = read(file);
+  const problems = [];
+  if (!text.startsWith('# Aina Raharison\n')) problems.push('does not start with "# Aina Raharison"');
+  if (!/^> \S/m.test(text)) problems.push('no "> " summary line');
+  for (const urls of Object.values(routes)) {
+    for (const lang of ['fr', 'en']) {
+      const url = `https://aina-raharison.dev${urls[lang]}`;
+      const listed = text.split('\n').some((line) => line.startsWith('- [') && line.includes(`](${url}): `));
+      if (!listed) problems.push(`no entry for ${url}`);
+    }
+  }
+  return problems;
+});
+
 console.log(`build checks: ${passed} passed, ${failures.length} failed`);
 if (failures.length) {
   console.error(failures.join('\n'));

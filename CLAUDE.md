@@ -65,6 +65,7 @@ approval**. Current state: live on https://aina-raharison.dev (production = `mai
 | `npm run test:build` | Build checks over `dist/` (`tests/build/check-dist.mjs`) |
 | `npm run test:browser` | Playwright + axe (`tests/browser/`), serves `dist/` with `tests/browser/serve.mjs` |
 | `npm run test:lighthouse` | Lighthouse CI, mobile, 100 required in the 4 categories |
+| `npm run test:deploy` | Checks the live site (`BASE_URL`, default production): no script or `/cdn-cgi/` added at the edge |
 | `npm test` | Unit, build, build checks and browser tests |
 | `npm run cv` | Prints `cv/cv-fr.html` and `cv/cv-en.html` (phone-free) to `public/**/cv-aina-raharison.pdf` |
 | `npm run og` | Renders the share images `public/og/og-{fr,en}.png` |
