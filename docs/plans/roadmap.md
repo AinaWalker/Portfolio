@@ -75,4 +75,4 @@ Repository made public by the owner on 2026-12-05 (the colophon links to it); hi
 | Rate limit (R-CONTACT-05) | done | 2026-12-06: Cloudflare rule `contact-form`, 2 requests per 10 s per IP on `/api/contact`, block 10 s (Free plan limits); burst test answered `429` |
 | Google Search Console | done | 2026-12-06: domain property `aina-raharison.dev` verified; sitemap read, 26 pages discovered |
 | Secrets in the Preview environment | owner | Optional: lets the form work on `staging` |
-| Dependabot PR #6 (TypeScript 7) | — | Draft until `@astrojs/check` supports TypeScript 7 |
+| TypeScript 7 (Dependabot PR #6, closed 2026-12-06) | Claude | `astro check` refuses TypeScript 7.0; its experimental replacement `@astrojs/ts-content-mapper` needs 7.1 (not stable yet). Dependabot ignores `typescript` ≥ 7 (`.github/dependabot.yml`); revisit when 7.1 is stable and Astro's checker supports it |
