@@ -1,8 +1,8 @@
 # Plan — Roadmap
 
-> Status (2026-12-03): phases 1 to 4 merged into `main`; post-launch changes below. **Phase 5 mostly done**: the site is live on
-> https://aina-raharison.pages.dev (Cloudflare Pages, production = `main`, preview = `staging`); the contact form
-> delivers email through Resend. Remaining: see "Phase 5 — open items" below.
+> Status (2026-12-06): phases 1 to 4 merged into `main`; post-launch changes below. **Phase 5 mostly done**: the site is live on
+> https://aina-raharison.dev (Cloudflare Pages, production = `main`, previews on `*.aina-raharison.pages.dev`); the contact
+> form delivers email through Resend from `contact@aina-raharison.dev`. Remaining: see "Phase 5 — open items" below.
 > Method: **SDD + TDD** at every phase. Each phase ends with the owner's approval.
 
 | Phase | Content | Done when |
@@ -43,7 +43,7 @@ Weights and alternatives will be given in the ADR before installing.
 | Mozilla Observatory | **A+** (130 / 100), 12 / 12 tests |
 | securityheaders.com | **A+** (checked by the owner in a browser, 2026-12-03) |
 | Lighthouse mobile, 24 pages, live site | 100 / 100 / 100 / 100 on every page |
-| Contact form, real submission | 303 to the thank-you page, email received (in spam: Resend test sender) |
+| Contact form, real submission | 303 to the thank-you page, email received (in spam: Resend test sender); since 2026-12-06 sent from `contact@aina-raharison.dev`, in the inbox, DKIM and SPF aligned |
 
 Fixed during deployment: Resend refused the original sender (#7); the Pages Function crashed with "Illegal invocation"
 because `fetch` was called with another `this` on Workers (#9). Both have regression tests.
@@ -59,9 +59,10 @@ Playwright + axe, Lighthouse 100 ×4 on every page).
 | #17 | Sticky header with a CSS scroll-driven reveal; light / dark switch as a moon / sun icon, choice kept by `/theme.js` (the only script, under 1 kB) | R-PAGE-08, R-THEME-01, R-PERF-02 |
 | #18 | Belote Gasy (Android app, Flutter) added to the projects as a personal project; seven projects | R-CONTENT-05 |
 | #25 | Belote Gasy links to its public repository (public since 2026-12-05) | R-CONTENT-05 / EX-CONTENT-05c |
-| (pending) | Links to other sites (LinkedIn, GitHub repositories) open in a new tab, with an arrow and an announced « (nouvel onglet) » | R-PAGE-10 |
+| #27 | Links to other sites (LinkedIn, GitHub repositories) open in a new tab, with an arrow and an announced « (nouvel onglet) » | R-PAGE-10 |
 | #20 | Mobile menu: native `<details>`, the sticky header takes one line (about 64 px instead of 190 px) | R-PAGE-09 |
-| #19, #21 | Releases `staging` → `main` | — |
+| #24 | Canonical domain `https://aina-raharison.dev` in every absolute URL | R-SEO-05 |
+| #19, #21, #23, #26, #29 | Releases `staging` → `main` | — |
 
 Repository made public by the owner on 2026-12-05 (the colophon links to it); history checked: no secret, no phone number.
 
@@ -69,7 +70,8 @@ Repository made public by the owner on 2026-12-05 (the colophon links to it); hi
 
 | Item | Owner | Note |
 |---|---|---|
-| Domain name (Q-01) | owner + Claude | `aina-raharison.dev` live since 2026-12-05 (Observatory A+ 135, `www` redirects to the apex). Next: re-enable the `pages.dev` bulk redirect, Resend domain + SPF / DKIM / DMARC, `CONTACT_FROM` |
-| Rate limit (R-CONTACT-05) | owner + Claude | Needs a Cloudflare zone, so a custom domain |
+| Domain name (Q-01) | done | `aina-raharison.dev` live since 2026-12-05 (Observatory A+ 135); `www` and `aina-raharison.pages.dev` redirect (301) to the apex |
+| Email from the domain | done | 2026-12-06: domain verified in Resend (DKIM, SPF on its `send` subdomain), `CONTACT_FROM` = `Portfolio <contact@aina-raharison.dev>`, DMARC `p=quarantine`; real submission landed in the inbox, signed by `aina-raharison.dev` |
+| Rate limit (R-CONTACT-05) | owner + Claude | Next: unblocked now that the domain is a Cloudflare zone |
 | Secrets in the Preview environment | owner | Optional: lets the form work on `staging` |
 | Dependabot PR #6 (TypeScript 7) | — | Draft until `@astrojs/check` supports TypeScript 7 |
