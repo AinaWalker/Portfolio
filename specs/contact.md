@@ -52,9 +52,19 @@ Test: `unit`
 
 ### R-CONTACT-05 — Rate limit
 
-At most 5 messages per IP address per hour, through a Cloudflare rate-limiting rule. Beyond that, the function
-answers `429` with a page that explains it and gives the email address.
-Test: `deploy`, `manual`
+A Cloudflare rate-limiting rule on the zone `aina-raharison.dev` (rule `contact-form`): requests to `/api/contact`
+from one IP address are blocked for 10 seconds once they exceed 2 per 10 seconds. Cloudflare answers `429` with its own
+page; the function is not reached. The Free plan sets these limits (10-second period, path field only, no custom
+response), so the earlier target, 5 messages per hour with a page that gives the email address, is not possible
+without a paid plan. The honeypot and the time check (`R-CONTACT-03`, `R-CONTACT-04`) still stop single bot submissions.
+
+EX-CONTACT-05a
+Given the rule is deployed
+When 20 empty POST requests reach `/api/contact` from one IP within a few seconds
+Then some are answered `429` by Cloudflare, no email is sent, and other pages still answer `200`
+
+Test: `manual` (checked on 2026-12-06: 9 of 20 burst requests answered `429`; home and contact pages `200`; requests
+pass again after the window)
 
 ### R-CONTACT-06 — Email sent
 
