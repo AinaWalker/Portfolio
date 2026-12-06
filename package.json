@@ -13,6 +13,7 @@
     "test:build": "node tests/build/check-dist.mjs",
     "test:browser": "playwright test",
     "test:lighthouse": "lhci autorun",
+    "test:deploy": "node tests/deploy/check-live.mjs",
     "test": "npm run test:unit && npm run build && npm run test:build && npm run test:browser",
     "cv": "node scripts/build-cv.mjs",
     "og": "node scripts/build-og.mjs"

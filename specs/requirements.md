@@ -30,6 +30,10 @@ Test: `build`
 
 - **EX-PERF-02a** — Given `dist/`, when every HTML file is scanned, then it contains no `<script>` element except
   `application/ld+json` and the scripts this requirement allows.
+- **EX-PERF-02b** — Given the production site, when every page of `sitemap.xml` is fetched, then the served HTML
+  contains no `<script src>` other than `/theme.js`, no `/cdn-cgi/` URL and every `mailto:` link in clear. Guards against
+  Cloudflare features that rewrite pages at the edge (Email Address Obfuscation was found by a Semrush audit on
+  2026-12-06 and turned off by the owner). Test: `deploy` (`npm run test:deploy`).
 
 ### R-PERF-03 — Page weight budget
 
@@ -174,6 +178,17 @@ Test: `build`, `deploy`
 
 - **EX-SEO-05a** — Given `dist/`, when every HTML, XML and text file is scanned, then every absolute URL to the site
   starts with `https://aina-raharison.dev/` and none contains `pages.dev`.
+
+### R-SEO-06 — llms.txt
+
+`/llms.txt` presents the site to AI assistants in the llmstxt.org format: an `# Aina Raharison` title, a one-line
+summary in a blockquote, then one Markdown section per language listing every indexable page (the routes of
+`src/i18n/routes.json`) as `- [title](absolute URL): description`, taken from the pages' own titles and meta
+descriptions so it never drifts. Served as `text/plain`, allowed by `robots.txt`. No phone number (`R-SEC-04`).
+Test: `build`
+
+- **EX-SEO-06a** — Given `dist/llms.txt`, when it is read, then it starts with `# Aina Raharison`, has a `> ` summary,
+  and links every route of `routes.json` in both languages with an absolute `https://aina-raharison.dev/` URL.
 
 ### R-SEO-04 — Readable without JavaScript
 
