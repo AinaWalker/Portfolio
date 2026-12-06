@@ -61,6 +61,7 @@ Playwright + axe, Lighthouse 100 ×4 on every page).
 | #25 | Belote Gasy links to its public repository (public since 2026-12-05) | R-CONTENT-05 / EX-CONTENT-05c |
 | #27 | Links to other sites (LinkedIn, GitHub repositories) open in a new tab, with an arrow and an announced « (nouvel onglet) » | R-PAGE-10 |
 | #20 | Mobile menu: native `<details>`, the sticky header takes one line (about 64 px instead of 190 px) | R-PAGE-09 |
+| (pending) | Semrush audit (2026-12-06, health 94 %): Cloudflare Email Address Obfuscation turned off (it broke `mailto:` links without JavaScript and added a script); live check `npm run test:deploy`; `/llms.txt` | R-PERF-02 / EX-PERF-02b, R-SEO-06 |
 | #24 | Canonical domain `https://aina-raharison.dev` in every absolute URL | R-SEO-05 |
 | #19, #21, #23, #26, #29 | Releases `staging` → `main` | — |
 
