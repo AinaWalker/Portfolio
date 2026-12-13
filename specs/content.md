@@ -173,37 +173,50 @@ af.raharison@gmail.com · LinkedIn · Formulaire de contact →
 
 **1. E-commerce Odoo couvrant tout le processus de vente** — `odoo-ecommerce`
 - **Contexte** : un client voulait un site vitrine et une boutique en ligne sur Odoo, couvrant tout le processus de
-  vente, du catalogue jusqu'au portail client.
-- **Mon rôle** : j'ai intégré les maquettes du designer, configuré le back-office et le portail client.
-- **Ce que le projet demandait** : rester fidèle aux maquettes Figma tout en s'appuyant sur les fonctions natives
-  d'Odoo (site web, e-commerce, portail), et livrer en suivant les tickets JIRA et l'intégration continue (Jenkins).
+  vente, du catalogue jusqu'au portail client. Avec Odoo, le site, la boutique et la gestion des ventes partagent la
+  même base : une commande passée en ligne arrive directement dans le back-office.
+- **Mon rôle** : j'ai intégré les maquettes du designer, personnalisé le tunnel d'achat et le portail client, et
+  configuré le back-office.
+- **Ce que le projet demandait** : rester fidèle aux maquettes Figma sans modifier le code standard d'Odoo : j'ai
+  adapté les gabarits QWeb par héritage et écrit les styles en SCSS dans les assets du thème, pour que les mises à
+  jour d'Odoo restent possibles. J'ai personnalisé le tunnel d'achat (panier, adresse, paiement) et les pages du
+  portail client (commandes, factures). La livraison suivait les tickets JIRA et l'intégration continue (Jenkins).
 - **Fiche** : Odoo, Figma, JIRA, Jenkins, SVN · Site web · Projet client, anonymisé
 
 **2. Gestion de points de vente vétérinaires** — `odoo-points-de-vente-veterinaires`
-- **Contexte** : une application de gestion de points de vente de produits animaliers et vétérinaires, construite
-  sur Odoo et reliée à l'API Google Maps.
-- **Mon rôle** : j'ai intégré les maquettes, travaillé sur le back-office et le portail client, en collaboration
-  avec les designers et l'équipe backend.
-- **Ce que le projet demandait** : intégrer une carte Google Maps dans des écrans Odoo, travailler à plusieurs
-  équipes sur le même code (Git, GitHub, SVN) et déployer sur Odoo.sh.
+- **Contexte** : une application de gestion de points de vente de produits animaliers et vétérinaires, construite sur
+  Odoo et reliée à l'API Google Maps. Les points de vente sont gérés dans le back-office Odoo (adresse, coordonnées)
+  et la carte du site se met à jour seule.
+- **Mon rôle** : j'ai intégré les maquettes, travaillé sur le back-office et le portail client, en collaboration avec
+  les designers et l'équipe backend.
+- **Ce que le projet demandait** : intégrer une carte Google Maps dans des écrans Odoo : un marqueur par point de
+  vente avec sa fiche au clic, la recherche du point de vente le plus proche, et une liste des points de vente à côté
+  de la carte pour ceux qui ne peuvent pas l'utiliser. La clé de l'API est restreinte au domaine du site. Le code
+  était partagé entre plusieurs équipes (Git, GitHub, SVN) et déployé sur Odoo.sh.
 - **Fiche** : Odoo, Odoo.sh, API Google Maps, Git, GitHub, SVN, Figma, JIRA · Application web · Projet client,
   anonymisé
 
 **3. Site WordPress conforme au RGAA** — `wordpress-rgaa`
 - **Contexte** : un site vitrine WordPress qui devait être conforme au RGAA et aux WCAG.
-- **Mon rôle** : j'ai intégré les maquettes de façon accessible et configuré le back-office.
+- **Mon rôle** : j'ai développé un thème sur mesure à partir des maquettes, intégré de façon accessible, et configuré
+  le back-office.
 - **Ce que le projet demandait** : appliquer les exigences du RGAA dès l'intégration : contrastes suffisants,
-  navigation complète au clavier, titres et zones bien structurés, formulaires correctement étiquetés.
+  navigation complète au clavier avec un lien d'évitement et un focus visible, titres et zones bien structurés,
+  formulaires correctement étiquetés. J'ai signalé au designer les contrastes insuffisants des maquettes pour les
+  corriger, et le back-office permet de saisir le texte alternatif des images. Chaque page était vérifiée avec
+  WAVE, puis testée à la main au clavier et avec un lecteur d'écran.
 - **Fiche** : WordPress, Figma, JIRA, Jenkins, SVN · Site web · Projet client, anonymisé
 
 **4. Application immobilière web et mobile** (court) — `immobilier-web-mobile`
-- Une application de vente et de location immobilière, sur le web et sur mobile. J'ai intégré les maquettes sur les
-  deux plateformes et configuré le back-office Strapi.
+- Une application de vente et de location immobilière, sur le web et sur mobile : liste d'annonces, recherche avec
+  filtres, fiches de biens et favoris. J'ai intégré les maquettes sur les deux plateformes et configuré le back-office
+  Strapi.
 - **Fiche** : React, React Native, Strapi, Git, GitLab, Figma, JIRA
 
 **5. Application de membres avec gamification** (court) — `membres-gamification`
-- Une application de gestion de membres avec de la gamification. J'ai intégré les maquettes web et mobile et
-  configuré le back-office.
+- Une application de gestion de membres avec un programme de points. Chaque membre a une carte avec un code QR,
+  scannée à chaque rassemblement : il gagne des points, qu'il échange ensuite contre des produits de première
+  nécessité ou du quotidien. J'ai intégré les maquettes web et mobile et configuré le back-office.
 - **Fiche** : React, React Native, Git, GitLab, Figma, JIRA
 
 **6. Plateforme BIM** (court) — `plateforme-bim`
@@ -342,37 +355,47 @@ af.raharison@gmail.com · LinkedIn · Contact form →
 
 **1. Odoo e-commerce covering the whole sales process** — `odoo-ecommerce`
 - **Context**: a client wanted a showcase website and an online shop on Odoo, covering the whole sales process, from
-  the catalogue to the customer portal.
-- **My role**: I integrated the designer's mock-ups and configured the back office and the customer portal.
-- **What it took**: staying true to the Figma mock-ups while building on Odoo's native features (website,
-  e-commerce, portal), and delivering through JIRA tickets and continuous integration (Jenkins).
+  the catalogue to the customer portal. With Odoo, the website, the shop and sales management share the same database:
+  an order placed online lands straight in the back office.
+- **My role**: I integrated the designer’s mock-ups, customised the checkout and the customer portal, and configured
+  the back office.
+- **What it took**: staying true to the Figma mock-ups without changing Odoo’s standard code: I adapted the QWeb
+  templates through inheritance and wrote the styles in SCSS in the theme’s assets, so that Odoo updates remain
+  possible. I customised the checkout (cart, address, payment) and the customer portal pages (orders, invoices).
+  Delivery followed JIRA tickets and continuous integration (Jenkins).
 - **Facts**: Odoo, Figma, JIRA, Jenkins, SVN · Website · Client project, anonymised
 
 **2. Veterinary points of sale** — `odoo-points-de-vente-veterinaires`
-- **Context**: an application to manage pet and veterinary product stores, built on Odoo and connected to the
-  Google Maps API.
-- **My role**: I integrated the mock-ups and worked on the back office and the customer portal, with the designers
-  and the back-end team.
-- **What it took**: embedding a Google Maps map in Odoo screens, several teams working on the same code (Git,
-  GitHub, SVN), and deploying on Odoo.sh.
+- **Context**: an application to manage pet and veterinary product stores, built on Odoo and connected to the Google
+  Maps API. The stores are managed in the Odoo back office (address, coordinates) and the website’s map updates by
+  itself.
+- **My role**: I integrated the mock-ups and worked on the back office and the customer portal, with the designers and
+  the back-end team.
+- **What it took**: embedding a Google Maps map in Odoo screens: one marker per store with its details on click, a
+  search for the nearest store, and a list of stores next to the map for people who cannot use it. The API key is
+  restricted to the site’s domain. Several teams shared the code (Git, GitHub, SVN), deployed on Odoo.sh.
 - **Facts**: Odoo, Odoo.sh, Google Maps API, Git, GitHub, SVN, Figma, JIRA · Web application · Client project,
   anonymised
 
 **3. RGAA-compliant WordPress site** — `wordpress-rgaa`
 - **Context**: a WordPress showcase website that had to comply with RGAA and WCAG.
-- **My role**: I integrated the mock-ups accessibly and configured the back office.
-- **What it took**: applying RGAA requirements from the start of the integration: sufficient contrast, full
-  keyboard navigation, well-structured headings and regions, properly labelled forms.
+- **My role**: I built a custom theme from the mock-ups, integrated accessibly, and configured the back office.
+- **What it took**: applying RGAA requirements from the start of the integration: sufficient contrast, full keyboard
+  navigation with a skip link and a visible focus, well-structured headings and regions, properly labelled forms. I
+  flagged insufficient contrast in the mock-ups to the designer so it could be fixed, and the back office lets editors
+  enter the alternative text of images. Each page was checked with WAVE, then tested by hand with the
+  keyboard and a screen reader.
 - **Facts**: WordPress, Figma, JIRA, Jenkins, SVN · Website · Client project, anonymised
 
 **4. Real-estate app, web and mobile** (short) — `immobilier-web-mobile`
-- An app to buy, sell and rent property, on the web and on mobile. I integrated the mock-ups on both platforms and
-  configured the Strapi back office.
+- An app to buy, sell and rent property, on the web and on mobile: listings, search with filters, property pages and
+  favourites. I integrated the mock-ups on both platforms and configured the Strapi back office.
 - **Facts**: React, React Native, Strapi, Git, GitLab, Figma, JIRA
 
 **5. Members app with gamification** (short) — `membres-gamification`
-- A members management app with gamification. I integrated the web and mobile mock-ups and configured the back
-  office.
+- A members management app with a points programme. Each member has a card with a QR code, scanned at every gathering:
+  they earn points, which they then exchange for basic necessities or other everyday products. I integrated the web
+  and mobile mock-ups and configured the back office.
 - **Facts**: React, React Native, Git, GitLab, Figma, JIRA
 
 **6. BIM platform** (short) — `plateforme-bim`
