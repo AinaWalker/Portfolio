@@ -203,8 +203,8 @@ af.raharison@gmail.com · LinkedIn · Formulaire de contact →
 - **Ce que le projet demandait** : appliquer les exigences du RGAA dès l'intégration : contrastes suffisants,
   navigation complète au clavier avec un lien d'évitement et un focus visible, titres et zones bien structurés,
   formulaires correctement étiquetés. J'ai signalé au designer les contrastes insuffisants des maquettes pour les
-  corriger, et le back-office permet de saisir le texte alternatif des images. Chaque page était vérifiée avec un
-  outil automatique, puis testée à la main au clavier et avec un lecteur d'écran.
+  corriger, et le back-office permet de saisir le texte alternatif des images. Chaque page était vérifiée avec
+  WAVE, puis testée à la main au clavier et avec un lecteur d'écran.
 - **Fiche** : WordPress, Figma, JIRA, Jenkins, SVN · Site web · Projet client, anonymisé
 
 **4. Application immobilière web et mobile** (court) — `immobilier-web-mobile`
@@ -383,7 +383,7 @@ af.raharison@gmail.com · LinkedIn · Contact form →
 - **What it took**: applying RGAA requirements from the start of the integration: sufficient contrast, full keyboard
   navigation with a skip link and a visible focus, well-structured headings and regions, properly labelled forms. I
   flagged insufficient contrast in the mock-ups to the designer so it could be fixed, and the back office lets editors
-  enter the alternative text of images. Each page was checked with an automated tool, then tested by hand with the
+  enter the alternative text of images. Each page was checked with WAVE, then tested by hand with the
   keyboard and a screen reader.
 - **Facts**: WordPress, Figma, JIRA, Jenkins, SVN · Website · Client project, anonymised
 
