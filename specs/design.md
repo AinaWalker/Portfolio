@@ -108,10 +108,13 @@ Test: `build`
 
 The signature line is an inline SVG with `aria-hidden="true"`, drawn with `--content`, its snap point in `--accent`.
 It appears at most once per page.
-Test: `build`
+Test: `build` (06a), `browser` (06b)
 
 - **EX-DESIGN-06a** — Given any built page, when its SVGs with the class `trait` are counted, then there are at most
   one, and it has `aria-hidden="true"`.
+- **EX-DESIGN-06b** — Given a case study with a reconstructed screen, on a page 1,280 px wide, when the line is drawn,
+  then the end of its main stroke touches the left edge of the screen (within 2 px): the line becomes the screen, with
+  no gap between them.
 
 ---
 
@@ -127,6 +130,40 @@ Test: `browser`
 
 - **EX-DESIGN-07a** — Given reduced motion, when the home page loads, then the line's `stroke-dashoffset` is 0
   and no animation is running on it.
+
+---
+
+## Polish (asked by the owner on 2026-12-14)
+
+### R-DESIGN-08 — Line breaks
+
+Titles break into lines of balanced length (`text-wrap: balance`) and paragraphs avoid a lone last word
+(`text-wrap: pretty`). A short label that names one thing, such as the job title in the home page eyebrow, never breaks
+inside itself.
+Test: `browser`
+
+- **EX-DESIGN-08a** — Given any page, when the computed style of its `h1` and `h2` is read, then `text-wrap-style` is
+  `balance`; for its paragraphs it is `pretty`.
+- **EX-DESIGN-08b** — Given the home page on a phone, when the eyebrow is laid out, then the job title
+  ("Développeur Odoo full-stack" / "Full-stack Odoo developer") sits on one line.
+
+### R-DESIGN-09 — One left edge per section
+
+Inside a section, the blocks start on the section's left edge, the same as its title and the rules: no block is
+indented on its own.
+Test: `browser`
+
+- **EX-DESIGN-09a** — Given the home page, when the first heading of "Au-delà d'Odoo" / "Beyond Odoo" and the first
+  heading of the Odoo list are measured, then their left edges are the same (within 1 px), on a phone and on a desktop.
+
+### R-DESIGN-10 — The arrow of a project row stays on the name's line
+
+On a phone, in every list of project rows (home and projects page), the arrow sits on the right of the project name's
+first line, never alone on a line below.
+Test: `browser`
+
+- **EX-DESIGN-10a** — Given the home page and the projects page on a phone, when each project row is laid out, then
+  the top of its arrow is within the first line of its name, and the arrow is right of the name.
 
 ---
 
@@ -186,3 +223,4 @@ Test: `browser`
 | Version | Status |
 |---|---|
 | **v0.1** | D′ with indigo accent, from the phase 2 canvas. Prototypes (home, case study, desktop and mobile) validated by the owner |
+| **v0.2** | Polish after launch: the case-study line meets its screen (EX-DESIGN-06b), line breaks, one left edge, project-row arrows (R-DESIGN-08 to 10) |
