@@ -55,7 +55,8 @@ const { visual, label, notes, caption } = Astro.props;
 
 <style>
   .visual { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: var(--space-5); align-items: start; }
-  .trait { width: 100%; height: auto; }
+  /* EX-DESIGN-06b: the line crosses the column gap and ends on the screen's left edge. */
+  .trait { width: calc(100% + var(--space-5)); max-width: none; margin-right: calc(-1 * var(--space-5)); height: auto; }
   .ink { fill: none; stroke: var(--content); stroke-linecap: round; stroke-linejoin: round; }
   .faint { stroke-width: 1; opacity: 0.3; }
   .soft { stroke-width: 1; opacity: 0.45; }
@@ -115,7 +116,7 @@ const { visual, label, notes, caption } = Astro.props;
 
   @media (max-width: 900px) {
     .visual { grid-template-columns: 1fr; }
-    .trait { max-width: 220px; }
+    .trait { width: 100%; max-width: 220px; margin-right: 0; }
     .shop-body { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .cart { grid-column: 1 / -1; }
     .map-body { grid-template-columns: 1fr; }
